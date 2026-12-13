@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股交易费用计算器 - 佣金印花税过户费与盈亏平衡价</title>
+<meta name="description" content="在线计算A股买卖佣金、印花税、过户费，算出交易成本与盈亏平衡价，帮助量化交易者精确核算成本。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/trade-fee.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "A股交易费用", "description": "在线计算A股买卖佣金、印花税、过户费，算出交易成本与盈亏平衡价，帮助量化交易者精确核算成本。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/trade-fee.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "印花税买卖都收吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。A股印花税只在卖出时按成交额的万分之 5 收取，买入不收。这是它和佣金最大的区别。"}}, {"@type": "Question", "name": "为什么有最低 5 元佣金？", "acceptedAnswer": {"@type": "Answer", "text": "多数券商规定单笔佣金不足 5 元按 5 元收，小额交易因此实际费率更高。本工具已计入这个门槛。"}}, {"@type": "Question", "name": "保本价怎么算的？", "acceptedAnswer": {"@type": "Answer", "text": "保本价是让卖出净额恰好等于买入总成本的卖出价，已把买入和卖出的全部费用都算进去。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>A股交易费用</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>A股交易费用计算器</h1>
+      <p class="lead">算清佣金、印花税、过户费，得到真实盈亏与保本价。</p>
+    </div>
+    <div class="tool-panel">
+<div class="two-col">
+  <div><label class="field-label">买入价（元）</label><input type="number" id="bp" value="10" step="0.01"></div>
+  <div><label class="field-label">卖出价（元）</label><input type="number" id="sp" value="11" step="0.01"></div>
+  <div><label class="field-label">股数</label><input type="number" id="qty" value="1000" step="100"></div>
+  <div><label class="field-label">佣金率（万分之）</label><input type="number" id="cr" value="2.5" step="0.1"></div>
+  <div><label class="field-label">最低佣金（元）</label><input type="number" id="mc" value="5" step="1"></div>
+  <div><label class="field-label">印花税率（万分之，卖出）</label><input type="number" id="st" value="5" step="0.1"></div>
+  <div><label class="field-label">过户费率（万分之，双向）</label><input type="number" id="tr" value="0.1" step="0.01"></div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="calc()">计算</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div>
+<div id="detail" class="content-block" style="display:none"><div class="match-list" id="detailList"></div></div></div>
+    <section class="content-block">
+      <h2>什么是A股交易费用？</h2>
+      <p>A股交易的隐性成本常被低估：佣金买卖双向收且有最低 5 元门槛，印花税只在卖出时收，过户费双向收。费率虽小，高频或大资金下会显著侵蚀收益。本工具按当前主流费率（佣金万 2.5、印花税万 5、过户费万 0.1）计算，费率可自行修改，全部在本地完成。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用A股交易费用</h2>
+      <ol class="steps"><li>填入买入价、卖出价和股数。</li><li>按需调整佣金率（万分之）、印花税率、过户费率。</li><li>点「计算」查看买入成本、卖出净额、盈亏和保本价。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>印花税买卖都收吗？</summary><p>不是。A股印花税只在卖出时按成交额的万分之 5 收取，买入不收。这是它和佣金最大的区别。</p></details><details class='faq-item'><summary>为什么有最低 5 元佣金？</summary><p>多数券商规定单笔佣金不足 5 元按 5 元收，小额交易因此实际费率更高。本工具已计入这个门槛。</p></details><details class='faq-item'><summary>保本价怎么算的？</summary><p>保本价是让卖出净额恰好等于买入总成本的卖出价，已把买入和卖出的全部费用都算进去。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const bp=+$("bp").value,sp=+$("sp").value,qty=+$("qty").value;
+  if(!(bp>0)||!(sp>0)||!(qty>0)){$("msg").textContent="价格与股数需大于 0";$("msg").className="msg error";return;}
+  const cr=+$("cr").value/10000,st=+$("st").value/10000,tr=+$("tr").value/10000,mc=+$("mc").value;
+  const buyAmt=bp*qty,sellAmt=sp*qty;
+  const buyComm=cr>0?Math.max(buyAmt*cr,mc):0;
+  const sellComm=cr>0?Math.max(sellAmt*cr,mc):0;
+  const buyTransfer=buyAmt*tr,sellTransfer=sellAmt*tr;
+  const stamp=sellAmt*st;
+  const buyCost=buyAmt+buyComm+buyTransfer;
+  const sellNet=sellAmt-sellComm-sellTransfer-stamp;
+  const pnl=sellNet-buyCost;
+  const pnlRate=pnl/buyCost*100;
+  const denom=qty*(1-cr-st-tr);
+  const be=denom>0?buyCost/denom:NaN;
+  $("stats").innerHTML=[["买入总成本",buyCost.toFixed(2)+" 元"],["卖出净额",sellNet.toFixed(2)+" 元"],
+    ["净盈亏",pnl.toFixed(2)+" 元"],["收益率",pnlRate.toFixed(2)+"%"],["保本价",isFinite(be)?be.toFixed(3)+" 元":"—"]]
+    .map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  $("detailList").innerHTML=["买入佣金 "+buyComm.toFixed(2)+" 元 · 过户费 "+buyTransfer.toFixed(2)+" 元",
+    "卖出佣金 "+sellComm.toFixed(2)+" 元 · 印花税 "+stamp.toFixed(2)+" 元 · 过户费 "+sellTransfer.toFixed(2)+" 元",
+    "往返交易费用合计 "+(buyComm+buyTransfer+sellComm+sellTransfer+stamp).toFixed(2)+" 元"]
+    .map(t=>"<div class='match-item'>"+t+"</div>").join("");
+  $("detail").style.display="block";
+  $("msg").textContent=pnl>=0?"本次交易盈利":"本次交易亏损";$("msg").className="msg "+(pnl>=0?"success":"error");}
+calc();</script>
+</body>
+</html>

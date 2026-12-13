@@ -554,6 +554,216 @@ function copyOut(){if(!$("out").value){say("没有可复制的内容","error");r
   navigator.clipboard.writeText($("out").value).then(()=>say("已复制","success"),()=>{$("out").select();document.execCommand("copy");say("已复制","success");});}'''
 )
 
+add(
+  id="drawdown", name="最大回撤计算", icon="↘", color="#f53f3f",
+  title="最大回撤计算器 - 净值序列最大回撤与回撤区间分析",
+  description="在线计算净值序列的最大回撤、回撤起止区间与恢复情况，量化回撤分析本地完成，数据不上传。",
+  h1="最大回撤计算器", lead="粘贴净值序列，算出最大回撤、发生区间与是否收复新高。",
+  intro="最大回撤（Max Drawdown）是量化回测中最重要的风险指标之一，指净值从历史最高点回落到最低点的最大跌幅。它回答一个关键问题：如果我在这段时间持有，最坏会亏多少。相比波动率，回撤更贴近真实持仓体验。本工具输入一串净值（每行或逗号分隔），本地算出最大回撤幅度和它发生的区间。",
+  steps=["把净值序列粘贴到输入框，每行一个或逗号分隔，第一个值代表起始净值。", "点「计算」，得到最大回撤百分比、峰值与谷值的位置。", "结果同时给出回撤持续了多少个周期、是否已经收复前高。"],
+  faq=[("净值顺序有要求吗？", "有。请按时间从早到晚排列，第一行是最早的净值。顺序错了结果就没意义。"),
+       ("回撤和波动率有什么区别？", "波动率描述收益的离散程度，回撤描述从高点到低点的实际亏损幅度。同样波动率下，回撤可以差别很大。"),
+       ("数据会上传吗？", "不会。整个计算在浏览器里完成，净值序列不会离开你的设备。")],
+  app_html=r'''
+<label class="field-label">净值序列（每行一个，或逗号分隔）</label>
+<textarea id="seq" placeholder="1.00&#10;1.05&#10;1.03&#10;1.18&#10;1.10&#10;1.25" spellcheck="false" style="min-height:160px">1.00
+1.05
+1.03
+1.18
+1.10
+1.25</textarea>
+<div class="row"><button class="btn" onclick="calc()">计算回撤</button><button class="btn btn-secondary" onclick="sample()">示例数据</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div>
+<div id="detail" class="content-block" style="display:none">
+  <div class="match-list" id="detailList"></div>
+</div>''',
+  app_js=r'''
+const $=id=>document.getElementById(id);
+function parseSeq(){const raw=$("seq").value.trim();
+  if(!raw){$("msg").textContent="请先输入净值序列";$("msg").className="msg error";return null;}
+  const parts=raw.split(/[\s,，\n]+/).filter(Boolean).map(Number);
+  if(parts.some(isNaN)){$("msg").textContent="含有无法识别的数字，请检查";$("msg").className="msg error";return null;}
+  if(parts.length<2){$("msg").textContent="至少需要两个净值";$("msg").className="msg error";return null;}
+  return parts;}
+function calc(){const a=parseSeq();if(!a)return;
+  let peak=a[0],peakIdx=0,maxDD=0,ddPeak=0,ddTrough=0;
+  for(let i=1;i<a.length;i++){
+    if(a[i]>peak){peak=a[i];peakIdx=i;}
+    const dd=a[i]/peak-1;
+    if(dd<maxDD){maxDD=dd;ddPeak=peakIdx;ddTrough=i;}}
+  const peakVal=a[ddPeak],troughVal=a[ddTrough];
+  let recover=-1;for(let j=ddTrough+1;j<a.length;j++){if(a[j]>=peakVal){recover=j;break;}}
+  const items=[["最大回撤",(maxDD*100).toFixed(2)+"%"],["回撤周期",(ddTrough-ddPeak)+" 期"],
+    ["峰值净值",peakVal.toFixed(4)],["谷值净值",troughVal.toFixed(4)]];
+  $("stats").innerHTML=items.map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  const lines=["第 "+(ddPeak+1)+" 期见顶 "+peakVal.toFixed(4),"第 "+(ddTrough+1)+" 期见底 "+troughVal.toFixed(4)];
+  lines.push(recover>=0?("第 "+(recover+1)+" 期收复前高，用时 "+(recover-ddTrough)+" 期"):"截至序列结束仍未收复前高");
+  $("detailList").innerHTML=lines.map(t=>"<div class='match-item'>"+t+"</div>").join("");
+  $("detail").style.display="block";
+  $("msg").textContent="计算完成，共 "+a.length+" 个净值点";$("msg").className="msg success";}
+function sample(){$("seq").value=[1.00,1.05,1.03,1.18,1.10,1.25,1.20,1.32].join("\n");calc();}
+calc();'''
+)
+
+add(
+  id="trade-fee", name="A股交易费用", icon="¥", color="#f7a900",
+  title="A股交易费用计算器 - 佣金印花税过户费与盈亏平衡价",
+  description="在线计算A股买卖佣金、印花税、过户费，算出交易成本与盈亏平衡价，帮助量化交易者精确核算成本。",
+  h1="A股交易费用计算器", lead="算清佣金、印花税、过户费，得到真实盈亏与保本价。",
+  intro="A股交易的隐性成本常被低估：佣金买卖双向收且有最低 5 元门槛，印花税只在卖出时收，过户费双向收。费率虽小，高频或大资金下会显著侵蚀收益。本工具按当前主流费率（佣金万 2.5、印花税万 5、过户费万 0.1）计算，费率可自行修改，全部在本地完成。",
+  steps=["填入买入价、卖出价和股数。", "按需调整佣金率（万分之）、印花税率、过户费率。", "点「计算」查看买入成本、卖出净额、盈亏和保本价。"],
+  faq=[("印花税买卖都收吗？", "不是。A股印花税只在卖出时按成交额的万分之 5 收取，买入不收。这是它和佣金最大的区别。"),
+       ("为什么有最低 5 元佣金？", "多数券商规定单笔佣金不足 5 元按 5 元收，小额交易因此实际费率更高。本工具已计入这个门槛。"),
+       ("保本价怎么算的？", "保本价是让卖出净额恰好等于买入总成本的卖出价，已把买入和卖出的全部费用都算进去。")],
+  app_html=r'''
+<div class="two-col">
+  <div><label class="field-label">买入价（元）</label><input type="number" id="bp" value="10" step="0.01"></div>
+  <div><label class="field-label">卖出价（元）</label><input type="number" id="sp" value="11" step="0.01"></div>
+  <div><label class="field-label">股数</label><input type="number" id="qty" value="1000" step="100"></div>
+  <div><label class="field-label">佣金率（万分之）</label><input type="number" id="cr" value="2.5" step="0.1"></div>
+  <div><label class="field-label">最低佣金（元）</label><input type="number" id="mc" value="5" step="1"></div>
+  <div><label class="field-label">印花税率（万分之，卖出）</label><input type="number" id="st" value="5" step="0.1"></div>
+  <div><label class="field-label">过户费率（万分之，双向）</label><input type="number" id="tr" value="0.1" step="0.01"></div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="calc()">计算</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div>
+<div id="detail" class="content-block" style="display:none"><div class="match-list" id="detailList"></div></div>''',
+  app_js=r'''
+const $=id=>document.getElementById(id);
+function calc(){const bp=+$("bp").value,sp=+$("sp").value,qty=+$("qty").value;
+  if(!(bp>0)||!(sp>0)||!(qty>0)){$("msg").textContent="价格与股数需大于 0";$("msg").className="msg error";return;}
+  const cr=+$("cr").value/10000,st=+$("st").value/10000,tr=+$("tr").value/10000,mc=+$("mc").value;
+  const buyAmt=bp*qty,sellAmt=sp*qty;
+  const buyComm=cr>0?Math.max(buyAmt*cr,mc):0;
+  const sellComm=cr>0?Math.max(sellAmt*cr,mc):0;
+  const buyTransfer=buyAmt*tr,sellTransfer=sellAmt*tr;
+  const stamp=sellAmt*st;
+  const buyCost=buyAmt+buyComm+buyTransfer;
+  const sellNet=sellAmt-sellComm-sellTransfer-stamp;
+  const pnl=sellNet-buyCost;
+  const pnlRate=pnl/buyCost*100;
+  const denom=qty*(1-cr-st-tr);
+  const be=denom>0?buyCost/denom:NaN;
+  $("stats").innerHTML=[["买入总成本",buyCost.toFixed(2)+" 元"],["卖出净额",sellNet.toFixed(2)+" 元"],
+    ["净盈亏",pnl.toFixed(2)+" 元"],["收益率",pnlRate.toFixed(2)+"%"],["保本价",isFinite(be)?be.toFixed(3)+" 元":"—"]]
+    .map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  $("detailList").innerHTML=["买入佣金 "+buyComm.toFixed(2)+" 元 · 过户费 "+buyTransfer.toFixed(2)+" 元",
+    "卖出佣金 "+sellComm.toFixed(2)+" 元 · 印花税 "+stamp.toFixed(2)+" 元 · 过户费 "+sellTransfer.toFixed(2)+" 元",
+    "往返交易费用合计 "+(buyComm+buyTransfer+sellComm+sellTransfer+stamp).toFixed(2)+" 元"]
+    .map(t=>"<div class='match-item'>"+t+"</div>").join("");
+  $("detail").style.display="block";
+  $("msg").textContent=pnl>=0?"本次交易盈利":"本次交易亏损";$("msg").className="msg "+(pnl>=0?"success":"error");}
+calc();'''
+)
+
+add(
+  id="annual-return", name="年化收益率", icon="↗", color="#00b42a",
+  title="年化收益率计算器 - 累计收益与 CAGR 复合年增长率",
+  description="在线计算累计收益率与年化收益率（CAGR），输入起止净值和天数即可得到年化复合增长，量化收益分析本地完成。",
+  h1="年化收益率计算器", lead="由起止净值和持有天数，算累计收益与复合年化 CAGR。",
+  intro="年化收益率（CAGR）把不同期限的收益拉到同一尺度，是比较策略表现的基础指标。同样是赚 20%，用一年和用三年完全不同。本工具用复合年增长公式：年化 = (期末/期初)^(365/天数) − 1。输入起始净值、结束净值和实际天数即可，计算全程在本地。",
+  steps=["填入起始净值、结束净值和持有天数（自然日）。", "点「计算」得到累计收益率和年化收益率。", "可切换复利频率，查看不同口径下的年化结果。"],
+  faq=[("用自然日还是交易日？", "默认用自然日（365 天/年）。若想按交易日口径，把天数填实际交易日数并把分母理解为对应周期即可，关键是口径一致。"),
+       ("净值为负数怎么办？", "净值必须大于 0，否则复合年增长没有数学意义。量化净值一般从 1 开始。"),
+       ("CAGR 能反映风险吗？", "不能。CAGR 只看起点和终点，不体现过程中的波动和回撤，需结合最大回撤一起看。")],
+  app_html=r'''
+<div class="two-col">
+  <div><label class="field-label">起始净值</label><input type="number" id="sv" value="1" step="0.0001"></div>
+  <div><label class="field-label">结束净值</label><input type="number" id="ev" value="1.35" step="0.0001"></div>
+  <div><label class="field-label">持有天数（自然日）</label><input type="number" id="days" value="365" step="1"></div>
+  <div><label class="field-label">每年天数</label><select id="basis" style="width:auto"><option value="365">365（自然日）</option><option value="252">252（交易日）</option></select></div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="calc()">计算</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div>''',
+  app_js=r'''
+const $=id=>document.getElementById(id);
+function calc(){const sv=+$("sv").value,ev=+$("ev").value,days=+$("days").value,basis=+$("basis").value;
+  if(!(sv>0)||!(ev>0)||!(days>0)){$("msg").textContent="净值需大于 0，天数需大于 0";$("msg").className="msg error";return;}
+  const total=(ev/sv-1)*100;
+  const cagr=(Math.pow(ev/sv,basis/days)-1)*100;
+  $("stats").innerHTML=[["累计收益率",total.toFixed(2)+"%"],["年化收益率 CAGR",cagr.toFixed(2)+"%"],
+    ["净值倍数",(ev/sv).toFixed(3)+" 倍"],["持有天数",days+" 天"]]
+    .map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  $("msg").textContent="计算完成";$("msg").className="msg success";}
+calc();'''
+)
+
+add(
+  id="pipeline", name="编码流水线", icon="⇉", color="#2b5cff",
+  title="编码流水线 - 串联 Base64、URL、哈希等转换一步跑完",
+  description="把 Base64、URL 编码、哈希、大小写、反转等操作串成流水线一次执行，逐步查看中间结果，本地运行不上传。",
+  h1="编码流水线", lead="像搭积木一样把多个转换串成一条链，一次跑完并逐步查看结果。",
+  intro="真实任务往往不止一步：先 URL 解码，再 Base64 解码，最后算个哈希验证——普通工具站要你在几个页面间来回复制。编码流水线让你把常用操作拖成一条链，输入一次，逐步看到每个环节的输出。它借鉴了安全分析工具 CyberChef 的思路，但界面更简单、上手更快，全部在本地浏览器完成。",
+  steps=["从「添加步骤」下拉框选择一个操作，点「+ 添加」加入流水线。", "可继续添加多个步骤，用 ↑ ↓ 调整顺序，× 删除不需要的步骤。", "在输入框填入内容，点「运行流水线」，每一步的中间结果都会展示，最终结果在最下方。"],
+  faq=[("支持哪些操作？", "目前支持 Base64 编解码、URL 编解码、SHA-256/SHA-1 哈希、转大写/小写、反转、去首尾空格、去空行。后续可按需扩充。"),
+       ("哈希为什么是异步的？", "哈希用浏览器原生 Web Crypto，是异步计算，所以运行时会有极短的等待，结果准确无误。"),
+       ("流水线能保存吗？", "当前版本刷新后会重置。所有处理仍在本地完成，你的输入内容不会被保存或上传。")],
+  app_html=r'''
+<label class="field-label">添加步骤</label>
+<div class="row">
+  <select id="opSel" style="width:auto;min-width:200px">
+    <option value="b64e">Base64 编码</option><option value="b64d">Base64 解码</option>
+    <option value="urlE">URL 编码</option><option value="urlD">URL 解码</option>
+    <option value="sha256">SHA-256 哈希</option><option value="sha1">SHA-1 哈希</option>
+    <option value="upper">转大写</option><option value="lower">转小写</option>
+    <option value="reverse">反转字符串</option><option value="trim">去首尾空格</option>
+    <option value="noBlank">去空行</option>
+  </select>
+  <button class="btn" onclick="addStep()">+ 添加</button>
+  <button class="btn btn-secondary" onclick="clearSteps()">清空步骤</button>
+</div>
+<label class="field-label" style="margin-top:16px">流水线步骤</label>
+<div id="steps" class="match-list"></div>
+<label class="field-label" style="margin-top:16px">输入内容</label>
+<textarea id="in" placeholder="输入要处理的文本" spellcheck="false" style="min-height:120px">Hello 世界</textarea>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="runPipe()">运行流水线</button></div>
+<div id="msg" class="msg"></div>
+<div id="trace" class="content-block" style="display:none"><div class="match-list" id="traceList"></div></div>
+<label class="field-label" style="margin-top:16px">最终结果</label>
+<textarea id="out" readonly placeholder="最终结果" spellcheck="false" style="min-height:120px"></textarea>''',
+  app_js=r'''
+const $=id=>document.getElementById(id);
+const OPS={b64e:"Base64 编码",b64d:"Base64 解码",urlE:"URL 编码",urlD:"URL 解码",sha256:"SHA-256 哈希",sha1:"SHA-1 哈希",upper:"转大写",lower:"转小写",reverse:"反转字符串",trim:"去首尾空格",noBlank:"去空行"};
+let steps=[];
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function renderSteps(){const box=$("steps");
+  if(!steps.length){box.innerHTML="<span class='hint'>还没有步骤，先从上方添加一个</span>";return;}
+  box.innerHTML=steps.map((op,i)=>"<div class='match-item'><span class='tag'>"+(i+1)+"</span> "+esc(OPS[op])+
+    " <span style='float:right'><button class='btn btn-secondary' style='padding:2px 8px;font-size:12px' onclick='move("+i+",-1)'>↑</button> "+
+    "<button class='btn btn-secondary' style='padding:2px 8px;font-size:12px' onclick='move("+i+",1)'>↓</button> "+
+    "<button class='btn btn-secondary' style='padding:2px 8px;font-size:12px' onclick='remove("+i+")'>×</button></span></div>").join("");}
+function addStep(){steps.push($("opSel").value);renderSteps();}
+function remove(i){steps.splice(i,1);renderSteps();}
+function move(i,d){const j=i+d;if(j<0||j>=steps.length)return;[steps[i],steps[j]]=[steps[j],steps[i]];renderSteps();}
+function clearSteps(){steps=[];renderSteps();$("trace").style.display="none";$("out").value="";}
+function toHex(buf){return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");}
+async function apply(op,s){switch(op){
+  case "b64e":{const bytes=new TextEncoder().encode(s);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+  case "b64d":{const bin=atob(s.trim());const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes);}
+  case "urlE":return encodeURIComponent(s);
+  case "urlD":return decodeURIComponent(s.replace(/\+/g," "));
+  case "sha256":return toHex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
+  case "sha1":return toHex(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(s)));
+  case "upper":return s.toUpperCase();
+  case "lower":return s.toLowerCase();
+  case "reverse":return [...s].reverse().join("");
+  case "trim":return s.trim();
+  case "noBlank":return s.split(/\r?\n/).filter(x=>x.trim()).join("\n");
+  default:return s;}}
+async function runPipe(){if(!steps.length){$("msg").textContent="请先添加至少一个步骤";$("msg").className="msg error";return;}
+  let cur=$("in").value;const trace=[];
+  try{
+    for(let i=0;i<steps.length;i++){cur=await apply(steps[i],cur);trace.push({name:OPS[steps[i]],val:cur});}
+    $("traceList").innerHTML=trace.map((t,i)=>"<div class='match-item'><span class='tag'>"+(i+1)+" "+esc(t.name)+"</span><div style='margin-top:6px;word-break:break-all'>"+esc(t.val)+"</div></div>").join("");
+    $("trace").style.display="block";$("out").value=cur;
+    $("msg").textContent="运行完成，共 "+steps.length+" 步";$("msg").className="msg success";
+  }catch(e){$("msg").textContent="运行失败："+e.message;$("msg").className="msg error";}}
+renderSteps();'''
+)
+
 
 def related_links(tool):
     others = [t for t in TOOLS if t["id"] != tool["id"]]
@@ -607,6 +817,7 @@ def render_tool(t):
 
 def render_index():
     cats = [
+        ("投资量化 · 特色工具", ["drawdown", "trade-fee", "annual-return", "pipeline"]),
         ("开发与编码", ["json", "base64", "url", "hash", "regex"]),
         ("文本与数据", ["timestamp", "uuid", "wordcount", "text"]),
         ("生活与创作", ["image", "password", "color"]),
@@ -629,8 +840,8 @@ def render_index():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>实用工具箱 - %d 个免费在线工具</title>
-<meta name="description" content="免费在线实用工具集合：JSON 格式化、时间戳转换、图片压缩、Base64、URL 编码、哈希计算、UUID、密码生成、正则测试、颜色转换、字数统计、文本处理。无需注册，本地处理。">
+<title>实用工具箱 - 投资者与开发者的本地工具箱（%d 个工具）</title>
+<meta name="description" content="为投资者与开发者打造的本地工具箱：最大回撤、A股交易费用、年化收益、编码流水线等特色工具，以及 JSON、时间戳、Base64 等常用工具。全部浏览器本地运行，数据不上传。">
 <link rel="canonical" href="%s/">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">%s</script>
@@ -642,9 +853,13 @@ def render_index():
 </div></header>
 <main class="container">
   <section class="hero">
-    <h1>简单好用的在线工具</h1>
-    <p>%d 个工具，全部在浏览器本地运行，数据不上传服务器，打开即用。</p>
-    <input type="text" id="search" class="search-box" placeholder="搜索工具，例如 JSON、时间戳、压缩…">
+    <h1>投资者的本地工具箱</h1>
+    <p>%d 个工具，主打 A 股量化计算与可编排编码流水线。全部浏览器本地运行，数据零上传，可用 DevTools Network 面板亲自验证。</p>
+    <input type="text" id="search" class="search-box" placeholder="搜索工具，例如 回撤、交易费用、JSON、时间戳…">
+  </section>
+  <section class="trust-note">
+    <strong>零上传，可亲自验证</strong>
+    <span>所有工具都在你的浏览器里计算，没有任何一步把数据发到服务器。按 F12 打开开发者工具的 Network 面板再运行一次，你会看到零个上传请求——这不是一句承诺，是架构决定。</span>
   </section>
   <div id="catalog">%s</div>
   <div id="noResult" class="empty-hint" style="display:none">没有找到匹配的工具，换个关键词试试。</div>
@@ -666,7 +881,7 @@ q.addEventListener("input",()=>{const kw=q.value.trim().toLowerCase();let total=
 </html>
 ''' % (len(TOOLS), SITE, json.dumps({
         "@context": "https://schema.org", "@type": "WebSite", "name": "实用工具箱",
-        "url": SITE + "/", "description": "免费在线实用工具集合",
+        "url": SITE + "/", "description": "为投资者与开发者打造的本地工具箱，含最大回撤、A股交易费用、年化收益、编码流水线等特色工具",
         "potentialAction": {"@type": "SearchAction", "target": SITE + "/?q={search_term_string}",
                             "query-input": "required name=search_term_string"}}, ensure_ascii=False),
        len(TOOLS), "".join(cards))

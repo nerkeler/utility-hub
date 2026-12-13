@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年化收益率计算器 - 累计收益与 CAGR 复合年增长率</title>
+<meta name="description" content="在线计算累计收益率与年化收益率（CAGR），输入起止净值和天数即可得到年化复合增长，量化收益分析本地完成。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/annual-return.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "年化收益率", "description": "在线计算累计收益率与年化收益率（CAGR），输入起止净值和天数即可得到年化复合增长，量化收益分析本地完成。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/annual-return.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "用自然日还是交易日？", "acceptedAnswer": {"@type": "Answer", "text": "默认用自然日（365 天/年）。若想按交易日口径，把天数填实际交易日数并把分母理解为对应周期即可，关键是口径一致。"}}, {"@type": "Question", "name": "净值为负数怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "净值必须大于 0，否则复合年增长没有数学意义。量化净值一般从 1 开始。"}}, {"@type": "Question", "name": "CAGR 能反映风险吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。CAGR 只看起点和终点，不体现过程中的波动和回撤，需结合最大回撤一起看。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>年化收益率</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>年化收益率计算器</h1>
+      <p class="lead">由起止净值和持有天数，算累计收益与复合年化 CAGR。</p>
+    </div>
+    <div class="tool-panel">
+<div class="two-col">
+  <div><label class="field-label">起始净值</label><input type="number" id="sv" value="1" step="0.0001"></div>
+  <div><label class="field-label">结束净值</label><input type="number" id="ev" value="1.35" step="0.0001"></div>
+  <div><label class="field-label">持有天数（自然日）</label><input type="number" id="days" value="365" step="1"></div>
+  <div><label class="field-label">每年天数</label><select id="basis" style="width:auto"><option value="365">365（自然日）</option><option value="252">252（交易日）</option></select></div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="calc()">计算</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div></div>
+    <section class="content-block">
+      <h2>什么是年化收益率？</h2>
+      <p>年化收益率（CAGR）把不同期限的收益拉到同一尺度，是比较策略表现的基础指标。同样是赚 20%，用一年和用三年完全不同。本工具用复合年增长公式：年化 = (期末/期初)^(365/天数) − 1。输入起始净值、结束净值和实际天数即可，计算全程在本地。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用年化收益率</h2>
+      <ol class="steps"><li>填入起始净值、结束净值和持有天数（自然日）。</li><li>点「计算」得到累计收益率和年化收益率。</li><li>可切换复利频率，查看不同口径下的年化结果。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>用自然日还是交易日？</summary><p>默认用自然日（365 天/年）。若想按交易日口径，把天数填实际交易日数并把分母理解为对应周期即可，关键是口径一致。</p></details><details class='faq-item'><summary>净值为负数怎么办？</summary><p>净值必须大于 0，否则复合年增长没有数学意义。量化净值一般从 1 开始。</p></details><details class='faq-item'><summary>CAGR 能反映风险吗？</summary><p>不能。CAGR 只看起点和终点，不体现过程中的波动和回撤，需结合最大回撤一起看。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const sv=+$("sv").value,ev=+$("ev").value,days=+$("days").value,basis=+$("basis").value;
+  if(!(sv>0)||!(ev>0)||!(days>0)){$("msg").textContent="净值需大于 0，天数需大于 0";$("msg").className="msg error";return;}
+  const total=(ev/sv-1)*100;
+  const cagr=(Math.pow(ev/sv,basis/days)-1)*100;
+  $("stats").innerHTML=[["累计收益率",total.toFixed(2)+"%"],["年化收益率 CAGR",cagr.toFixed(2)+"%"],
+    ["净值倍数",(ev/sv).toFixed(3)+" 倍"],["持有天数",days+" 天"]]
+    .map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  $("msg").textContent="计算完成";$("msg").className="msg success";}
+calc();</script>
+</body>
+</html>

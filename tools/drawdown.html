@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最大回撤计算器 - 净值序列最大回撤与回撤区间分析</title>
+<meta name="description" content="在线计算净值序列的最大回撤、回撤起止区间与恢复情况，量化回撤分析本地完成，数据不上传。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/drawdown.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "最大回撤计算", "description": "在线计算净值序列的最大回撤、回撤起止区间与恢复情况，量化回撤分析本地完成，数据不上传。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/drawdown.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "净值顺序有要求吗？", "acceptedAnswer": {"@type": "Answer", "text": "有。请按时间从早到晚排列，第一行是最早的净值。顺序错了结果就没意义。"}}, {"@type": "Question", "name": "回撤和波动率有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "波动率描述收益的离散程度，回撤描述从高点到低点的实际亏损幅度。同样波动率下，回撤可以差别很大。"}}, {"@type": "Question", "name": "数据会上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。整个计算在浏览器里完成，净值序列不会离开你的设备。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>最大回撤计算</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>最大回撤计算器</h1>
+      <p class="lead">粘贴净值序列，算出最大回撤、发生区间与是否收复新高。</p>
+    </div>
+    <div class="tool-panel">
+<label class="field-label">净值序列（每行一个，或逗号分隔）</label>
+<textarea id="seq" placeholder="1.00&#10;1.05&#10;1.03&#10;1.18&#10;1.10&#10;1.25" spellcheck="false" style="min-height:160px">1.00
+1.05
+1.03
+1.18
+1.10
+1.25</textarea>
+<div class="row"><button class="btn" onclick="calc()">计算回撤</button><button class="btn btn-secondary" onclick="sample()">示例数据</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div>
+<div id="detail" class="content-block" style="display:none">
+  <div class="match-list" id="detailList"></div>
+</div></div>
+    <section class="content-block">
+      <h2>什么是最大回撤计算？</h2>
+      <p>最大回撤（Max Drawdown）是量化回测中最重要的风险指标之一，指净值从历史最高点回落到最低点的最大跌幅。它回答一个关键问题：如果我在这段时间持有，最坏会亏多少。相比波动率，回撤更贴近真实持仓体验。本工具输入一串净值（每行或逗号分隔），本地算出最大回撤幅度和它发生的区间。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用最大回撤计算</h2>
+      <ol class="steps"><li>把净值序列粘贴到输入框，每行一个或逗号分隔，第一个值代表起始净值。</li><li>点「计算」，得到最大回撤百分比、峰值与谷值的位置。</li><li>结果同时给出回撤持续了多少个周期、是否已经收复前高。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>净值顺序有要求吗？</summary><p>有。请按时间从早到晚排列，第一行是最早的净值。顺序错了结果就没意义。</p></details><details class='faq-item'><summary>回撤和波动率有什么区别？</summary><p>波动率描述收益的离散程度，回撤描述从高点到低点的实际亏损幅度。同样波动率下，回撤可以差别很大。</p></details><details class='faq-item'><summary>数据会上传吗？</summary><p>不会。整个计算在浏览器里完成，净值序列不会离开你的设备。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function parseSeq(){const raw=$("seq").value.trim();
+  if(!raw){$("msg").textContent="请先输入净值序列";$("msg").className="msg error";return null;}
+  const parts=raw.split(/[\s,，\n]+/).filter(Boolean).map(Number);
+  if(parts.some(isNaN)){$("msg").textContent="含有无法识别的数字，请检查";$("msg").className="msg error";return null;}
+  if(parts.length<2){$("msg").textContent="至少需要两个净值";$("msg").className="msg error";return null;}
+  return parts;}
+function calc(){const a=parseSeq();if(!a)return;
+  let peak=a[0],peakIdx=0,maxDD=0,ddPeak=0,ddTrough=0;
+  for(let i=1;i<a.length;i++){
+    if(a[i]>peak){peak=a[i];peakIdx=i;}
+    const dd=a[i]/peak-1;
+    if(dd<maxDD){maxDD=dd;ddPeak=peakIdx;ddTrough=i;}}
+  const peakVal=a[ddPeak],troughVal=a[ddTrough];
+  let recover=-1;for(let j=ddTrough+1;j<a.length;j++){if(a[j]>=peakVal){recover=j;break;}}
+  const items=[["最大回撤",(maxDD*100).toFixed(2)+"%"],["回撤周期",(ddTrough-ddPeak)+" 期"],
+    ["峰值净值",peakVal.toFixed(4)],["谷值净值",troughVal.toFixed(4)]];
+  $("stats").innerHTML=items.map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  const lines=["第 "+(ddPeak+1)+" 期见顶 "+peakVal.toFixed(4),"第 "+(ddTrough+1)+" 期见底 "+troughVal.toFixed(4)];
+  lines.push(recover>=0?("第 "+(recover+1)+" 期收复前高，用时 "+(recover-ddTrough)+" 期"):"截至序列结束仍未收复前高");
+  $("detailList").innerHTML=lines.map(t=>"<div class='match-item'>"+t+"</div>").join("");
+  $("detail").style.display="block";
+  $("msg").textContent="计算完成，共 "+a.length+" 个净值点";$("msg").className="msg success";}
+function sample(){$("seq").value=[1.00,1.05,1.03,1.18,1.10,1.25,1.20,1.32].join("\n");calc();}
+calc();</script>
+</body>
+</html>

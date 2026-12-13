@@ -252,6 +252,9 @@ textarea { resize: vertical; min-height: 180px; font-family: var(--font-mono, ui
 .cat-title { font-size: 16px; font-weight: 600; margin: 28px 0 14px; color: var(--text); }
 .empty-hint { text-align: center; color: var(--text-sub); padding: 40px 0; font-size: 14px; }
 
+.trust-note { display: flex; flex-direction: column; gap: 6px; background: var(--code-bg); border-left: 3px solid var(--brand); border-radius: 8px; padding: 14px 18px; margin: 8px 0 24px; font-size: 13px; line-height: 1.7; color: var(--text-sub); }
+.trust-note strong { font-size: 14px; color: var(--brand); font-weight: 600; }
+
 @media (max-width: 600px) {
   .two-col { grid-template-columns: 1fr; }
   .article-head h1 { font-size: 22px; }
