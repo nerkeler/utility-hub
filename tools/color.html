@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>颜色转换工具 - HEX RGB HSL 互转</title>
+<meta name="description" content="免费在线颜色转换工具，HEX、RGB、HSL 三种格式实时互转，带取色器和色块预览，本地处理。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/color.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "颜色转换", "description": "免费在线颜色转换工具，HEX、RGB、HSL 三种格式实时互转，带取色器和色块预览，本地处理。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/color.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HEX 可以写 3 位吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以.#ABC 等价于 #AABBCC，是简写形式。本工具会自动补全为 6 位显示。"}}, {"@type": "Question", "name": "RGBA 和 RGB 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "RGBA 多了一个透明度通道 A，取值 0 到 1。本工具处理不透明的 RGB，透明度可用 CSS 的 opacity 控制。"}}, {"@type": "Question", "name": "HSL 适合什么场景？", "acceptedAnswer": {"@type": "Answer", "text": "HSL 按色相/饱和度/亮度描述颜色，做同色系的深浅变化时比 RGB 直观得多，适合设计系统。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>颜色转换</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>颜色格式转换</h1>
+      <p class="lead">HEX、RGB、HSL 实时互转，附带取色器和预览。</p>
+    </div>
+    <div class="tool-panel">
+<div class="row"><input type="color" id="picker" value="#3370ff" style="width:56px;height:42px;border:none;padding:0;background:none;cursor:pointer">
+  <div id="swatch" style="width:42px;height:42px;border-radius:8px;border:1px solid var(--border);background:#3370ff"></div>
+  <span class="hint">选一个颜色，或直接在下方输入</span></div>
+<label class="field-label">HEX</label><input type="text" id="hex" value="#3370ff">
+<label class="field-label">RGB</label><input type="text" id="rgb" value="rgb(51, 112, 255)">
+<label class="field-label">HSL</label><input type="text" id="hsl" value="hsl(220, 100%, 60%)">
+<div id="msg" class="msg"></div></div>
+    <section class="content-block">
+      <h2>什么是颜色转换？</h2>
+      <p>网页开发中常用的颜色表示法有 HEX（如 #3366FF）、RGB（如 rgb(51,102,255)）和 HSL（色相、饱和度、亮度）。它们表达的是同一种颜色，只是写法不同。设计稿常用 HEX，CSS 动画和计算常用 RGB 或 HSL。本工具可以实时转换三种格式，并直观预览颜色。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用颜色转换</h2>
+      <ol class="steps"><li>在 HEX 框输入颜色值（如 #3366FF），或用取色器选择颜色。</li><li>下方会同步显示对应的 RGB 和 HSL 值。</li><li>也可以直接修改 RGB 或 HSL 输入框，其他格式会同步更新。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>HEX 可以写 3 位吗？</summary><p>可以.#ABC 等价于 #AABBCC，是简写形式。本工具会自动补全为 6 位显示。</p></details><details class='faq-item'><summary>RGBA 和 RGB 有什么区别？</summary><p>RGBA 多了一个透明度通道 A，取值 0 到 1。本工具处理不透明的 RGB，透明度可用 CSS 的 opacity 控制。</p></details><details class='faq-item'><summary>HSL 适合什么场景？</summary><p>HSL 按色相/饱和度/亮度描述颜色，做同色系的深浅变化时比 RGB 直观得多，适合设计系统。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);let busy=false;
+function say(t,c){$("msg").textContent=t;$("msg").className="msg"+(c?" "+c:"");}
+function hexToRgb(h){h=h.replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+  let h=0,s=0,l=(mx+mn)/2;
+  if(d){s=d/(1-Math.abs(2*l-1));
+    switch(mx){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}
+    h*=60;if(h<0)h+=360;}
+  return [Math.round(h),Math.round(s*100),Math.round(l*100)];}
+function hslToRgb(h,s,l){s/=100;l/=100;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  let r,g,b;if(h<60){r=c;g=x;b=0;}else if(h<120){r=x;g=c;b=0;}else if(h<180){r=0;g=c;b=x;}
+  else if(h<240){r=0;g=x;b=c;}else if(h<300){r=x;g=0;b=c;}else{r=c;g=0;b=x;}
+  return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];}
+function render(r,g,b){const hx="#"+[r,g,b].map(v=>v.toString(16).padStart(2,"0")).join("");
+  const [hh,ss,ll]=rgbToHsl(r,g,b);busy=true;
+  $("hex").value=hx;$("rgb").value="rgb("+r+", "+g+", "+b+")";$("hsl").value="hsl("+hh+", "+ss+"%, "+ll+"%)";
+  $("picker").value=hx;$("swatch").style.background=hx;busy=false;}
+$("picker").addEventListener("input",e=>{if(busy)return;const [r,g,b]=hexToRgb(e.target.value);render(r,g,b);});
+$("hex").addEventListener("input",e=>{if(busy)return;const v=e.target.value.trim();
+  if(/^#?[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(v)){const [r,g,b]=hexToRgb(v);render(r,g,b);say("","");}
+  else say("HEX 格式应为 #RGB 或 #RRGGBB","error");});
+$("rgb").addEventListener("input",e=>{if(busy)return;const m=e.target.value.match(/(\d+)\D+(\d+)\D+(\d+)/);
+  if(m){render(Math.min(255,+m[1]),Math.min(255,+m[2]),Math.min(255,+m[3]));say("","");}else say("RGB 格式应为 rgb(r, g, b)","error");});
+$("hsl").addEventListener("input",e=>{if(busy)return;const m=e.target.value.match(/(\d+)\D+(\d+)\D+(\d+)/);
+  if(m){const [r,g,b]=hslToRgb(+m[1]%360,Math.min(100,+m[2]),Math.min(100,+m[3]));render(r,g,b);say("","");}
+  else say("HSL 格式应为 hsl(h, s%, l%)","error");});</script>
+</body>
+</html>

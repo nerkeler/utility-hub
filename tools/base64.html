@@ -1,99 +1,73 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Base64 编码解码工具 - 文本与中文互转</title>
-  <meta name="description" content="免费在线 Base64 编码解码工具，文本与 Base64 相互转换，完美支持中文和 UTF-8，本地处理不上传。">
-  <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 编码解码工具 - 文本与中文 UTF-8 互转</title>
+<meta name="description" content="免费在线 Base64 编码解码工具，文本与 Base64 相互转换，完美支持中文和 UTF-8，本地处理不上传。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/base64.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Base64 编码", "description": "免费在线 Base64 编码解码工具，文本与 Base64 相互转换，完美支持中文和 UTF-8，本地处理不上传。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/base64.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么中文编码后是一串看不懂的字符？", "acceptedAnswer": {"@type": "Answer", "text": "这是正常的。中文经过 UTF-8 编码成多个字节，再转成 Base64 就变成 ASCII 字符串，解码时会还原成原文。"}}, {"@type": "Question", "name": "Base64 是加密吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。Base64 只是编码，任何人都能解码，不能用来保护隐私。真正加密请用 AES 等算法。"}}, {"@type": "Question", "name": "解码失败是什么原因？", "acceptedAnswer": {"@type": "Answer", "text": "常见原因是 Base64 字符串不完整、含非法字符或被截断。请确认复制完整。"}}]}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-      <a href="../index.html" class="back-link">← 返回首页</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>Base64 编码</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>Base64 编码与解码</h1>
+      <p class="lead">文本与 Base64 相互转换，支持中文，本地处理。</p>
     </div>
-  </header>
-
-  <main class="container">
     <div class="tool-panel">
-      <h1 class="panel-title">Base64 编码解码</h1>
-      <p class="panel-desc">文本与 Base64 相互转换，支持中文（UTF-8）。本地处理，数据不上传。</p>
-
-      <div class="row">
-        <button class="btn" onclick="encode()">编码 → Base64</button>
-        <button class="btn btn-secondary" onclick="decode()">解码 ← Base64</button>
-        <button class="btn btn-secondary" onclick="swap()">⇄ 交换</button>
-        <button class="btn btn-secondary" onclick="clearAll()">清空</button>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="ioGrid">
-        <div>
-          <label class="field-label" for="textInput">文本</label>
-          <textarea id="textInput" placeholder="输入要编码的文本，或在此查看解码结果" spellcheck="false"></textarea>
-        </div>
-        <div>
-          <div class="row-between">
-            <label class="field-label" for="b64Input">Base64</label>
-            <button class="btn btn-secondary" onclick="copyB64()" style="padding:4px 10px;font-size:12px;">复制</button>
-          </div>
-          <textarea id="b64Input" placeholder="输入 Base64，或在此查看编码结果" spellcheck="false"></textarea>
-        </div>
-      </div>
-
-      <div id="msg" class="msg"></div>
-    </div>
-  </main>
-
-  <footer class="site-footer">实用工具箱 · 本地处理，保护你的数据隐私</footer>
-
-  <script>
-    const textInput = document.getElementById('textInput');
-    const b64Input = document.getElementById('b64Input');
-    const msg = document.getElementById('msg');
-
-    function setMsg(t, type) { msg.textContent = t; msg.className = 'msg' + (type ? ' ' + type : ''); }
-
-    function encode() {
-      const raw = textInput.value;
-      try {
-        const bytes = new TextEncoder().encode(raw);
-        let bin = '';
-        bytes.forEach(b => bin += String.fromCharCode(b));
-        b64Input.value = btoa(bin);
-        setMsg('编码成功', 'success');
-      } catch (e) { setMsg('编码失败：' + e.message, 'error'); }
-    }
-
-    function decode() {
-      const raw = b64Input.value.trim();
-      if (!raw) { setMsg('请输入 Base64 内容', 'error'); return; }
-      try {
-        const bin = atob(raw);
-        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-        textInput.value = new TextDecoder().decode(bytes);
-        setMsg('解码成功', 'success');
-      } catch (e) { setMsg('解码失败：Base64 格式无效', 'error'); }
-    }
-
-    function swap() {
-      const t = textInput.value;
-      textInput.value = b64Input.value;
-      b64Input.value = t;
-      setMsg('已交换', 'success');
-    }
-
-    function clearAll() { textInput.value = ''; b64Input.value = ''; setMsg(''); }
-
-    function copyB64() {
-      if (!b64Input.value) { setMsg('没有可复制的内容', 'error'); return; }
-      navigator.clipboard.writeText(b64Input.value).then(
-        () => setMsg('已复制到剪贴板', 'success'),
-        () => { b64Input.select(); document.execCommand('copy'); setMsg('已复制到剪贴板', 'success'); }
-      );
-    }
-
-    if (window.innerWidth < 600) document.getElementById('ioGrid').style.gridTemplateColumns = '1fr';
-  </script>
+<div class="row">
+  <button class="btn" onclick="encode()">编码 → Base64</button>
+  <button class="btn btn-secondary" onclick="decode()">解码 ← Base64</button>
+  <button class="btn btn-secondary" onclick="swap()">⇄ 交换</button>
+  <button class="btn btn-secondary" onclick="clearAll()">清空</button>
+</div>
+<div class="two-col">
+  <div><label class="field-label">文本</label><textarea id="text" placeholder="输入要编码的文本，或在此查看解码结果" spellcheck="false"></textarea></div>
+  <div><div class="row-between"><label class="field-label">Base64</label><button class="btn btn-secondary" onclick="copyB64()" style="padding:4px 10px;font-size:12px">复制</button></div>
+  <textarea id="b64" placeholder="输入 Base64，或在此查看编码结果" spellcheck="false"></textarea></div>
+</div>
+<div id="msg" class="msg"></div></div>
+    <section class="content-block">
+      <h2>什么是Base64 编码？</h2>
+      <p>Base64 是一种把二进制数据转换成文本的编码方式，常用于在只支持文本的环境中传输数据，例如邮件附件、URL 参数、接口认证头。标准的 Base64 只能表示 ASCII 字符，因此中文需要先用 UTF-8 编码成字节再转换，否则会乱码。本工具已处理好这一步。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用Base64 编码</h2>
+      <ol class="steps"><li>要编码：在左侧「文本」框输入内容，点「编码 → Base64」，右侧得到结果。</li><li>要解码：在右侧「Base64」框粘贴内容，点「解码 ← Base64」，左侧显示原文。</li><li>点「复制」或「交换」快速处理；中文内容也能正确往返。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>为什么中文编码后是一串看不懂的字符？</summary><p>这是正常的。中文经过 UTF-8 编码成多个字节，再转成 Base64 就变成 ASCII 字符串，解码时会还原成原文。</p></details><details class='faq-item'><summary>Base64 是加密吗？</summary><p>不是。Base64 只是编码，任何人都能解码，不能用来保护隐私。真正加密请用 AES 等算法。</p></details><details class='faq-item'><summary>解码失败是什么原因？</summary><p>常见原因是 Base64 字符串不完整、含非法字符或被截断。请确认复制完整。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="url.html"><span class="rel-dot" style="background:#eb5757"></span>URL 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function say(t,c){$("msg").textContent=t;$("msg").className="msg"+(c?" "+c:"");}
+function encode(){try{const bytes=new TextEncoder().encode($("text").value);
+  let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));$("b64").value=btoa(bin);say("编码成功","success");}
+  catch(e){say("编码失败："+e.message,"error");}}
+function decode(){const raw=$("b64").value.trim();if(!raw){say("请输入 Base64 内容","error");return;}
+  try{const bin=atob(raw);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+    $("text").value=new TextDecoder().decode(bytes);say("解码成功","success");}
+  catch(e){say("解码失败：Base64 格式无效","error");}}
+function swap(){const t=$("text").value;$("text").value=$("b64").value;$("b64").value=t;say("已交换","success");}
+function clearAll(){$("text").value="";$("b64").value="";say("");}
+function copyB64(){if(!$("b64").value){say("没有可复制的内容","error");return;}
+  navigator.clipboard.writeText($("b64").value).then(()=>say("已复制","success"),()=>{$("b64").select();document.execCommand("copy");say("已复制","success");});}</script>
 </body>
 </html>

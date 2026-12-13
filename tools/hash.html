@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哈希计算工具 - SHA-256 / SHA-1 在线生成</title>
+<meta name="description" content="免费在线哈希计算工具，使用浏览器 Web Crypto 生成 SHA-256、SHA-384、SHA-512、SHA-1 摘要，本地处理不上传。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/hash.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "哈希计算", "description": "免费在线哈希计算工具，使用浏览器 Web Crypto 生成 SHA-256、SHA-384、SHA-512、SHA-1 摘要，本地处理不上传。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/hash.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "哈希可以反向解密吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。哈希是单向函数，无法从摘要还原原文。只能拿候选原文重新计算后比对。"}}, {"@type": "Question", "name": "SHA-256 和 MD5 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "SHA-256 输出 256 位、安全性高；MD5 输出 128 位且已被攻破，可人为制造碰撞，不应用于安全场景。本工具不提供 MD5。"}}, {"@type": "Question", "name": "为什么需要在安全上下文使用？", "acceptedAnswer": {"@type": "Answer", "text": "Web Crypto API 要求 HTTPS 或 localhost，本站是 HTTPS，可正常使用。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>哈希计算</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>哈希摘要计算</h1>
+      <p class="lead">计算文本的 SHA 系列哈希值，纯浏览器本地运算。</p>
+    </div>
+    <div class="tool-panel">
+<label class="field-label">输入文本</label>
+<textarea id="txt" placeholder="输入要计算哈希的文本" spellcheck="false"></textarea>
+<div class="row">
+  <select id="algo" style="width:auto">
+    <option value="SHA-256">SHA-256</option><option value="SHA-384">SHA-384</option>
+    <option value="SHA-512">SHA-512</option><option value="SHA-1">SHA-1（不安全）</option>
+  </select>
+  <button class="btn" onclick="compute()">计算</button>
+  <button class="btn btn-secondary" onclick="copyHash()">复制</button>
+</div>
+<label class="field-label">哈希结果</label>
+<textarea id="out" readonly placeholder="哈希值将显示在这里" spellcheck="false" style="min-height:80px"></textarea>
+<div id="msg" class="msg"></div></div>
+    <section class="content-block">
+      <h2>什么是哈希计算？</h2>
+      <p>哈希函数把任意长度的内容映射成固定长度的字符串，常用于校验文件完整性、存储密码摘要、生成数据指纹。SHA-256 是目前最常用的安全哈希算法，输出 64 位十六进制字符。SHA-1 已被证明不安全，仅用于兼容旧系统。本工具基于浏览器原生 Web Crypto API，速度快且数据不上传。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用哈希计算</h2>
+      <ol class="steps"><li>在输入框粘贴或输入要计算的文本。</li><li>在算法下拉框选择 SHA-256、SHA-384、SHA-512 或 SHA-1。</li><li>点「计算」得到哈希值，点「复制」取走结果。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>哈希可以反向解密吗？</summary><p>不能。哈希是单向函数，无法从摘要还原原文。只能拿候选原文重新计算后比对。</p></details><details class='faq-item'><summary>SHA-256 和 MD5 有什么区别？</summary><p>SHA-256 输出 256 位、安全性高；MD5 输出 128 位且已被攻破，可人为制造碰撞，不应用于安全场景。本工具不提供 MD5。</p></details><details class='faq-item'><summary>为什么需要在安全上下文使用？</summary><p>Web Crypto API 要求 HTTPS 或 localhost，本站是 HTTPS，可正常使用。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function say(t,c){$("msg").textContent=t;$("msg").className="msg"+(c?" "+c:"");}
+function toHex(buf){return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");}
+async function compute(){if(!$("txt").value){say("请先输入文本","error");return;}
+  try{const data=new TextEncoder().encode($("txt").value);
+    const buf=await crypto.subtle.digest($("algo").value,data);
+    $("out").value=toHex(buf);say("计算完成","success");}
+  catch(e){say("计算失败："+e.message,"error");}}
+function copyHash(){if(!$("out").value){say("没有可复制的内容","error");return;}
+  navigator.clipboard.writeText($("out").value).then(()=>say("已复制","success"),()=>{$("out").select();document.execCommand("copy");say("已复制","success");});}</script>
+</body>
+</html>

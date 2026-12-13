@@ -1,108 +1,74 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JSON 格式化工具 - 在线美化压缩校验</title>
-  <meta name="description" content="免费在线 JSON 格式化工具，一键美化、压缩、校验 JSON 数据，本地处理不上传，支持中文。">
-  <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON 格式化工具 - 在线美化压缩校验排序</title>
+<meta name="description" content="免费在线 JSON 格式化工具，一键美化、压缩、校验 JSON，支持按键名排序。纯浏览器本地处理，数据不上传。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/json.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "JSON 格式化", "description": "免费在线 JSON 格式化工具，一键美化、压缩、校验 JSON，支持按键名排序。纯浏览器本地处理，数据不上传。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/json.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "格式化会改变数据内容吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。格式化只调整空白和缩进，不改变任何键和值。勾选按键名排序会改变键的顺序，但数据本身完全一致。"}}, {"@type": "Question", "name": "为什么提示 JSON 格式错误？", "acceptedAnswer": {"@type": "Answer", "text": "常见原因有：多写或少写了逗号、引号用了中文引号、注释不是合法 JSON、末尾多余逗号。错误信息会指出大致位置。"}}, {"@type": "Question", "name": "支持很大的 JSON 文件吗？", "acceptedAnswer": {"@type": "Answer", "text": "支持。处理在浏览器本地进行，不受服务端上传限制，但超大文件（数十 MB）可能让浏览器短暂无响应。"}}]}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-      <a href="../index.html" class="back-link">← 返回首页</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>JSON 格式化</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>JSON 格式化与校验</h1>
+      <p class="lead">粘贴 JSON 即可美化、压缩、校验。全部在浏览器本地完成，不上传数据。</p>
     </div>
-  </header>
-
-  <main class="container">
     <div class="tool-panel">
-      <h1 class="panel-title">JSON 格式化</h1>
-      <p class="panel-desc">粘贴 JSON，美化或压缩。所有处理在浏览器本地完成。</p>
-
-      <label class="field-label" for="input">输入 JSON</label>
-      <textarea id="input" placeholder='例如：{"name":"张三","age":18,"skills":["Python","Go"]}' spellcheck="false"></textarea>
-
-      <div class="row">
-        <button class="btn" onclick="formatJson()">格式化</button>
-        <button class="btn btn-secondary" onclick="minifyJson()">压缩</button>
-        <label class="hint"><input type="checkbox" id="sortKeys"> 按键名排序</label>
-      </div>
-
-      <div id="msg" class="msg"></div>
-
-      <div class="row-between" style="margin-top:16px;">
-        <label class="field-label" for="output" style="margin:0;">输出结果</label>
-        <button class="btn btn-secondary" onclick="copyOutput()">复制结果</button>
-      </div>
-      <textarea id="output" readonly placeholder="结果将显示在这里" spellcheck="false"></textarea>
-      <div id="stat" class="stat"></div>
-    </div>
-  </main>
-
-  <footer class="site-footer">实用工具箱 · 本地处理，保护你的数据隐私</footer>
-
-  <script>
-    const input = document.getElementById('input');
-    const output = document.getElementById('output');
-    const msg = document.getElementById('msg');
-    const stat = document.getElementById('stat');
-
-    function setMsg(text, type) {
-      msg.textContent = text;
-      msg.className = 'msg' + (type ? ' ' + type : '');
-    }
-
-    function sortDeep(obj) {
-      if (Array.isArray(obj)) return obj.map(sortDeep);
-      if (obj && typeof obj === 'object') {
-        const sorted = {};
-        Object.keys(obj).sort().forEach(k => { sorted[k] = sortDeep(obj[k]); });
-        return sorted;
-      }
-      return obj;
-    }
-
-    function parse() {
-      const raw = input.value.trim();
-      if (!raw) { setMsg('请先输入 JSON', 'error'); return null; }
-      try {
-        let data = JSON.parse(raw);
-        if (document.getElementById('sortKeys').checked) data = sortDeep(data);
-        return data;
-      } catch (e) {
-        setMsg('JSON 格式错误：' + e.message, 'error');
-        return null;
-      }
-    }
-
-    function formatJson() {
-      const data = parse();
-      if (data === null) return;
-      output.value = JSON.stringify(data, null, 2);
-      setMsg('格式化成功', 'success');
-      updateStat();
-    }
-
-    function minifyJson() {
-      const data = parse();
-      if (data === null) return;
-      output.value = JSON.stringify(data);
-      setMsg('压缩成功', 'success');
-      updateStat();
-    }
-
-    function updateStat() {
-      stat.textContent = `输入 ${input.value.length} 字符 · 输出 ${output.value.length} 字符`;
-    }
-
-    function copyOutput() {
-      if (!output.value) { setMsg('没有可复制的内容', 'error'); return; }
-      navigator.clipboard.writeText(output.value).then(
-        () => setMsg('已复制到剪贴板', 'success'),
-        () => { output.select(); document.execCommand('copy'); setMsg('已复制到剪贴板', 'success'); }
-      );
-    }
-  </script>
+<label class="field-label">输入 JSON</label>
+<textarea id="in" placeholder='例如：{"name":"张三","age":18,"skills":["Python","Go"]}' spellcheck="false"></textarea>
+<div class="row">
+  <button class="btn" onclick="doFormat()">格式化</button>
+  <button class="btn btn-secondary" onclick="doMin()">压缩</button>
+  <label class="hint"><input type="checkbox" id="sort"> 按键名排序</label>
+</div>
+<div id="msg" class="msg"></div>
+<div class="row-between" style="margin-top:16px;">
+  <label class="field-label" style="margin:0">输出结果</label>
+  <button class="btn btn-secondary" onclick="copyOut()">复制结果</button>
+</div>
+<textarea id="out" readonly placeholder="结果将显示在这里" spellcheck="false"></textarea>
+<div class="stat" id="stat"></div></div>
+    <section class="content-block">
+      <h2>什么是JSON 格式化？</h2>
+      <p>JSON（JavaScript Object Notation）是一种轻量级的数据交换格式，广泛用于接口返回、配置文件和数据存储。JSON 格式化工具能把压缩成一行的 JSON 按缩进展开，方便阅读和调试；同时能快速发现括号缺失、引号不匹配等语法错误。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用JSON 格式化</h2>
+      <ol class="steps"><li>把 JSON 文本粘贴到输入框，或直接从编辑器复制过来。</li><li>点击「格式化」缩进排版，或「压缩」去掉所有空白变成一行。</li><li>如有语法错误，下方会显示具体位置；确认无误后点「复制结果」。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>格式化会改变数据内容吗？</summary><p>不会。格式化只调整空白和缩进，不改变任何键和值。勾选按键名排序会改变键的顺序，但数据本身完全一致。</p></details><details class='faq-item'><summary>为什么提示 JSON 格式错误？</summary><p>常见原因有：多写或少写了逗号、引号用了中文引号、注释不是合法 JSON、末尾多余逗号。错误信息会指出大致位置。</p></details><details class='faq-item'><summary>支持很大的 JSON 文件吗？</summary><p>支持。处理在浏览器本地进行，不受服务端上传限制，但超大文件（数十 MB）可能让浏览器短暂无响应。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a><a class="rel-link" href="url.html"><span class="rel-dot" style="background:#eb5757"></span>URL 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function say(t,c){$("msg").textContent=t;$("msg").className="msg"+(c?" "+c:"");}
+function sortDeep(o){if(Array.isArray(o))return o.map(sortDeep);
+  if(o&&typeof o==="object"){const r={};Object.keys(o).sort().forEach(k=>r[k]=sortDeep(o[k]));return r;}return o;}
+function parse(){const raw=$("in").value.trim();if(!raw){say("请先输入 JSON","error");return null;}
+  try{let d=JSON.parse(raw);if($("sort").checked)d=sortDeep(d);return d;}
+  catch(e){say("JSON 格式错误："+e.message,"error");return null;}}
+function doFormat(){const d=parse();if(d===null)return;$("out").value=JSON.stringify(d,null,2);say("格式化成功","success");stat();}
+function doMin(){const d=parse();if(d===null)return;$("out").value=JSON.stringify(d);say("压缩成功","success");stat();}
+function stat(){$("stat").textContent="输入 "+$("in").value.length+" 字符 · 输出 "+$("out").value.length+" 字符";}
+function copyOut(){if(!$("out").value){say("没有可复制的内容","error");return;}
+  navigator.clipboard.writeText($("out").value).then(()=>say("已复制","success"),()=>{$("out").select();document.execCommand("copy");say("已复制","success");});}</script>
 </body>
 </html>

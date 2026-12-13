@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正则表达式测试工具 - 在线 Regex 调试匹配</title>
+<meta name="description" content="免费在线正则表达式测试工具，实时匹配文本、高亮结果、显示捕获组，支持常用修饰符，本地运行。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/regex.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "正则测试", "description": "免费在线正则表达式测试工具，实时匹配文本、高亮结果、显示捕获组，支持常用修饰符，本地运行。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/regex.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "为什么要勾选 g 修饰符？", "acceptedAnswer": {"@type": "Answer", "text": "不加 g 只匹配第一个结果；加 g 会找出全部匹配。做批量提取时通常需要勾选。"}}, {"@type": "Question", "name": "如何匹配中文？", "acceptedAnswer": {"@type": "Answer", "text": "直接写中文字符即可，例如 [\\u4e00-\\u9fa5]+ 匹配连续中文，或直接用字面量。"}}, {"@type": "Question", "name": "正则里的 $ 和 ^ 是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "^ 匹配行（或字符串）开头，$ 匹配结尾。勾选 m 后 ^ $ 会匹配每一行的首尾。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>正则测试</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>正则表达式测试</h1>
+      <p class="lead">实时调试正则，高亮匹配结果，列出捕获组。</p>
+    </div>
+    <div class="tool-panel">
+<div class="two-col">
+  <div><label class="field-label">正则表达式</label><input type="text" id="pattern" placeholder="例如：\d{4}-\d{2}-\d{2}" value="\d{4}-\d{2}-\d{2}"></div>
+  <div><label class="field-label">修饰符</label><div class="row" style="gap:16px;margin-top:8px">
+    <label class="hint"><input type="checkbox" id="fg" checked> g 全局</label>
+    <label class="hint"><input type="checkbox" id="fi"> i 忽略大小写</label>
+    <label class="hint"><input type="checkbox" id="fm"> m 多行</label>
+  </div></div>
+</div>
+<label class="field-label">测试文本</label>
+<textarea id="text" placeholder="输入要测试的文本" style="min-height:140px">订单日期 2024-01-15，发货 2024-02-20。</textarea>
+<div id="msg" class="msg"></div>
+<label class="field-label">匹配结果</label>
+<div id="matches" class="match-list"></div></div>
+    <section class="content-block">
+      <h2>什么是正则测试？</h2>
+      <p>正则表达式（Regex）是用来描述字符串模式的强大工具，常用于表单校验、文本提取、批量替换。写正则时容易在转义、贪婪匹配、边界条件上出错，用测试工具即时验证是最高效的方式。本工具在浏览器本地执行，输入即时反馈。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用正则测试</h2>
+      <ol class="steps"><li>在「正则表达式」框输入模式，不需要写两端的 / 。</li><li>按需要勾选修饰符：g 全局、i 忽略大小写、m 多行。</li><li>在「测试文本」框输入内容，匹配结果会自动高亮并列出详情。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>为什么要勾选 g 修饰符？</summary><p>不加 g 只匹配第一个结果；加 g 会找出全部匹配。做批量提取时通常需要勾选。</p></details><details class='faq-item'><summary>如何匹配中文？</summary><p>直接写中文字符即可，例如 [\u4e00-\u9fa5]+ 匹配连续中文，或直接用字面量。</p></details><details class='faq-item'><summary>正则里的 $ 和 ^ 是什么意思？</summary><p>^ 匹配行（或字符串）开头，$ 匹配结尾。勾选 m 后 ^ $ 会匹配每一行的首尾。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="url.html"><span class="rel-dot" style="background:#eb5757"></span>URL 编码</a><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function run(){const p=$("pattern").value,m=$("text").value;let flags="";
+  if($("fg").checked)flags+="g";if($("fi").checked)flags+="i";if($("fm").checked)flags+="m";
+  const box=$("matches"),msg=$("msg");
+  if(!p){box.innerHTML="";msg.textContent="";return;}
+  let re;try{re=new RegExp(p,flags);}catch(e){msg.textContent="正则语法错误："+e.message;msg.className="msg error";box.innerHTML="";return;}
+  const out=[];let match,count=0;
+  while((match=re.exec(m))!==null){count++;
+    const groups=match.slice(1).map((g,i)=>"<span class='tag'>组"+(i+1)+"</span> "+escapeHtml(g===undefined?"(未参与)":g)).join("　");
+    out.push("<div class='match-item'><strong>"+escapeHtml(match[0])+"</strong><span class='pos'>位置 "+match.index+(groups?"　"+groups:"")+"</span></div>");
+    if(!flags.includes("g"))break;
+    if(match[0]==="")re.lastIndex++;}
+  box.innerHTML=out.join("")||"<span class='hint'>没有匹配结果</span>";
+  msg.textContent="共 "+count+" 处匹配";msg.className="msg success";}
+function escapeHtml(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+["pattern","text","fg","fi","fm"].forEach(id=>{$(id).addEventListener("input",run);$(id).addEventListener("change",run);});
+run();</script>
+</body>
+</html>

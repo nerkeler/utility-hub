@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>字数统计工具 - 在线统计字符词数行数</title>
+<meta name="description" content="免费在线字数统计工具，实时统计字符数、中文汉字数、单词数、行数、段落数和字数，本地处理。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/wordcount.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "字数统计", "description": "免费在线字数统计工具，实时统计字符数、中文汉字数、单词数、行数、段落数和字数，本地处理。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/wordcount.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "字符数和字数有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "字符数包含空格、标点和换行；字数通常指汉字或单词。英文「hello world」是 11 个字符、2 个单词。"}}, {"@type": "Question", "name": "中文按什么统计？", "acceptedAnswer": {"@type": "Answer", "text": "本工具分别给出总字符数和中文汉字数（Unicode 汉字区间），投稿时按要求取对应数字。"}}, {"@type": "Question", "name": "阅读时间是准的？", "acceptedAnswer": {"@type": "Answer", "text": "按中文约每分钟 300 字、英文约每分钟 200 词估算，仅供参考。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>字数统计</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>字数与文本统计</h1>
+      <p class="lead">实时统计字符、汉字、单词、行数、段落和阅读时间。</p>
+    </div>
+    <div class="tool-panel">
+<textarea id="txt" placeholder="粘贴文本，统计结果实时更新" style="min-height:220px"></textarea>
+<div class="stats-grid" id="stats"></div></div>
+    <section class="content-block">
+      <h2>什么是字数统计？</h2>
+      <p>字数统计是写作、投稿、论文和文案工作中最常用的辅助功能。不同场景对「字数」的定义不同：中文通常按汉字计，英文按单词计，程序开发则关心字符数和字节数。本工具一次性给出多个维度，帮你准确掌握文本规模。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用字数统计</h2>
+      <ol class="steps"><li>把文本粘贴到输入框，统计结果会实时更新。</li><li>查看字符数、中文汉字数、单词数、行数和段落数等指标。</li><li>需要复制到别处时，点对应指标后的「复制」按钮。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>字符数和字数有什么区别？</summary><p>字符数包含空格、标点和换行；字数通常指汉字或单词。英文「hello world」是 11 个字符、2 个单词。</p></details><details class='faq-item'><summary>中文按什么统计？</summary><p>本工具分别给出总字符数和中文汉字数（Unicode 汉字区间），投稿时按要求取对应数字。</p></details><details class='faq-item'><summary>阅读时间是准的？</summary><p>按中文约每分钟 300 字、英文约每分钟 200 词估算，仅供参考。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="uuid.html"><span class="rel-dot" style="background:#00b8d9"></span>UUID 生成</a><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function count(){const t=$("txt").value;
+  const chars=t.length,han=(t.match(/[\u4e00-\u9fa5]/g)||[]).length;
+  const words=(t.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;
+  const lines=t?t.split(/\r?\n/).length:0;
+  const paras=t.split(/\n\s*\n/).filter(p=>p.trim()).length;
+  const bytes=new TextEncoder().encode(t).length;
+  const read=Math.ceil(han/300+words/200);
+  const items=[["字符数",chars],["中文汉字",han],["英文单词",words],["行数",lines],["段落数",paras],["UTF-8 字节",bytes],["预计阅读",read+" 分钟"]];
+  $("stats").innerHTML=items.map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");}
+$("txt").addEventListener("input",count);count();</script>
+</body>
+</html>

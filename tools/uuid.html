@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UUID 生成器 - 在线批量生成 GUID</title>
+<meta name="description" content="免费在线 UUID 生成器，使用浏览器加密随机数批量生成 RFC4122 v4 UUID / GUID，本地生成不联网。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/uuid.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "UUID 生成", "description": "免费在线 UUID 生成器，使用浏览器加密随机数批量生成 RFC4122 v4 UUID / GUID，本地生成不联网。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/uuid.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "UUID 会重复吗？", "acceptedAnswer": {"@type": "Answer", "text": "v4 UUID 有 122 位随机性，随机碰撞的概率低到可以忽略，实践中视为唯一。"}}, {"@type": "Question", "name": "UUID 和 GUID 一样吗？", "acceptedAnswer": {"@type": "Answer", "text": "基本一样。GUID 是微软对 UUID 的实现称呼，格式和算法兼容。"}}, {"@type": "Question", "name": "生成的 UUID 安全吗？", "acceptedAnswer": {"@type": "Answer", "text": "本工具使用浏览器 crypto.getRandomValues 加密级随机源，可用于会话标识等安全场景。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>UUID 生成</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>UUID / GUID 生成器</h1>
+      <p class="lead">基于加密级随机数批量生成 v4 UUID，一次可生成多个。</p>
+    </div>
+    <div class="tool-panel">
+<div class="row">
+  <label class="hint" for="count">生成数量：</label>
+  <input type="number" id="count" value="10" min="1" max="100" style="width:90px">
+  <button class="btn" onclick="gen()">生成</button>
+  <button class="btn btn-secondary" onclick="copyAll()">全部复制</button>
+</div>
+<textarea id="out" readonly placeholder="生成的 UUID 将显示在这里，每行一个" spellcheck="false" style="min-height:240px"></textarea>
+<div id="msg" class="msg"></div></div>
+    <section class="content-block">
+      <h2>什么是UUID 生成？</h2>
+      <p>UUID（通用唯一识别码）是一个 128 位的标识符，通常写成 8-4-4-4-12 的十六进制格式，例如 550e8400-e29b-41d4-a716-446655440000。v4 UUID 使用随机数生成，碰撞概率极低，广泛用于数据库主键、请求追踪 ID、会话标识等场景。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用UUID 生成</h2>
+      <ol class="steps"><li>设置一次要生成的数量（1 到 100）。</li><li>点「生成」，列表会显示每个 UUID。</li><li>点「全部复制」一次性取走所有结果，每行一个。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>UUID 会重复吗？</summary><p>v4 UUID 有 122 位随机性，随机碰撞的概率低到可以忽略，实践中视为唯一。</p></details><details class='faq-item'><summary>UUID 和 GUID 一样吗？</summary><p>基本一样。GUID 是微软对 UUID 的实现称呼，格式和算法兼容。</p></details><details class='faq-item'><summary>生成的 UUID 安全吗？</summary><p>本工具使用浏览器 crypto.getRandomValues 加密级随机源，可用于会话标识等安全场景。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="wordcount.html"><span class="rel-dot" style="background:#00b8d9"></span>字数统计</a><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function say(t,c){$("msg").textContent=t;$("msg").className="msg"+(c?" "+c:"");}
+function uuidv4(){if(crypto.randomUUID)return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=crypto.getRandomValues(new Uint8Array(1))[0]&15;
+    return (c==="x"?r:(r&3)|8).toString(16);});}
+function gen(){let n=parseInt($("count").value,10);if(isNaN(n)||n<1||n>100){say("数量需在 1 到 100 之间","error");return;}
+  const arr=[];for(let i=0;i<n;i++)arr.push(uuidv4());$("out").value=arr.join("\n");say("已生成 "+n+" 个 UUID","success");}
+function copyAll(){if(!$("out").value){say("请先生成","error");return;}
+  navigator.clipboard.writeText($("out").value).then(()=>say("已复制","success"),()=>{$("out").select();document.execCommand("copy");say("已复制","success");});}
+gen();</script>
+</body>
+</html>

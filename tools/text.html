@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文本行处理工具 - 去重排序去空行加行号</title>
+<meta name="description" content="免费在线文本行处理工具，批量去重、排序、去空行、加行号、去首尾空格，本地处理不上传。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/text.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "文本处理", "description": "免费在线文本行处理工具，批量去重、排序、去空行、加行号、去首尾空格，本地处理不上传。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/text.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "去重会保留原来的顺序吗？", "acceptedAnswer": {"@type": "Answer", "text": "会。「去重（保序）」保留每个值第一次出现的位置；「去重并排序」则会改变顺序。"}}, {"@type": "Question", "name": "排序是按什么规则？", "acceptedAnswer": {"@type": "Answer", "text": "按 Unicode 字符顺序做字典序排列，中文按拼音编码排序，数字会按字符串比较（如 10 排在 2 前面）。"}}, {"@type": "Question", "name": "数据会上传吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。所有操作都在浏览器本地完成，关闭页面即消失。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>文本处理</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>文本行批处理</h1>
+      <p class="lead">批量去重、排序、去空行、加行号、修剪空白。</p>
+    </div>
+    <div class="tool-panel">
+<textarea id="in" placeholder="每行一条文本" style="min-height:180px"></textarea>
+<div class="row">
+  <button class="btn btn-secondary" onclick="op('dedupe')">去重（保序）</button>
+  <button class="btn btn-secondary" onclick="op('sort')">去重并排序</button>
+  <button class="btn btn-secondary" onclick="op('blank')">去空行</button>
+  <button class="btn btn-secondary" onclick="op('trim')">去首尾空格</button>
+  <button class="btn btn-secondary" onclick="op('number')">加行号</button>
+  <button class="btn" onclick="copyOut()">复制结果</button>
+</div>
+<label class="field-label">输出</label>
+<textarea id="out" readonly placeholder="处理结果" spellcheck="false" style="min-height:180px"></textarea>
+<div id="msg" class="msg"></div></div>
+    <section class="content-block">
+      <h2>什么是文本处理？</h2>
+      <p>处理名单、日志、数据清单时，经常需要做重复行清理、排序、去掉空行等操作。手工处理既慢又容易漏，用文本行批处理工具可以一键完成。所有操作在本地浏览器进行，适合处理敏感数据。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用文本处理</h2>
+      <ol class="steps"><li>把文本粘贴到输入框，每行一条。</li><li>点击需要的操作按钮，结果会立即更新到下方输出框。</li><li>多个操作可以依次执行，最后点「复制结果」取走。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>去重会保留原来的顺序吗？</summary><p>会。「去重（保序）」保留每个值第一次出现的位置；「去重并排序」则会改变顺序。</p></details><details class='faq-item'><summary>排序是按什么规则？</summary><p>按 Unicode 字符顺序做字典序排列，中文按拼音编码排序，数字会按字符串比较（如 10 排在 2 前面）。</p></details><details class='faq-item'><summary>数据会上传吗？</summary><p>不会。所有操作都在浏览器本地完成，关闭页面即消失。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function say(t,c){$("msg").textContent=t;$("msg").className="msg"+(c?" "+c:"");}
+function lines(){return $("in").value.split(/\r?\n/);}
+function op(kind){let arr=lines();
+  if(kind==="dedupe"){const s=new Set();arr=arr.filter(x=>{if(s.has(x))return false;s.add(x);return true;});}
+  else if(kind==="sort"){arr=[...new Set(arr)].sort((a,b)=>a.localeCompare(b,"zh-CN"));}
+  else if(kind==="blank"){arr=arr.filter(x=>x.trim()!=="");}
+  else if(kind==="trim"){arr=arr.map(x=>x.trim());}
+  else if(kind==="number"){arr=arr.map((x,i)=>(i+1)+". "+x);}
+  $("out").value=arr.join("\n");say("处理完成，共 "+arr.length+" 行","success");}
+function copyOut(){if(!$("out").value){say("没有可复制的内容","error");return;}
+  navigator.clipboard.writeText($("out").value).then(()=>say("已复制","success"),()=>{$("out").select();document.execCommand("copy");say("已复制","success");});}</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nerkeler.github.io/utility-hub/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/json.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/timestamp.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/image.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/base64.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/url.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/hash.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/uuid.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/password.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/regex.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/color.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/wordcount.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/tools/text.html</loc><changefreq>monthly</changefreq></url>
+</urlset>

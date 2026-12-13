@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URL 编码解码工具 - 在线 Percent Encoding 转换</title>
+<meta name="description" content="免费在线 URL 编码解码工具，对网址参数进行 Percent Encoding 编码与解码，支持中文，本地处理。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/url.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "URL 编码", "description": "免费在线 URL 编码解码工具，对网址参数进行 Percent Encoding 编码与解码，支持中文，本地处理。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/url.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "空格编码成 %20 还是 +？", "acceptedAnswer": {"@type": "Answer", "text": "两种都常见。encodeURIComponent 用 %20（本工具），表单提交 application/x-www-form-urlencoded 用 +。解码时本工具会同时处理两者。"}}, {"@type": "Question", "name": "为什么中文编码后变长了？", "acceptedAnswer": {"@type": "Answer", "text": "一个中文字符在 UTF-8 下占 3 个字节，每个字节转成 %XX，所以变成 9 个字符，这是正常现象。"}}, {"@type": "Question", "name": "编码整个 URL 会出错吗？", "acceptedAnswer": {"@type": "Answer", "text": "会把 : / ? & 等分隔符也编码掉。若只想编码参数值，请只选中参数部分单独编码。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>URL 编码</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>URL 编码与解码</h1>
+      <p class="lead">对网址和参数做 Percent Encoding 编码/解码，中文自动处理。</p>
+    </div>
+    <div class="tool-panel">
+<div class="row">
+  <button class="btn" onclick="doEncode()">编码</button>
+  <button class="btn btn-secondary" onclick="doDecode()">解码</button>
+  <button class="btn btn-secondary" onclick="swap()">⇄ 交换</button>
+  <button class="btn btn-secondary" onclick="clearAll()">清空</button>
+</div>
+<div class="two-col">
+  <div><label class="field-label">原始文本</label><textarea id="raw" placeholder="输入文字或网址" spellcheck="false"></textarea></div>
+  <div><label class="field-label">编码结果</label><textarea id="coded" placeholder="URL 编码结果" spellcheck="false"></textarea></div>
+</div>
+<div id="msg" class="msg"></div></div>
+    <section class="content-block">
+      <h2>什么是URL 编码？</h2>
+      <p>URL 编码（也叫百分号编码）把 URL 中不安全的字符转换成 % 加两位十六进制数的形式。例如空格变成 %20，中文「你」变成 %E4%BD%A0。在拼接查询参数、处理接口回调地址时经常需要它，避免特殊字符破坏 URL 结构。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用URL 编码</h2>
+      <ol class="steps"><li>在「原始文本」框输入要编码的文字或完整网址。</li><li>点「编码」得到 URL 安全字符串；点「解码」把 %XX 还原成原文。</li><li>编码结果可直接用于查询参数；中文和空格都会被正确处理。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>空格编码成 %20 还是 +？</summary><p>两种都常见。encodeURIComponent 用 %20（本工具），表单提交 application/x-www-form-urlencoded 用 +。解码时本工具会同时处理两者。</p></details><details class='faq-item'><summary>为什么中文编码后变长了？</summary><p>一个中文字符在 UTF-8 下占 3 个字节，每个字节转成 %XX，所以变成 9 个字符，这是正常现象。</p></details><details class='faq-item'><summary>编码整个 URL 会出错吗？</summary><p>会把 : / ? &amp; 等分隔符也编码掉。若只想编码参数值，请只选中参数部分单独编码。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="regex.html"><span class="rel-dot" style="background:#eb5757"></span>正则测试</a><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="image.html"><span class="rel-dot" style="background:#ff7d00"></span>图片压缩</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+function say(t,c){$("msg").textContent=t;$("msg").className="msg"+(c?" "+c:"");}
+function doEncode(){$("coded").value=encodeURIComponent($("raw").value);say("编码完成","success");}
+function doDecode(){try{$("raw").value=decodeURIComponent($("coded").value.replace(/\+/g," "));say("解码完成","success");}
+  catch(e){say("解码失败：含非法 % 序列","error");}}
+function swap(){const t=$("raw").value;$("raw").value=$("coded").value;$("coded").value=t;}
+function clearAll(){$("raw").value="";$("coded").value="";say("");}</script>
+</body>
+</html>

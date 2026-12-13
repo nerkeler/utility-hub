@@ -1,119 +1,97 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>图片压缩工具 - 在线减小图片体积</title>
-  <meta name="description" content="免费在线图片压缩工具，本地调整质量压缩 JPG/PNG/WEBP 图片，减小文件体积，图片不上传服务器。">
-  <link rel="stylesheet" href="../styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片压缩工具 - 在线减小 JPG PNG WEBP 图片体积</title>
+<meta name="description" content="免费在线图片压缩工具，本地调整质量压缩 JPG、PNG、WEBP 图片，减小文件体积，图片不上传服务器。">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/tools/image.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "图片压缩", "description": "免费在线图片压缩工具，本地调整质量压缩 JPG、PNG、WEBP 图片，减小文件体积，图片不上传服务器。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/tools/image.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "图片会上传到服务器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。整个压缩过程通过浏览器 Canvas 在本地完成，你的图片不会离开设备。"}}, {"@type": "Question", "name": "压缩后反而变大了怎么办？", "acceptedAnswer": {"@type": "Answer", "text": "PNG 图片在质量较高时可能出现这种情况。可以换用 WEBP 格式或降低质量；本工具会显示压缩前后对比，方便你选择。"}}, {"@type": "Question", "name": "透明背景会保留吗？", "acceptedAnswer": {"@type": "Answer", "text": "选择 PNG 或 WEBP 格式可保留透明背景；JPG 不支持透明，透明区域会填充为白色。"}}]}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-      <a href="../index.html" class="back-link">← 返回首页</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+    <a href="../index.html" class="back-link">← 返回工具列表</a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><span>图片压缩</span></nav>
+  <article>
+    <div class="article-head">
+      <h1>图片压缩</h1>
+      <p class="lead">本地压缩图片，可调质量和输出格式，图片不会上传到服务器。</p>
     </div>
-  </header>
-
-  <main class="container">
     <div class="tool-panel">
-      <h1 class="panel-title">图片压缩</h1>
-      <p class="panel-desc">在浏览器本地压缩图片，图片不会上传。可调质量和输出格式。</p>
-
-      <label class="field-label" for="file">选择图片</label>
-      <input type="file" id="file" accept="image/*">
-
-      <div class="row" style="margin-top:20px;">
-        <label class="hint" for="quality">压缩质量：<strong id="qualityVal">0.8</strong></label>
-        <input type="range" id="quality" min="0.1" max="1" step="0.05" value="0.8" style="flex:1;min-width:160px;">
-      </div>
-      <div class="row">
-        <label class="hint" for="format">输出格式：</label>
-        <select id="format" style="width:auto;">
-          <option value="image/jpeg">JPG</option>
-          <option value="image/webp">WEBP</option>
-          <option value="image/png">PNG</option>
-          <option value="original">保持原格式</option>
-        </select>
-      </div>
-
-      <div class="row">
-        <button class="btn" id="compressBtn" onclick="compress()" disabled>压缩</button>
-      </div>
-
-      <div id="msg" class="msg"></div>
-
-      <div id="result" style="display:none;margin-top:24px;border-top:1px solid var(--border);padding-top:20px;">
-        <h2 style="font-size:15px;margin:0 0 12px;">压缩结果</h2>
-        <div id="stat" class="stat" style="margin-bottom:16px;"></div>
-        <div><img id="preview" style="max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--border);"></div>
-        <div class="row" style="margin-top:16px;">
-          <button class="btn" onclick="download()">下载压缩图片</button>
-        </div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="site-footer">实用工具箱 · 本地处理，保护你的数据隐私</footer>
-
-  <script>
-    let currentFile = null, resultUrl = null, resultName = '';
-
-    document.getElementById('file').addEventListener('change', e => {
-      currentFile = e.target.files[0] || null;
-      document.getElementById('compressBtn').disabled = !currentFile;
-      document.getElementById('msg').textContent = '';
-      if (currentFile) document.getElementById('msg').textContent = `已选择：${currentFile.name}（${fmtSize(currentFile.size)}）`;
-    });
-    document.getElementById('quality').addEventListener('input', e => {
-      document.getElementById('qualityVal').textContent = e.target.value;
-    });
-
-    function fmtSize(b) {
-      return b < 1024 ? b + ' B' : b < 1048576 ? (b/1024).toFixed(1) + ' KB' : (b/1048576).toFixed(2) + ' MB';
-    }
-
-    function compress() {
-      if (!currentFile) return;
-      const msg = document.getElementById('msg');
-      const quality = parseFloat(document.getElementById('quality').value);
-      const fmtSel = document.getElementById('format').value;
-      const mime = fmtSel === 'original' ? currentFile.type : fmtSel;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width; canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
-          if (mime === 'image/jpeg' || mime === 'image/webp') {
-            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-          }
-          ctx.drawImage(img, 0, 0);
-          canvas.toBlob(blob => {
-            if (!blob) { msg.textContent = '压缩失败，请换一张图片试试'; msg.className = 'msg error'; return; }
-            if (resultUrl) URL.revokeObjectURL(resultUrl);
-            resultUrl = URL.createObjectURL(blob);
-            const ext = mime.split('/')[1].replace('jpeg', 'jpg');
-            resultName = currentFile.name.replace(/\.[^.]+$/, '') + '-compressed.' + ext;
-            document.getElementById('preview').src = resultUrl;
-            document.getElementById('stat').textContent = `原图 ${fmtSize(currentFile.size)} → 压缩后 ${fmtSize(blob.size)}　节省 ${Math.max(0, (1 - blob.size/currentFile.size)*100).toFixed(1)}%`;
-            document.getElementById('result').style.display = 'block';
-            msg.textContent = '压缩完成'; msg.className = 'msg success';
-          }, mime, quality);
-        };
-        img.onerror = () => { msg.textContent = '图片读取失败'; msg.className = 'msg error'; };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(currentFile);
-    }
-
-    function download() {
-      if (!resultUrl) return;
-      const a = document.createElement('a');
-      a.href = resultUrl; a.download = resultName;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    }
-  </script>
+<label class="field-label">选择图片</label>
+<input type="file" id="file" accept="image/*">
+<div class="row" style="margin-top:20px">
+  <label class="hint" for="quality">压缩质量：<strong id="qualityVal">0.8</strong></label>
+  <input type="range" id="quality" min="0.1" max="1" step="0.05" value="0.8" style="flex:1;min-width:160px">
+</div>
+<div class="row">
+  <label class="hint" for="format">输出格式：</label>
+  <select id="format" style="width:auto">
+    <option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option>
+    <option value="image/png">PNG</option><option value="original">保持原格式</option>
+  </select>
+</div>
+<div class="row"><button class="btn" id="compressBtn" onclick="compress()" disabled>压缩</button></div>
+<div id="msg" class="msg"></div>
+<div id="result" style="display:none;margin-top:24px;border-top:1px solid var(--border);padding-top:20px">
+  <h2 style="font-size:15px;margin:0 0 12px">压缩结果</h2>
+  <div id="stat" class="stat" style="margin-bottom:16px"></div>
+  <img id="preview" style="max-width:100%;max-height:360px;border-radius:8px;border:1px solid var(--border)">
+  <div class="row" style="margin-top:16px"><button class="btn" onclick="download()">下载压缩图片</button></div>
+</div></div>
+    <section class="content-block">
+      <h2>什么是图片压缩？</h2>
+      <p>图片压缩是在尽量保留画质的前提下减小图片文件体积的过程。JPG 适合照片，通过有损压缩大幅减小体积；PNG 适合图标和透明背景，无损压缩；WEBP 是更现代的格式，同等质量下体积更小。压缩质量越低，文件越小，但画质损失越明显。</p>
+    </section>
+    <section class="content-block">
+      <h2>如何使用图片压缩</h2>
+      <ol class="steps"><li>点击「选择图片」，从本地选择一张 JPG、PNG 或 WEBP 图片。</li><li>拖动质量滑块（0.1 到 1），在输出格式里选择合适的格式。</li><li>点「压缩」，查看压缩前后大小和预览，满意后点「下载压缩图片」。</li></ol>
+    </section>
+    <section class="content-block">
+      <h2>常见问题</h2>
+      <div class="faq"><details class='faq-item'><summary>图片会上传到服务器吗？</summary><p>不会。整个压缩过程通过浏览器 Canvas 在本地完成，你的图片不会离开设备。</p></details><details class='faq-item'><summary>压缩后反而变大了怎么办？</summary><p>PNG 图片在质量较高时可能出现这种情况。可以换用 WEBP 格式或降低质量；本工具会显示压缩前后对比，方便你选择。</p></details><details class='faq-item'><summary>透明背景会保留吗？</summary><p>选择 PNG 或 WEBP 格式可保留透明背景；JPG 不支持透明，透明区域会填充为白色。</p></details></div>
+    </section>
+    <section class="content-block">
+      <h2>你可能还需要的工具</h2>
+      <div class="related"><a class="rel-link" href="json.html"><span class="rel-dot" style="background:#3370ff"></span>JSON 格式化</a><a class="rel-link" href="timestamp.html"><span class="rel-dot" style="background:#00b42a"></span>时间戳转换</a><a class="rel-link" href="base64.html"><span class="rel-dot" style="background:#722ed1"></span>Base64 编码</a><a class="rel-link" href="url.html"><span class="rel-dot" style="background:#eb5757"></span>URL 编码</a></div>
+    </section>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 全部工具在浏览器本地运行，数据不上传服务器</footer>
+<script>
+const $=id=>document.getElementById(id);
+let currentFile=null,resultUrl=null,resultName="";
+$("file").addEventListener("change",e=>{currentFile=e.target.files[0]||null;
+  $("compressBtn").disabled=!currentFile;$("msg").textContent="";
+  if(currentFile)$("msg").textContent="已选择："+currentFile.name+"（"+fmtSize(currentFile.size)+"）";});
+$("quality").addEventListener("input",e=>$("qualityVal").textContent=e.target.value);
+function fmtSize(b){return b<1024?b+" B":b<1048576?(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(2)+" MB";}
+function compress(){if(!currentFile)return;const msg=$("msg");
+  const quality=parseFloat($("quality").value),fmtSel=$("format").value;
+  const mime=fmtSel==="original"?currentFile.type:fmtSel;
+  const reader=new FileReader();
+  reader.onload=e=>{const img=new Image();
+    img.onload=()=>{const canvas=document.createElement("canvas");
+      canvas.width=img.width;canvas.height=img.height;const ctx=canvas.getContext("2d");
+      if(mime==="image/jpeg"||mime==="image/webp"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);}
+      ctx.drawImage(img,0,0);
+      canvas.toBlob(blob=>{if(!blob){msg.textContent="压缩失败";msg.className="msg error";return;}
+        if(resultUrl)URL.revokeObjectURL(resultUrl);resultUrl=URL.createObjectURL(blob);
+        const ext=mime.split("/")[1].replace("jpeg","jpg");
+        resultName=currentFile.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;
+        $("preview").src=resultUrl;
+        $("stat").textContent="原图 "+fmtSize(currentFile.size)+" → 压缩后 "+fmtSize(blob.size)+"　节省 "+Math.max(0,(1-blob.size/currentFile.size)*100).toFixed(1)+"%";
+        $("result").style.display="block";msg.textContent="压缩完成";msg.className="msg success";
+      },mime,quality);};
+    img.onerror=()=>{msg.textContent="图片读取失败";msg.className="msg error";};
+    img.src=e.target.result;};
+  reader.readAsDataURL(currentFile);}
+function download(){if(!resultUrl)return;const a=document.createElement("a");a.href=resultUrl;a.download=resultName;document.body.appendChild(a);a.click();document.body.removeChild(a);}</script>
 </body>
 </html>
