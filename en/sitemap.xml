@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nerkeler.github.io/utility-hub/en/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/resources.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/tools/drawdown.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/tools/annual-return.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/tools/trade-fee.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/tools/pipeline.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/max-drawdown.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/cagr.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/position-sizing.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/backtesting-frameworks.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/stock-data-api.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/trading-costs.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/base64-utf8.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/en/articles/json-formatter.html</loc><changefreq>monthly</changefreq></url>
+</urlset>

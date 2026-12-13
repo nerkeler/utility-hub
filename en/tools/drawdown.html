@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max Drawdown Calculator - Measure Peak-to-Trough Loss</title>
+<meta name="description" content="Free online max drawdown calculator. Paste an equity curve to get the maximum drawdown, the peak-to-trough period, and recovery status. Runs locally in your browser.">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/tools/drawdown.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/tools/drawdown.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/tools/drawdown.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Max Drawdown Calculator", "description": "Free online max drawdown calculator. Paste an equity curve to get the maximum drawdown, the peak-to-trough period, and recovery status. Runs locally in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/en/tools/drawdown.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the order of values matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter values from oldest to newest. The first value is your starting equity. Reversing the order produces a meaningless result."}}, {"@type": "Question", "name": "What is the difference between drawdown and volatility?", "acceptedAnswer": {"@type": "Answer", "text": "Volatility measures the dispersion of returns, counting both up and down moves. Drawdown measures the actual loss from a high to a low. Two strategies with identical volatility can have very different drawdowns."}}, {"@type": "Question", "name": "Is my data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. All computation happens in your browser. Your equity series never leaves your device."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link current">Tools</a><a href="../articles.html" class="back-link">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Tools</a><span>/</span><span>Max Drawdown Calculator</span></nav>
+  <article>
+    <div class="article-head"><h1>Max Drawdown Calculator</h1><p class="lead">Paste an equity series to compute max drawdown, its date range, and whether the prior high was recovered.</p></div>
+    <div class="tool-panel">
+<label class="field-label">Equity series (one per line, or comma-separated)</label>
+<textarea id="seq" placeholder="1.00&#10;1.05&#10;1.03&#10;1.18&#10;1.10&#10;1.25" spellcheck="false" style="min-height:160px">1.00
+1.05
+1.03
+1.18
+1.10
+1.25</textarea>
+<div class="row"><button class="btn" onclick="calc()">Calculate</button><button class="btn btn-secondary" onclick="sample()">Load example</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div></div>
+    <section class="content-block"><h2>What is Max Drawdown Calculator?</h2><p>Maximum drawdown (MDD) is the largest single drop from a peak to a subsequent trough in an equity curve. It answers a practical question: if you had held through this period, how much could you have lost at worst? Unlike volatility, drawdown only counts downward moves, so it maps more closely to the actual experience of holding a strategy.</p></section>
+    <section class="content-block"><h2>How to use Max Drawdown Calculator</h2><ol class="steps"><li>Paste your equity values into the box, one per line or separated by commas, in chronological order.</li><li>Click Calculate to get the max drawdown percentage, peak and trough positions.</li><li>The result also shows how many periods the drawdown lasted and whether the previous high was recovered.</li></ol></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Does the order of values matter?</summary><p>Yes. Enter values from oldest to newest. The first value is your starting equity. Reversing the order produces a meaningless result.</p></details><details class='faq-item'><summary>What is the difference between drawdown and volatility?</summary><p>Volatility measures the dispersion of returns, counting both up and down moves. Drawdown measures the actual loss from a high to a low. Two strategies with identical volatility can have very different drawdowns.</p></details><details class='faq-item'><summary>Is my data uploaded?</summary><p>No. All computation happens in your browser. Your equity series never leaves your device.</p></details></div></section>
+    <section class="content-block"><h2>Related tools</h2><div class="related"><a class="rel-link" href="annual-return.html"><span class="rel-dot" style="background:#00b42a"></span>CAGR Calculator</a><a class="rel-link" href="trade-fee.html"><span class="rel-dot" style="background:#f7a900"></span>Trading Fee Calculator</a><a class="rel-link" href="pipeline.html"><span class="rel-dot" style="background:#2b5cff"></span>Encoding Pipeline</a></div></section>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+<script>
+const $=id=>document.getElementById(id);
+function parseSeq(){const raw=$("seq").value.trim();
+  if(!raw){$("msg").textContent="Please enter an equity series";$("msg").className="msg error";return null;}
+  const parts=raw.split(/[\s,，\n]+/).filter(Boolean).map(Number);
+  if(parts.some(isNaN)){$("msg").textContent="Contains an invalid number";$("msg").className="msg error";return null;}
+  if(parts.length<2){$("msg").textContent="At least two values are required";$("msg").className="msg error";return null;}
+  return parts;}
+function calc(){const a=parseSeq();if(!a)return;
+  let peak=a[0],peakIdx=0,maxDD=0,ddPeak=0,ddTrough=0;
+  for(let i=1;i<a.length;i++){
+    if(a[i]>peak){peak=a[i];peakIdx=i;}
+    const dd=a[i]/peak-1;
+    if(dd<maxDD){maxDD=dd;ddPeak=peakIdx;ddTrough=i;}}
+  const peakVal=a[ddPeak],troughVal=a[ddTrough];
+  let recover=-1;for(let j=ddTrough+1;j<a.length;j++){if(a[j]>=peakVal){recover=j;break;}}
+  $("stats").innerHTML=[["Max drawdown",(maxDD*100).toFixed(2)+"%"],["Drawdown length",(ddTrough-ddPeak)+" periods"],
+    ["Peak equity",peakVal.toFixed(4)],["Trough equity",troughVal.toFixed(4)]]
+    .map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  $("msg").textContent="Calculated "+a.length+" equity points";$("msg").className="msg success";}
+function sample(){$("seq").value=[1.00,1.05,1.03,1.18,1.10,1.25,1.20,1.32].join("\n");calc();}
+calc();</script>
+</body>
+</html>

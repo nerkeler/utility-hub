@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON Formatter: Common Syntax Errors and How to Fix Them</title>
+<meta name="description" content="A guide to formatting and validating JSON, with the five most common syntax errors — trailing commas, smart quotes, comments, single quotes and unescaped control characters.">
+<meta name="keywords" content="json formatter, json validator, json syntax error, format json online">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/articles/json-formatter.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/articles/json-formatter.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/articles.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "JSON Formatting and the Five Most Common Errors", "description": "A guide to formatting and validating JSON, with the five most common syntax errors — trailing commas, smart quotes, comments, single quotes and unescaped control characters.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "json formatter, json validator, json syntax error, format json online", "author": {"@type": "Organization", "name": "UtilityHub"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/en/articles/json-formatter.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nerkeler.github.io/utility-hub/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://nerkeler.github.io/utility-hub/en/articles.html"}, {"@type": "ListItem", "position": 3, "name": "JSON formatter", "item": "https://nerkeler.github.io/utility-hub/en/articles/json-formatter.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does formatting change the data?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only adjusts whitespace and indentation, leaving all keys and values intact. Sorting keys changes their order but not the data."}}, {"@type": "Question", "name": "Why do I get a syntax error?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one of: commas, quotes, comments, or control characters. The tool points to the approximate location."}}, {"@type": "Question", "name": "Can it handle large files?", "acceptedAnswer": {"@type": "Answer", "text": "Local tools are not limited by server upload caps, but very large files (tens of MB) may briefly freeze the browser. Process in chunks if needed."}}, {"@type": "Question", "name": "JSON vs JSONL?", "acceptedAnswer": {"@type": "Answer", "text": "JSON is a complete object or array; JSONL has one independent JSON object per line, common in logs and exports. These tools handle standard JSON."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link">Tools</a><a href="../articles.html" class="back-link current">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="articles.html">Guides</a><span>/</span><span>JSON formatter</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>JSON Formatting and the Five Most Common Errors</h1><p class="lead">Formatting JSON makes it readable and catches syntax errors. Here are the mistakes that break it most often.</p><p class="article-meta">Updated Dec 2026 · 3 min read</p></div>
+    <nav class="article-toc"><strong>In this guide</strong><div><a href="#s1">Why format JSON?</a><a href="#s2">Five common syntax errors</a><a href="#s3">Sensitive data and local processing</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">Advertisement</span></div>
+    <section class="content-block" id="s1"><h2>Why format JSON?</h2><p>JSON is the default format for API responses and configuration files. Servers often minify it into a single line, which is hard to read. Formatting adds indentation and line breaks; minifying removes them. Formatting also <strong>validates syntax</strong> — a missing brace or mismatched quote is reported immediately.</p></section><section class="content-block" id="s2"><h2>Five common syntax errors</h2><ul class="article-list">
+<li><strong>Missing or extra commas</strong>: no comma after the last item; commas required between items.</li>
+<li><strong>Smart quotes</strong>: JSON requires straight double quotes. Curly quotes cause an immediate error.</li>
+<li><strong>Comments</strong>: standard JSON does not allow // or /* */ comments.</li>
+<li><strong>Single quotes</strong>: keys and string values must use double quotes.</li>
+<li><strong>Unescaped control characters</strong>: newlines and tabs inside strings must be written as \n and \t.</li>
+</ul></section><section class="content-block" id="s3"><h2>Sensitive data and local processing</h2><p>Some online JSON tools upload your data to a server. If your JSON contains API keys or personal information, use a local tool. Everything here runs entirely in the browser — open DevTools and check the Network panel: you will see zero upload requests.</p>
+<a class="embed-tool" href="tools/pipeline.html"><span class="embed-tool-icon" style="background:#2b5cff">⇉</span><span class="embed-tool-body"><strong>Try the Encoding Pipeline</strong><span>Stack operations into a chain, run them all at once, and inspect each intermediate result.</span></span><span class="embed-tool-go">Open tool →</span></a></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Does formatting change the data?</summary><p>No. It only adjusts whitespace and indentation, leaving all keys and values intact. Sorting keys changes their order but not the data.</p></details><details class='faq-item'><summary>Why do I get a syntax error?</summary><p>Usually one of: commas, quotes, comments, or control characters. The tool points to the approximate location.</p></details><details class='faq-item'><summary>Can it handle large files?</summary><p>Local tools are not limited by server upload caps, but very large files (tens of MB) may briefly freeze the browser. Process in chunks if needed.</p></details><details class='faq-item'><summary>JSON vs JSONL?</summary><p>JSON is a complete object or array; JSONL has one independent JSON object per line, common in logs and exports. These tools handle standard JSON.</p></details></div></section>
+    <section class="content-block"><h2>Related guides</h2><div class="related"><a class="rel-link" href="base64-utf8.html">Base64 and UTF-8 →</a><a class="rel-link" href="stock-data-api.html">Stock data APIs →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">Advertisement</span></div>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+</body>
+</html>

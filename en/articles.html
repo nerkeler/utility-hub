@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investing &amp; Coding Guides - UtilityHub</title>
+<meta name="description" content="Practical guides on maximum drawdown, CAGR, position sizing, backtesting frameworks, stock data APIs, trading costs, Base64 and JSON.">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/articles.html"><link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides", "description": "Practical guides on drawdown, CAGR, position sizing, backtesting and encoding.", "url": "https://nerkeler.github.io/utility-hub/en/articles.html"}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a><span class="header-links"><a href="index.html" class="back-link">Tools</a><a href="articles.html" class="back-link current">Guides</a><a href="resources.html" class="back-link">Resources</a><a href="../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <section class="hero"><h1>Guides</h1><p>8 practical articles. Each one embeds the relevant tool so you can read and use it in one place.</p>
+    <input type="text" id="postSearch" class="search-box" placeholder="Search guides, e.g. drawdown, CAGR, backtesting…"></section>
+  <div id="postCatalog" class="post-grid"><a class="post-card" href="articles/max-drawdown.html" data-name="Maximum Drawdown maximum drawdown, max drawdown calculation, how to calculate drawdown, drawdown vs volatility"><span class="post-tag">Guide</span><h2>Maximum Drawdown</h2><p>Maximum drawdown measures the worst peak-to-trough loss. Here is how to calculate it and how to read it.</p><span class="post-meta">Dec 2026 · Maximum Drawdown</span></a><a class="post-card" href="articles/cagr.html" data-name="CAGR CAGR calculator, compound annual growth rate, CAGR formula, CAGR vs total return"><span class="post-tag">Guide</span><h2>CAGR</h2><p>CAGR puts returns of different lengths on the same scale. Here is the formula, an example, and the traps to avoid.</p><span class="post-meta">Dec 2026 · CAGR</span></a><a class="post-card" href="articles/position-sizing.html" data-name="Position Sizing position sizing, kelly criterion, fixed fractional, risk per trade, money management"><span class="post-tag">Guide</span><h2>Position Sizing</h2><p>Position sizing matters more than entry signals. Here are the main methods and how to choose between them.</p><span class="post-meta">Dec 2026 · Position Sizing</span></a><a class="post-card" href="articles/backtesting-frameworks.html" data-name="Backtesting frameworks python backtesting framework, backtrader alternative, vectorbt vs backtrader, quant backtesting libraries"><span class="post-tag">Guide</span><h2>Backtesting frameworks</h2><p>Event-driven or vectorized? Research platform or live trading? Pick the framework that fits what you actually do.</p><span class="post-meta">Dec 2026 · Backtesting frameworks</span></a><a class="post-card" href="articles/stock-data-api.html" data-name="Stock data APIs free stock data api, python stock data, yfinance alternative, quantitative data source"><span class="post-tag">Guide</span><h2>Stock data APIs</h2><p>Data is the foundation of any backtest. Here is how the common free sources compare and how to avoid bad data.</p><span class="post-meta">Dec 2026 · Stock data APIs</span></a><a class="post-card" href="articles/trading-costs.html" data-name="Trading costs trading cost calculator, backtest slippage, commission impact on returns, transaction costs"><span class="post-tag">Guide</span><h2>Trading costs</h2><p>A backtest without realistic costs is fiction. Here is what to model and how big the drag can be.</p><span class="post-meta">Dec 2026 · Trading costs</span></a><a class="post-card" href="articles/base64-utf8.html" data-name="Base64 and UTF-8 base64 utf8, base64 chinese garbled, base64 encoder, base64 encoding explained"><span class="post-tag">Guide</span><h2>Base64 and UTF-8</h2><p>Base64 works on bytes, not characters. Get the encoding right on both ends and the garbling disappears.</p><span class="post-meta">Dec 2026 · Base64 and UTF-8</span></a><a class="post-card" href="articles/json-formatter.html" data-name="JSON formatter json formatter, json validator, json syntax error, format json online"><span class="post-tag">Guide</span><h2>JSON formatter</h2><p>Formatting JSON makes it readable and catches syntax errors. Here are the mistakes that break it most often.</p><span class="post-meta">Dec 2026 · JSON formatter</span></a></div>
+  <div id="postEmpty" class="empty-hint" style="display:none">No matching guides. Try another keyword.</div>
+</main>
+<footer class="site-footer">UtilityHub · For education only, not investment advice</footer>
+<script>
+const inp=document.getElementById("postSearch"),catalog=document.getElementById("postCatalog"),empty=document.getElementById("postEmpty");
+inp.addEventListener("input",()=>{const kw=inp.value.trim().toLowerCase();let total=0;
+  catalog.querySelectorAll(".post-card").forEach(c=>{const hit=c.dataset.name.toLowerCase().includes(kw);
+    c.style.display=hit?"":"none";if(hit)total++;});
+  empty.style.display=total?"none":"block";});
+</script>
+</body></html>

@@ -21,7 +21,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <header class="site-header">
   <div class="container header-inner">
     <a href="{index_rel}" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-    <span class="header-links"><a href="{index_rel}" class="back-link">工具列表</a><a href="{res_rel}" class="back-link">投资资源库</a><a href="{art_rel}" class="back-link">投资指南</a></span>
+    <span class="header-links"><a href="{index_rel}" class="back-link">工具列表</a><a href="{res_rel}" class="back-link">投资资源库</a><a href="{art_rel}" class="back-link">投资指南</a><a href="{en_rel}" class="back-link lang-switch" title="English version">EN</a></span>
   </div>
 </header>
 <main class="container">
@@ -956,7 +956,8 @@ def render_resources():
             '<a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>'
             '<span class="header-links"><a href="index.html" class="back-link">工具列表</a>'
             '<a href="resources.html" class="back-link current">投资资源库</a>'
-            '<a href="articles.html" class="back-link">投资指南</a></span>'
+            '<a href="articles.html" class="back-link">投资指南</a>'
+            '<a href="en/index.html" class="back-link lang-switch" title="English version">EN</a></span>'
             '</div></header>\n<main class="container">\n'
             '<section class="hero">'
             '<h1>投资资源库</h1>'
@@ -1392,7 +1393,7 @@ def render_article(a):
 <body>
 <header class="site-header"><div class="container header-inner">
   <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a><a href="../en/index.html" class="back-link lang-switch" title="English version">EN</a></span>
 </div></header>
 <main class="container">
   <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>{name}</span></nav>
@@ -1443,7 +1444,7 @@ def render_articles_index():
 <body>
 <header class="site-header"><div class="container header-inner">
   <a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-  <span class="header-links"><a href="index.html" class="back-link">工具列表</a><a href="resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+  <span class="header-links"><a href="index.html" class="back-link">工具列表</a><a href="resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a><a href="en/index.html" class="back-link lang-switch" title="English version">EN</a></span>
 </div></header>
 <main class="container">
   <section class="hero"><h1>投资指南</h1><p>{n} 篇实用长文，讲清数据源、回撤、费用、年化、框架选型这些真实问题。工具和资源已嵌入文中，边读边用。</p>
@@ -1508,7 +1509,7 @@ def render_tool(t):
     )
     return TEMPLATE.format(
         title=t["title"], description=t["description"], canonical=SITE + "/tools/" + t["id"] + ".html",
-        css_rel="../styles.css", index_rel="../index.html", res_rel="../resources.html", art_rel="../articles.html", jsonld=json.dumps(jsonld, ensure_ascii=False),
+        css_rel="../styles.css", index_rel="../index.html", res_rel="../resources.html", art_rel="../articles.html", en_rel="../en/index.html", jsonld=json.dumps(jsonld, ensure_ascii=False),
         name=t["name"], h1=t["h1"], lead=t["lead"], intro=t["intro"], app_html=t["app_html"],
         steps=steps, faq=faq, related=related_links(t), app_js=t["app_js"],
     )
@@ -1548,7 +1549,7 @@ def render_index():
 <body>
 <header class="site-header"><div class="container header-inner">
   <a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-  <span class="header-links"><a href="index.html" class="back-link current">工具列表</a><a href="resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link">投资指南</a></span>
+  <span class="header-links"><a href="index.html" class="back-link current">工具列表</a><a href="resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link">投资指南</a><a href="en/index.html" class="back-link lang-switch" title="English version">EN</a></span>
 </div></header>
 <main class="container">
   <section class="hero">

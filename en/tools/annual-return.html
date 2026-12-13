@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAGR Calculator - Compound Annual Growth Rate</title>
+<meta name="description" content="Free CAGR calculator. Enter starting value, ending value and holding period to get total return and compound annual growth rate. Runs locally in your browser.">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/tools/annual-return.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/tools/annual-return.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/tools/annual-return.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "CAGR Calculator", "description": "Free CAGR calculator. Enter starting value, ending value and holding period to get total return and compound annual growth rate. Runs locally in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/en/tools/annual-return.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Calendar days or trading days?", "acceptedAnswer": {"@type": "Answer", "text": "Calendar days (365) are the default and most intuitive. For trading-day conventions use 252 and enter the actual number of trading days. The key is to stay consistent."}}, {"@type": "Question", "name": "What if the value is negative?", "acceptedAnswer": {"@type": "Answer", "text": "The start value must be greater than zero, otherwise compound growth has no mathematical meaning. Equity curves normally start at 1."}}, {"@type": "Question", "name": "Does CAGR capture risk?", "acceptedAnswer": {"@type": "Answer", "text": "No. CAGR only looks at the start and end points and ignores the path in between. Pair it with max drawdown to judge the quality of returns."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link current">Tools</a><a href="../articles.html" class="back-link">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Tools</a><span>/</span><span>CAGR Calculator</span></nav>
+  <article>
+    <div class="article-head"><h1>CAGR Calculator</h1><p class="lead">From start value, end value and time, compute total return and compound annual growth rate.</p></div>
+    <div class="tool-panel">
+<div class="two-col">
+  <div><label class="field-label">Starting value</label><input type="number" id="sv" value="1" step="0.0001"></div>
+  <div><label class="field-label">Ending value</label><input type="number" id="ev" value="1.35" step="0.0001"></div>
+  <div><label class="field-label">Holding period (days)</label><input type="number" id="days" value="365" step="1"></div>
+  <div><label class="field-label">Days per year</label><select id="basis" style="width:auto"><option value="365">365 (calendar)</option><option value="252">252 (trading)</option></select></div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="calc()">Calculate</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div></div>
+    <section class="content-block"><h2>What is CAGR Calculator?</h2><p>Compound Annual Growth Rate (CAGR) puts returns of different durations on the same scale, making it the standard metric for comparing performance. Earning 20% in one year is very different from earning 20% over three. The formula is: CAGR = (end / start)^(1 / years) - 1.</p></section>
+    <section class="content-block"><h2>How to use CAGR Calculator</h2><ol class="steps"><li>Enter the starting value, ending value, and holding period in days.</li><li>Click Calculate to see total return and annualized (CAGR) return.</li><li>Switch the basis between 365 calendar days and 252 trading days to compare conventions.</li></ol></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Calendar days or trading days?</summary><p>Calendar days (365) are the default and most intuitive. For trading-day conventions use 252 and enter the actual number of trading days. The key is to stay consistent.</p></details><details class='faq-item'><summary>What if the value is negative?</summary><p>The start value must be greater than zero, otherwise compound growth has no mathematical meaning. Equity curves normally start at 1.</p></details><details class='faq-item'><summary>Does CAGR capture risk?</summary><p>No. CAGR only looks at the start and end points and ignores the path in between. Pair it with max drawdown to judge the quality of returns.</p></details></div></section>
+    <section class="content-block"><h2>Related tools</h2><div class="related"><a class="rel-link" href="drawdown.html"><span class="rel-dot" style="background:#f53f3f"></span>Max Drawdown Calculator</a><a class="rel-link" href="trade-fee.html"><span class="rel-dot" style="background:#f7a900"></span>Trading Fee Calculator</a><a class="rel-link" href="pipeline.html"><span class="rel-dot" style="background:#2b5cff"></span>Encoding Pipeline</a></div></section>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const sv=+$("sv").value,ev=+$("ev").value,days=+$("days").value,basis=+$("basis").value;
+  if(!(sv>0)||!(ev>0)||!(days>0)){$("msg").textContent="Values must be above 0 and days above 0";$("msg").className="msg error";return;}
+  const total=(ev/sv-1)*100;
+  const cagr=(Math.pow(ev/sv,basis/days)-1)*100;
+  $("stats").innerHTML=[["Total return",total.toFixed(2)+"%"],["CAGR",cagr.toFixed(2)+"%"],
+    ["Growth multiple",(ev/sv).toFixed(3)+"x"],["Holding days",days+" days"]]
+    .map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  $("msg").textContent="Calculated";$("msg").className="msg success";}
+calc();</script>
+</body>
+</html>

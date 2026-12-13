@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encoding Pipeline - Chain Base64, URL, Hash and Text Operations</title>
+<meta name="description" content="Chain Base64, URL encoding, hashing, case conversion and reversal into one pipeline. See every intermediate result. Runs locally in your browser.">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/tools/pipeline.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/tools/pipeline.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/tools/pipeline.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Encoding Pipeline", "description": "Chain Base64, URL encoding, hashing, case conversion and reversal into one pipeline. See every intermediate result. Runs locally in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/en/tools/pipeline.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which operations are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Base64 encode/decode, URL encode/decode, SHA-256 and SHA-1 hashes, upper/lower case, reverse, trim whitespace, and remove blank lines. More can be added."}}, {"@type": "Question", "name": "Why is hashing asynchronous?", "acceptedAnswer": {"@type": "Answer", "text": "Hashing uses the browser's native Web Crypto API, which is asynchronous. There may be a very brief wait, but results are exact."}}, {"@type": "Question", "name": "Is the pipeline saved?", "acceptedAnswer": {"@type": "Answer", "text": "It resets on refresh in this version. All processing stays local and your input is never stored or uploaded."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link current">Tools</a><a href="../articles.html" class="back-link">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Tools</a><span>/</span><span>Encoding Pipeline</span></nav>
+  <article>
+    <div class="article-head"><h1>Encoding Pipeline</h1><p class="lead">Stack operations into a chain, run them all at once, and inspect each intermediate result.</p></div>
+    <div class="tool-panel">
+<label class="field-label">Add a step</label>
+<div class="row">
+  <select id="opSel" style="width:auto;min-width:200px">
+    <option value="b64e">Base64 encode</option><option value="b64d">Base64 decode</option>
+    <option value="urlE">URL encode</option><option value="urlD">URL decode</option>
+    <option value="sha256">SHA-256 hash</option><option value="sha1">SHA-1 hash</option>
+    <option value="upper">To uppercase</option><option value="lower">To lowercase</option>
+    <option value="reverse">Reverse string</option><option value="trim">Trim whitespace</option>
+    <option value="noBlank">Remove blank lines</option>
+  </select>
+  <button class="btn" onclick="addStep()">+ Add</button>
+  <button class="btn btn-secondary" onclick="clearSteps()">Clear steps</button>
+</div>
+<label class="field-label" style="margin-top:16px">Pipeline steps</label>
+<div id="steps" class="match-list"></div>
+<label class="field-label" style="margin-top:16px">Input</label>
+<textarea id="in" placeholder="Enter text to process" spellcheck="false" style="min-height:120px">Hello world</textarea>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="runPipe()">Run pipeline</button></div>
+<div id="msg" class="msg"></div>
+<div id="trace" class="content-block" style="display:none"><div class="match-list" id="traceList"></div></div>
+<label class="field-label" style="margin-top:16px">Final result</label>
+<textarea id="out" readonly placeholder="Final result" spellcheck="false" style="min-height:120px"></textarea></div>
+    <section class="content-block"><h2>What is Encoding Pipeline?</h2><p>Real tasks rarely take a single step: you might URL-decode, then Base64-decode, then hash to verify. Ordinary tool sites force you to copy results between pages. The Encoding Pipeline lets you build a chain of operations, enter input once, and watch the output of every step. It is inspired by CyberChef but simpler to get started with, and everything runs locally in your browser.</p></section>
+    <section class="content-block"><h2>How to use Encoding Pipeline</h2><ol class="steps"><li>Pick an operation from the Add step dropdown and click + Add.</li><li>Add more steps as needed, use the arrows to reorder, and X to remove.</li><li>Enter your text and click Run pipeline. Every intermediate result is shown, with the final result at the bottom.</li></ol></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Which operations are supported?</summary><p>Base64 encode/decode, URL encode/decode, SHA-256 and SHA-1 hashes, upper/lower case, reverse, trim whitespace, and remove blank lines. More can be added.</p></details><details class='faq-item'><summary>Why is hashing asynchronous?</summary><p>Hashing uses the browser&#x27;s native Web Crypto API, which is asynchronous. There may be a very brief wait, but results are exact.</p></details><details class='faq-item'><summary>Is the pipeline saved?</summary><p>It resets on refresh in this version. All processing stays local and your input is never stored or uploaded.</p></details></div></section>
+    <section class="content-block"><h2>Related tools</h2><div class="related"><a class="rel-link" href="drawdown.html"><span class="rel-dot" style="background:#f53f3f"></span>Max Drawdown Calculator</a><a class="rel-link" href="annual-return.html"><span class="rel-dot" style="background:#00b42a"></span>CAGR Calculator</a><a class="rel-link" href="trade-fee.html"><span class="rel-dot" style="background:#f7a900"></span>Trading Fee Calculator</a></div></section>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+<script>
+const $=id=>document.getElementById(id);
+const OPS={b64e:"Base64 encode",b64d:"Base64 decode",urlE:"URL encode",urlD:"URL decode",sha256:"SHA-256 hash",sha1:"SHA-1 hash",upper:"To uppercase",lower:"To lowercase",reverse:"Reverse string",trim:"Trim whitespace",noBlank:"Remove blank lines"};
+let steps=[];
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+function renderSteps(){const box=$("steps");
+  if(!steps.length){box.innerHTML="<span class='hint'>No steps yet. Add one above to get started.</span>";return;}
+  box.innerHTML=steps.map((op,i)=>"<div class='match-item'><span class='tag'>"+(i+1)+"</span> "+esc(OPS[op])+
+    " <span style='float:right'><button class='btn btn-secondary' style='padding:2px 8px;font-size:12px' onclick='move("+i+",-1)'>↑</button> "+
+    "<button class='btn btn-secondary' style='padding:2px 8px;font-size:12px' onclick='move("+i+",1)'>↓</button> "+
+    "<button class='btn btn-secondary' style='padding:2px 8px;font-size:12px' onclick='remove("+i+")'>×</button></span></div>").join("");}
+function addStep(){steps.push($("opSel").value);renderSteps();}
+function remove(i){steps.splice(i,1);renderSteps();}
+function move(i,d){const j=i+d;if(j<0||j>=steps.length)return;[steps[i],steps[j]]=[steps[j],steps[i]];renderSteps();}
+function clearSteps(){steps=[];renderSteps();$("trace").style.display="none";$("out").value="";}
+function toHex(buf){return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");}
+async function apply(op,s){switch(op){
+  case "b64e":{const bytes=new TextEncoder().encode(s);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin);}
+  case "b64d":{const bin=atob(s.trim());const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes);}
+  case "urlE":return encodeURIComponent(s);
+  case "urlD":return decodeURIComponent(s.replace(/\+/g," "));
+  case "sha256":return toHex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)));
+  case "sha1":return toHex(await crypto.subtle.digest("SHA-1",new TextEncoder().encode(s)));
+  case "upper":return s.toUpperCase();
+  case "lower":return s.toLowerCase();
+  case "reverse":return [...s].reverse().join("");
+  case "trim":return s.trim();
+  case "noBlank":return s.split(/\r?\n/).filter(x=>x.trim()).join("\n");
+  default:return s;}}
+async function runPipe(){if(!steps.length){$("msg").textContent="Add at least one step first";$("msg").className="msg error";return;}
+  let cur=$("in").value;const trace=[];
+  try{
+    for(let i=0;i<steps.length;i++){cur=await apply(steps[i],cur);trace.push({name:OPS[steps[i]],val:cur});}
+    $("traceList").innerHTML=trace.map((t,i)=>"<div class='match-item'><span class='tag'>"+(i+1)+" "+esc(t.name)+"</span><div style='margin-top:6px;word-break:break-all'>"+esc(t.val)+"</div></div>").join("");
+    $("trace").style.display="block";$("out").value=cur;
+    $("msg").textContent="Completed "+steps.length+" steps";$("msg").className="msg success";
+  }catch(e){$("msg").textContent="Failed: "+e.message;$("msg").className="msg error";}}
+renderSteps();</script>
+</body>
+</html>

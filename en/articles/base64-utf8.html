@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base64 Encoding Explained: UTF-8 and Common Pitfalls</title>
+<meta name="description" content="Why Chinese text turns into garbled characters after Base64 decoding, how UTF-8 relates to Base64, and the correct way to encode and decode text in JavaScript and Python.">
+<meta name="keywords" content="base64 utf8, base64 chinese garbled, base64 encoder, base64 encoding explained">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/articles/base64-utf8.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/articles/base64-utf8.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/articles.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Base64 and UTF-8: Why Your Text Turns to Garbage", "description": "Why Chinese text turns into garbled characters after Base64 decoding, how UTF-8 relates to Base64, and the correct way to encode and decode text in JavaScript and Python.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "base64 utf8, base64 chinese garbled, base64 encoder, base64 encoding explained", "author": {"@type": "Organization", "name": "UtilityHub"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/en/articles/base64-utf8.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nerkeler.github.io/utility-hub/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://nerkeler.github.io/utility-hub/en/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Base64 and UTF-8", "item": "https://nerkeler.github.io/utility-hub/en/articles/base64-utf8.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does decoded text look like garbage?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the string was encoded and decoded with different character sets. Use UTF-8 consistently on both sides."}}, {"@type": "Question", "name": "Can Base64 hide a password?", "acceptedAnswer": {"@type": "Answer", "text": "No. Base64 is encoding, not encryption. Use a real encryption algorithm for sensitive data."}}, {"@type": "Question", "name": "Why does decoding fail?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes are an incomplete string, illegal characters, or stray whitespace. Copy the complete value and retry."}}, {"@type": "Question", "name": "What about Base64 in URLs?", "acceptedAnswer": {"@type": "Answer", "text": "Standard Base64 contains + and /, which are special in URLs. Use the URL-safe variant or URL-encode the result."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link">Tools</a><a href="../articles.html" class="back-link current">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="articles.html">Guides</a><span>/</span><span>Base64 and UTF-8</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>Base64 and UTF-8: Why Your Text Turns to Garbage</h1><p class="lead">Base64 works on bytes, not characters. Get the encoding right on both ends and the garbling disappears.</p><p class="article-meta">Updated Dec 2026 · 3 min read</p></div>
+    <nav class="article-toc"><strong>In this guide</strong><div><a href="#s1">Base64 works on bytes</a><a href="#s2">The correct way in code</a><a href="#s3">Common pitfalls</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">Advertisement</span></div>
+    <section class="content-block" id="s1"><h2>Base64 works on bytes</h2><p>Base64 converts binary bytes into an ASCII string. It knows nothing about "characters" or languages. Garbled output almost always means the text was encoded with one character set and decoded with another. The rule is simple: <strong>use the same character set on both ends — in practice, UTF-8.</strong></p>
+<p>A Chinese character takes three bytes in UTF-8, so its Base64 form is roughly three times longer. That is normal.</p></section><section class="content-block" id="s2"><h2>The correct way in code</h2><p>In JavaScript, convert the string to UTF-8 bytes first, then to Base64; reverse the process to decode:</p>
+<pre><code>// encode
+const bytes = new TextEncoder().encode("你好");
+const b64 = btoa(String.fromCharCode(...bytes));
+// decode
+const bin = atob(b64);
+const text = new TextDecoder().decode(Uint8Array.from(bin, c =&gt; c.charCodeAt(0)));</code></pre>
+<p>In Python, be explicit about encoding:</p>
+<pre><code>import base64
+b64 = base64.b64encode("你好".encode("utf-8")).decode("ascii")
+text = base64.b64decode(b64).decode("utf-8")</code></pre></section><section class="content-block" id="s3"><h2>Common pitfalls</h2><ul class="article-list">
+<li><strong>Base64 is not encryption</strong>: anyone can decode it. Never use it to protect secrets.</li>
+<li><strong>Use URL-safe variants in URLs</strong>: the + and / characters have special meaning in URLs. Substitute - and _, or URL-encode the result.</li>
+<li><strong>Decode failures are usually truncation or stray whitespace</strong>: copy the full string and strip extra whitespace.</li>
+</ul></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Why does decoded text look like garbage?</summary><p>Usually the string was encoded and decoded with different character sets. Use UTF-8 consistently on both sides.</p></details><details class='faq-item'><summary>Can Base64 hide a password?</summary><p>No. Base64 is encoding, not encryption. Use a real encryption algorithm for sensitive data.</p></details><details class='faq-item'><summary>Why does decoding fail?</summary><p>Common causes are an incomplete string, illegal characters, or stray whitespace. Copy the complete value and retry.</p></details><details class='faq-item'><summary>What about Base64 in URLs?</summary><p>Standard Base64 contains + and /, which are special in URLs. Use the URL-safe variant or URL-encode the result.</p></details></div></section>
+    <section class="content-block"><h2>Related guides</h2><div class="related"><a class="rel-link" href="json-formatter.html">JSON formatter →</a><a class="rel-link" href="stock-data-api.html">Stock data APIs →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">Advertisement</span></div>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+</body>
+</html>

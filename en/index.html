@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UtilityHub - Free Browser-Local Tools for Investors</title>
+<meta name="description" content="Free online tools that run entirely in your browser: max drawdown, CAGR, trading fee and encoding pipeline calculators, plus practical investing guides. No uploads, no sign-up.">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "UtilityHub", "url": "https://nerkeler.github.io/utility-hub/en/", "description": "Free browser-local tools for investors and developers.", "potentialAction": {"@type": "SearchAction", "target": "https://nerkeler.github.io/utility-hub/en/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a><span class="header-links"><a href="index.html" class="back-link current">Tools</a><a href="articles.html" class="back-link">Guides</a><a href="resources.html" class="back-link">Resources</a><a href="../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <section class="hero">
+    <h1>Tools that never see your data</h1>
+    <p>4 free tools for investors and developers. Every calculation runs locally in your browser — verify it yourself in the DevTools Network panel.</p>
+    <input type="text" id="search" class="search-box" placeholder="Search tools, e.g. drawdown, CAGR, JSON…">
+  </section>
+  <section class="trust-note"><strong>Verifiably zero uploads</strong>
+    <span>Every tool computes in your browser. Nothing is sent to a server. Open DevTools, check the Network panel, run a tool — you will see zero upload requests. That is an architectural guarantee, not a promise.</span></section>
+  <div class="promo-row">
+  <a class="res-banner" href="articles.html"><div class="res-banner-icon">文</div>
+    <div class="res-banner-body"><strong>8 practical guides</strong><span>Drawdown, CAGR, position sizing, backtesting frameworks — each guide embeds the tool it describes.</span></div>
+    <span class="res-banner-go">Read →</span></a>
+  <a class="res-banner post-banner" href="resources.html"><div class="res-banner-icon">目</div>
+    <div class="res-banner-body"><strong>Curated quant resources</strong><span>Free market data APIs, backtesting engines and learning material, with honest one-line reviews.</span></div>
+    <span class="res-banner-go">Browse →</span></a>
+  </div>
+  <div id="catalog"><h2 class="cat-title">Investing &amp; coding tools</h2><div class="tool-grid"><a class="tool-card" href="tools/drawdown.html" data-name="Max Drawdown Calculator Free online max drawdown calculator. Paste an equity curve to get the maximum drawdown, the peak-to-trough period, and recovery status. Runs locally in your browser."><div class="tool-icon" style="background:#f53f3f">↘</div><h2>Max Drawdown Calculator</h2><p>Free online max drawdown calculator</p></a><a class="tool-card" href="tools/annual-return.html" data-name="CAGR Calculator Free CAGR calculator. Enter starting value, ending value and holding period to get total return and compound annual growth rate. Runs locally in your browser."><div class="tool-icon" style="background:#00b42a">↗</div><h2>CAGR Calculator</h2><p>Free CAGR calculator</p></a><a class="tool-card" href="tools/trade-fee.html" data-name="Trading Fee Calculator Free trading fee calculator. Factor in commissions, minimum fees and slippage to see true profit and breakeven price. Runs locally in your browser."><div class="tool-icon" style="background:#f7a900">%</div><h2>Trading Fee Calculator</h2><p>Free trading fee calculator</p></a><a class="tool-card" href="tools/pipeline.html" data-name="Encoding Pipeline Chain Base64, URL encoding, hashing, case conversion and reversal into one pipeline. See every intermediate result. Runs locally in your browser."><div class="tool-icon" style="background:#2b5cff">⇉</div><h2>Encoding Pipeline</h2><p>Chain Base64, URL encoding, hashing, case conversion and reversal into one pipeline</p></a></div></div>
+  <div id="noResult" class="empty-hint" style="display:none">No matching tools. Try another keyword.</div>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+<script>
+const q=document.getElementById("search"),catalog=document.getElementById("catalog"),noResult=document.getElementById("noResult");
+q.addEventListener("input",()=>{const kw=q.value.trim().toLowerCase();let total=0;
+  catalog.querySelectorAll(".tool-card").forEach(c=>{const hit=c.dataset.name.toLowerCase().includes(kw);
+    c.style.display=hit?"":"none";if(hit)total++;});
+  catalog.querySelectorAll(".cat-title").forEach(h=>{const n=h.nextElementSibling;
+    h.style.display=n&&[...n.querySelectorAll(".tool-card")].some(c=>c.style.display!=="none")?"":"none";
+    if(n)n.style.display=h.style.display;});
+  noResult.style.display=total?"none":"block";});
+</script>
+</body></html>

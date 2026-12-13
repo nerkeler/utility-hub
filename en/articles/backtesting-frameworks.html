@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Python Backtesting Frameworks in 2026: A Comparison</title>
+<meta name="description" content="Compare the leading Python backtesting frameworks — backtrader, vectorbt, Qlib, RQAlpha, NautilusTrader and LEAN — by paradigm, license, maintenance and best use case.">
+<meta name="keywords" content="python backtesting framework, backtrader alternative, vectorbt vs backtrader, quant backtesting libraries">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/articles/backtesting-frameworks.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/articles/backtesting-frameworks.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/articles.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Python Backtesting Frameworks Compared", "description": "Compare the leading Python backtesting frameworks — backtrader, vectorbt, Qlib, RQAlpha, NautilusTrader and LEAN — by paradigm, license, maintenance and best use case.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "python backtesting framework, backtrader alternative, vectorbt vs backtrader, quant backtesting libraries", "author": {"@type": "Organization", "name": "UtilityHub"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/en/articles/backtesting-frameworks.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nerkeler.github.io/utility-hub/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://nerkeler.github.io/utility-hub/en/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Backtesting frameworks", "item": "https://nerkeler.github.io/utility-hub/en/articles/backtesting-frameworks.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which framework should a beginner use?", "acceptedAnswer": {"@type": "Answer", "text": "Start with backtrader or a no-code backtesting platform. The former teaches event-driven mechanics; the latter builds intuition before code. Move to more specialized tools once you have a concrete need."}}, {"@type": "Question", "name": "Why are vectorized backtests faster?", "acceptedAnswer": {"@type": "Answer", "text": "They turn the series into arrays and compute in one pass instead of looping bar by bar in Python. The trade-off is less precise order simulation."}}, {"@type": "Question", "name": "Can I use the same code for backtest and live?", "acceptedAnswer": {"@type": "Answer", "text": "Traditionally no. Frameworks like NautilusTrader are built around sharing the code path, at the cost of a steeper learning curve."}}, {"@type": "Question", "name": "Do I need a framework at all?", "acceptedAnswer": {"@type": "Answer", "text": "For simple strategies, a pandas script is flexible and transparent. Frameworks earn their keep with data management, matching rules, performance stats, and live connectivity."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link">Tools</a><a href="../articles.html" class="back-link current">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="articles.html">Guides</a><span>/</span><span>Backtesting frameworks</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>Python Backtesting Frameworks Compared</h1><p class="lead">Event-driven or vectorized? Research platform or live trading? Pick the framework that fits what you actually do.</p><p class="article-meta">Updated Dec 2026 · 4 min read</p></div>
+    <nav class="article-toc"><strong>In this guide</strong><div><a href="#s1">Two backtesting paradigms</a><a href="#s2">Framework comparison</a><a href="#s3">A practical path</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">Advertisement</span></div>
+    <section class="content-block" id="s1"><h2>Two backtesting paradigms</h2><p><strong>Event-driven</strong> frameworks advance bar by bar and simulate fills, slippage and order logic. They mirror real execution and handle portfolio mechanics well, but they are slower. backtrader, vnpy and RQAlpha belong here.</p>
+<p><strong>Vectorized</strong> frameworks compute the whole series with array operations in one pass. They are extremely fast, which makes them ideal for parameter sweeps, but they cannot model order book detail precisely. vectorbt is the leading example.</p>
+<p>Use event-driven for realistic logic validation and vectorized for parameter exploration. Many quants use both.</p></section><section class="content-block" id="s2"><h2>Framework comparison</h2><table class="article-table"><thead><tr><th>Framework</th><th>Paradigm</th><th>License</th><th>Best for</th></tr></thead><tbody>
+<tr><td>backtrader</td><td>Event-driven</td><td>GPL</td><td>Learning backtesting, huge tutorial base</td></tr>
+<tr><td>vectorbt</td><td>Vectorized</td><td>Open / PRO</td><td>Fast parameter sweeps</td></tr>
+<tr><td>Qlib</td><td>Research platform</td><td>MIT</td><td>ML-based stock selection, factor research</td></tr>
+<tr><td>RQAlpha</td><td>Event-driven</td><td>Non-commercial</td><td>China A-share rule fidelity</td></tr>
+<tr><td>NautilusTrader</td><td>Event-driven</td><td>LGPL</td><td>Shared backtest/live code, high performance</td></tr>
+<tr><td>LEAN</td><td>Event-driven</td><td>Open source</td><td>Multi-asset, cloud backtests</td></tr>
+</tbody></table>
+<p>Watch the <strong>license</strong>: RQAlpha is non-commercial only, and some vectorbt features are in the PRO tier. Check before you build on one.</p></section><section class="content-block" id="s3"><h2>A practical path</h2><p>Start with backtrader to learn the mechanics, add vectorbt when you need to sweep parameters, try Qlib for machine-learning research, and move to vnpy or NautilusTrader when you go live. Do not start with the most complex framework — getting your strategy logic right comes first. Whatever you choose, validate results with a max drawdown check.</p>
+<a class="embed-tool" href="tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>Try the Max Drawdown Calculator</strong><span>Paste an equity series to compute max drawdown, its date range, and whether the prior high was recovered.</span></span><span class="embed-tool-go">Open tool →</span></a></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Which framework should a beginner use?</summary><p>Start with backtrader or a no-code backtesting platform. The former teaches event-driven mechanics; the latter builds intuition before code. Move to more specialized tools once you have a concrete need.</p></details><details class='faq-item'><summary>Why are vectorized backtests faster?</summary><p>They turn the series into arrays and compute in one pass instead of looping bar by bar in Python. The trade-off is less precise order simulation.</p></details><details class='faq-item'><summary>Can I use the same code for backtest and live?</summary><p>Traditionally no. Frameworks like NautilusTrader are built around sharing the code path, at the cost of a steeper learning curve.</p></details><details class='faq-item'><summary>Do I need a framework at all?</summary><p>For simple strategies, a pandas script is flexible and transparent. Frameworks earn their keep with data management, matching rules, performance stats, and live connectivity.</p></details></div></section>
+    <section class="content-block"><h2>Related guides</h2><div class="related"><a class="rel-link" href="stock-data-api.html">Stock data APIs →</a><a class="rel-link" href="trading-costs.html">Trading costs →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">Advertisement</span></div>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+</body>
+</html>

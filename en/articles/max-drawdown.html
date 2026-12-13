@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maximum Drawdown: How to Calculate It (With Example)</title>
+<meta name="description" content="Learn what maximum drawdown means, how to calculate it from an equity curve, and why it matters more than volatility. Includes a formula, Python code, and a free calculator.">
+<meta name="keywords" content="maximum drawdown, max drawdown calculation, how to calculate drawdown, drawdown vs volatility">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/articles/max-drawdown.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/articles/max-drawdown.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/articles.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Maximum Drawdown Explained (With a Worked Example)", "description": "Learn what maximum drawdown means, how to calculate it from an equity curve, and why it matters more than volatility. Includes a formula, Python code, and a free calculator.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "maximum drawdown, max drawdown calculation, how to calculate drawdown, drawdown vs volatility", "author": {"@type": "Organization", "name": "UtilityHub"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/en/articles/max-drawdown.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nerkeler.github.io/utility-hub/en/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://nerkeler.github.io/utility-hub/en/articles.html"}, {"@type": "ListItem", "position": 3, "name": "Maximum Drawdown", "item": "https://nerkeler.github.io/utility-hub/en/articles/max-drawdown.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a smaller drawdown always better?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Lowering drawdown usually costs return. What matters is the return-to-drawdown ratio, such as the Calmar ratio (annual return divided by max drawdown)."}}, {"@type": "Question", "name": "Can drawdown predict future losses?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a historical statistic describing the worst that has happened. Future drawdowns can be deeper, so position sizing should not rely on historical max drawdown alone."}}, {"@type": "Question", "name": "Does the order of equity values matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Values must be in chronological order, earliest first. Otherwise the running-peak relationship breaks and the result is meaningless."}}, {"@type": "Question", "name": "What is a good max drawdown?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the strategy and your tolerance. Many long-term equity strategies run 15-25% drawdowns; above 30% becomes hard for most people to tolerate."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link">Tools</a><a href="../articles.html" class="back-link current">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="articles.html">Guides</a><span>/</span><span>Maximum Drawdown</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>Maximum Drawdown Explained (With a Worked Example)</h1><p class="lead">Maximum drawdown measures the worst peak-to-trough loss. Here is how to calculate it and how to read it.</p><p class="article-meta">Updated Dec 2026 · 5 min read</p></div>
+    <nav class="article-toc"><strong>In this guide</strong><div><a href="#s1">What is maximum drawdown?</a><a href="#s2">Why it matters more than volatility</a><a href="#s3">How to calculate it in Python</a><a href="#s4">How to interpret the result</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">Advertisement</span></div>
+    <section class="content-block" id="s1"><h2>What is maximum drawdown?</h2><p>Maximum drawdown (MDD) is the largest decline from a historical peak to a subsequent trough in an equity curve. It answers a blunt question: <strong>if you had held through this period, how much could you have lost at worst?</strong></p>
+<p>The formula is simple. At any point t, drawdown = equity(t) / previous_peak - 1. The maximum drawdown is the most negative value of that expression over the whole series. Note that the "previous peak" is dynamic: every time equity reaches a new high, the reference point moves up.</p></section><section class="content-block" id="s2"><h2>Why it matters more than volatility</h2><p>Volatility measures the dispersion of returns and treats gains and losses alike. But investors only suffer from losses. Two funds can have the same annual volatility while one has an 8% max drawdown and the other 35%. The second is far harder to hold through, and most people abandon it near the bottom.</p>
+<p>That is why drawdown is often a better predictor of whether you can stick with a strategy. A strategy with a 40% drawdown may have a great long-run return, but almost nobody can execute it in practice.</p>
+<a class="embed-tool" href="tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>Try the Max Drawdown Calculator</strong><span>Paste an equity series to compute max drawdown, its date range, and whether the prior high was recovered.</span></span><span class="embed-tool-go">Open tool →</span></a></section><section class="content-block" id="s3"><h2>How to calculate it in Python</h2><p>The core idea is to walk the equity series, track the running peak, and record the worst decline from it:</p>
+<pre><code>def max_drawdown(nav):
+    peak = nav[0]
+    mdd = 0.0
+    for x in nav:
+        if x &gt; peak:
+            peak = x
+        dd = x / peak - 1
+        if dd &lt; mdd:
+            mdd = dd
+    return mdd  # e.g. -0.35 means a 35% max drawdown</code></pre>
+<p>To get the drawdown interval, also record the peak and trough indices when the worst drawdown occurs. Our calculator does exactly this and additionally reports whether the prior high was recovered.</p></section><section class="content-block" id="s4"><h2>How to interpret the result</h2><p>A single drawdown number has limited meaning. Read it alongside three things: <strong>duration</strong> (how long it lasted), <strong>recovery</strong> (whether the prior high was regained), and <strong>context</strong> (a market-wide crash versus a flaw in the strategy). A drawdown that occurs in a broad bear market and recovers quickly is usually acceptable; one that persists in a calm market deserves scrutiny.</p></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Is a smaller drawdown always better?</summary><p>Not necessarily. Lowering drawdown usually costs return. What matters is the return-to-drawdown ratio, such as the Calmar ratio (annual return divided by max drawdown).</p></details><details class='faq-item'><summary>Can drawdown predict future losses?</summary><p>No. It is a historical statistic describing the worst that has happened. Future drawdowns can be deeper, so position sizing should not rely on historical max drawdown alone.</p></details><details class='faq-item'><summary>Does the order of equity values matter?</summary><p>Yes. Values must be in chronological order, earliest first. Otherwise the running-peak relationship breaks and the result is meaningless.</p></details><details class='faq-item'><summary>What is a good max drawdown?</summary><p>It depends on the strategy and your tolerance. Many long-term equity strategies run 15-25% drawdowns; above 30% becomes hard for most people to tolerate.</p></details></div></section>
+    <section class="content-block"><h2>Related guides</h2><div class="related"><a class="rel-link" href="cagr.html">CAGR →</a><a class="rel-link" href="position-sizing.html">Position Sizing →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">Advertisement</span></div>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trading Fee Calculator - Commissions, Slippage and Breakeven Price</title>
+<meta name="description" content="Free trading fee calculator. Factor in commissions, minimum fees and slippage to see true profit and breakeven price. Runs locally in your browser.">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/en/tools/trade-fee.html">
+<link rel="alternate" hreflang="en" href="https://nerkeler.github.io/utility-hub/en/tools/trade-fee.html">
+<link rel="alternate" hreflang="zh-CN" href="https://nerkeler.github.io/utility-hub/tools/trade-fee.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Trading Fee Calculator", "description": "Free trading fee calculator. Factor in commissions, minimum fees and slippage to see true profit and breakeven price. Runs locally in your browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "url": "https://nerkeler.github.io/utility-hub/en/tools/trade-fee.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are commissions charged both ways?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes. Most brokers charge on both entry and exit, often with a minimum per order. This tool applies the rate on both sides and honors the minimum."}}, {"@type": "Question", "name": "What is breakeven price?", "acceptedAnswer": {"@type": "Answer", "text": "The selling price at which your net proceeds exactly equal your total entry cost, with all fees included. Selling above it means a real profit."}}, {"@type": "Question", "name": "How is slippage handled?", "acceptedAnswer": {"@type": "Answer", "text": "Slippage is entered as a percentage and applied to both entry (you pay more) and exit (you receive less), making the result more conservative."}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>UtilityHub</a>
+  <span class="header-links"><a href="../index.html" class="back-link current">Tools</a><a href="../articles.html" class="back-link">Guides</a><a href="../resources.html" class="back-link">Resources</a><a href="../../index.html" class="back-link lang-switch" title="中文版">中文</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="index.html">Tools</a><span>/</span><span>Trading Fee Calculator</span></nav>
+  <article>
+    <div class="article-head"><h1>Trading Fee Calculator</h1><p class="lead">Account for commissions, minimum fees and slippage to see real profit and breakeven price.</p></div>
+    <div class="tool-panel">
+<div class="two-col">
+  <div><label class="field-label">Buy price</label><input type="number" id="bp" value="10" step="0.01"></div>
+  <div><label class="field-label">Sell price</label><input type="number" id="sp" value="11" step="0.01"></div>
+  <div><label class="field-label">Quantity</label><input type="number" id="qty" value="1000" step="100"></div>
+  <div><label class="field-label">Commission rate (%)</label><input type="number" id="cr" value="0.1" step="0.01"></div>
+  <div><label class="field-label">Minimum commission</label><input type="number" id="mc" value="1" step="0.5"></div>
+  <div><label class="field-label">Slippage (%)</label><input type="number" id="sl" value="0.05" step="0.01"></div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn" onclick="calc()">Calculate</button></div>
+<div id="msg" class="msg"></div>
+<div class="stats-grid" id="stats"></div></div>
+    <section class="content-block"><h2>What is Trading Fee Calculator?</h2><p>Trading costs are routinely underestimated. Commissions are charged on both entry and exit, often with a per-order minimum, and slippage quietly widens the gap between expected and actual fills. Even small rates compound into a meaningful drag at high frequency. This calculator lets you set your own rates and see the true cost of a round trip.</p></section>
+    <section class="content-block"><h2>How to use Trading Fee Calculator</h2><ol class="steps"><li>Enter buy price, sell price, and share quantity.</li><li>Set your commission rate, per-order minimum, and slippage.</li><li>Click Calculate to see total cost, net profit, and breakeven price.</li></ol></section>
+    <section class="content-block"><h2>FAQ</h2><div class="faq"><details class='faq-item'><summary>Are commissions charged both ways?</summary><p>Usually yes. Most brokers charge on both entry and exit, often with a minimum per order. This tool applies the rate on both sides and honors the minimum.</p></details><details class='faq-item'><summary>What is breakeven price?</summary><p>The selling price at which your net proceeds exactly equal your total entry cost, with all fees included. Selling above it means a real profit.</p></details><details class='faq-item'><summary>How is slippage handled?</summary><p>Slippage is entered as a percentage and applied to both entry (you pay more) and exit (you receive less), making the result more conservative.</p></details></div></section>
+    <section class="content-block"><h2>Related tools</h2><div class="related"><a class="rel-link" href="drawdown.html"><span class="rel-dot" style="background:#f53f3f"></span>Max Drawdown Calculator</a><a class="rel-link" href="annual-return.html"><span class="rel-dot" style="background:#00b42a"></span>CAGR Calculator</a><a class="rel-link" href="pipeline.html"><span class="rel-dot" style="background:#2b5cff"></span>Encoding Pipeline</a></div></section>
+  </article>
+</main>
+<footer class="site-footer">UtilityHub · All tools run locally in your browser · For education only, not investment advice</footer>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const bp=+$("bp").value,sp=+$("sp").value,qty=+$("qty").value;
+  if(!(bp>0)||!(sp>0)||!(qty>0)){$("msg").textContent="Price and quantity must be above 0";$("msg").className="msg error";return;}
+  const cr=+$("cr").value/100,mc=+$("mc").value,sl=+$("sl").value/100;
+  const effBuy=bp*(1+sl),effSell=sp*(1-sl);
+  const buyAmt=effBuy*qty,sellAmt=effSell*qty;
+  const buyComm=cr>0?Math.max(buyAmt*cr,mc):0;
+  const sellComm=cr>0?Math.max(sellAmt*cr,mc):0;
+  const buyCost=buyAmt+buyComm;
+  const sellNet=sellAmt-sellComm;
+  const pnl=sellNet-buyCost;
+  const pnlRate=pnl/buyCost*100;
+  const denom=qty*(1-sl)*(1-cr);
+  const be=denom>0?(buyCost/qty)/(1-cr)/(1-sl):NaN;
+  $("stats").innerHTML=[["Total entry cost",buyCost.toFixed(2)],["Net exit proceeds",sellNet.toFixed(2)],
+    ["Net P&L",pnl.toFixed(2)],["Return",pnlRate.toFixed(2)+"%"],["Breakeven price",isFinite(be)?be.toFixed(3):"—"]]
+    .map(([k,v])=>"<div class='stat-card'><span class='k'>"+k+"</span><strong class='v'>"+v+"</strong></div>").join("");
+  $("msg").textContent=pnl>=0?"Profitable trade":"Losing trade";$("msg").className="msg "+(pnl>=0?"success":"error");}
+calc();</script>
+</body>
+</html>
