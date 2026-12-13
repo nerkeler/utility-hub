@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年化收益率 CAGR 怎么算？和累计收益率有什么区别</title>
+<meta name="description" content="年化收益率（CAGR）是怎么算出来的？本文讲清 CAGR 公式、自然日与交易日口径的选择，以及它和累计收益率、最大回撤的关系。">
+<meta name="keywords" content="年化收益率, CAGR, 复合年增长率, 年化收益率计算公式, 累计收益率">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/articles/cagr-explained.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "年化收益率 CAGR：公式、口径与误区", "description": "年化收益率（CAGR）是怎么算出来的？本文讲清 CAGR 公式、自然日与交易日口径的选择，以及它和累计收益率、最大回撤的关系。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "年化收益率, CAGR, 复合年增长率, 年化收益率计算公式, 累计收益率", "author": {"@type": "Organization", "name": "实用工具箱"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/articles/cagr-explained.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://nerkeler.github.io/utility-hub/"}, {"@type": "ListItem", "position": 2, "name": "投资指南", "item": "https://nerkeler.github.io/utility-hub/articles.html"}, {"@type": "ListItem", "position": 3, "name": "年化收益率怎么算", "item": "https://nerkeler.github.io/utility-hub/articles/cagr-explained.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "用自然日还是交易日？", "acceptedAnswer": {"@type": "Answer", "text": "默认用自然日（365 天/年），直观易比较。按交易日口径时把分母改为 252 并把天数填实际交易日数，关键是口径一致。"}}, {"@type": "Question", "name": "净值可以是负数吗？", "acceptedAnswer": {"@type": "Answer", "text": "不行。复合年增长要求净值大于 0，否则幂运算没有数学意义。量化净值一般从 1 开始。"}}, {"@type": "Question", "name": "CAGR 能反映风险吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。它只看起点和终点，必须结合最大回撤、波动率一起看，才能判断收益的含金量。"}}, {"@type": "Question", "name": "年化收益率越高越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "在不考虑风险的前提下是的，但高年化往往伴随高回撤。关键看风险调整后收益，比如夏普比率和 Calmar 比率。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>年化收益率怎么算</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>年化收益率 CAGR：公式、口径与误区</h1><p class="lead">同样赚 20%，用一年和用三年完全不同。年化收益就是把不同期限的收益拉到同一把尺子上。</p><p class="article-meta">更新于 2026-12-13 · 约 3 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div><a href="#s1">CAGR 是什么</a><a href="#s2">累计收益率和年化收益率的区别</a><a href="#s3">自然日还是交易日</a><a href="#s4">CAGR 的局限：它不反映风险</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    <section class="content-block" id="s1"><h2>CAGR 是什么</h2><p>CAGR（Compound Annual Growth Rate，复合年增长率）表示一项投资在考虑复利的情况下，平均每年的增长率。它的公式是：</p>
+<pre><code>CAGR = (期末净值 / 期初净值) ^ (年数分母 / 实际天数) − 1</code></pre>
+<p>如果按自然日算，年数分母取 365；按交易日算则取 252。比如净值从 1 涨到 1.35，用了 365 天，年化就是 35%。用它可以直接比较一个三个月的策略和一个三年的策略谁更有效率。</p></section><section class="content-block" id="s2"><h2>累计收益率和年化收益率的区别</h2><p>累计收益率告诉你「一共赚了多少」，年化收益率告诉你「平均每年赚多少」。一个三年赚 60% 的策略，累计收益 60%，年化只有约 17%；另一个半年赚 30% 的策略，累计只有 30%，年化却高达约 69%。只看累计会误判策略效率。</p>
+<a class="embed-tool" href="../tools/annual-return.html"><span class="embed-tool-icon" style="background:#00b42a">↗</span><span class="embed-tool-body"><strong>试试「年化收益率」</strong><span>由起止净值和持有天数，算累计收益与复合年化 CAGR。</span></span><span class="embed-tool-go">打开工具 →</span></a></section><section class="content-block" id="s3"><h2>自然日还是交易日</h2><p>两种口径都对，关键是<strong>全程一致</strong>。用自然日（365）计算简单直观，适合给出日历意义上的年化；用交易日（252）计算更贴合实际交易机会，做日内或高频策略时更常用。和别人比较业绩时，先确认对方用的是哪种口径，否则数字对不上。</p></section><section class="content-block" id="s4"><h2>CAGR 的局限：它不反映风险</h2><p>CAGR 只看起点和终点，完全不体现中间过程。净值可以先腰斩再涨回来，年化依然漂亮，但持有体验极差。所以看策略一定要把年化和最大回撤放在一起：年化高、回撤小才是真的好；年化高但回撤巨大，可能是靠承担极端风险换来的。</p>
+<a class="embed-tool" href="../tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>试试「最大回撤计算」</strong><span>粘贴净值序列，算出最大回撤、发生区间与是否收复新高。</span></span><span class="embed-tool-go">打开工具 →</span></a><div class="embed-res"><strong>相关资源 · 回测与框架</strong><div class="embed-res-links"><a class="embed-res-chip" href="../resources.html#framework">vnpy / VeighNa ↗</a><a class="embed-res-chip" href="../resources.html#framework">Qlib ↗</a><a class="embed-res-chip" href="../resources.html#framework">backtrader ↗</a><a class="embed-res-chip" href="../resources.html#framework">vectorbt ↗</a><a class="embed-res-chip" href="../resources.html#framework">RQAlpha ↗</a><a class="embed-res-chip" href="../resources.html#framework">NautilusTrader ↗</a></div><a class="embed-res-more" href="../resources.html#framework">查看完整资源库 →</a></div></section>
+    <section class="content-block"><h2>常见问题</h2><div class="faq"><details class='faq-item'><summary>用自然日还是交易日？</summary><p>默认用自然日（365 天/年），直观易比较。按交易日口径时把分母改为 252 并把天数填实际交易日数，关键是口径一致。</p></details><details class='faq-item'><summary>净值可以是负数吗？</summary><p>不行。复合年增长要求净值大于 0，否则幂运算没有数学意义。量化净值一般从 1 开始。</p></details><details class='faq-item'><summary>CAGR 能反映风险吗？</summary><p>不能。它只看起点和终点，必须结合最大回撤、波动率一起看，才能判断收益的含金量。</p></details><details class='faq-item'><summary>年化收益率越高越好吗？</summary><p>在不考虑风险的前提下是的，但高年化往往伴随高回撤。关键看风险调整后收益，比如夏普比率和 Calmar 比率。</p></details></div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related"><a class="rel-link" href="max-drawdown-guide.html">最大回撤怎么算 →</a><a class="rel-link" href="a-stock-data-sources.html">A股数据源怎么选 →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>

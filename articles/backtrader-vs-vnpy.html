@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>backtrader 和 vnpy 有什么区别？量化框架怎么选</title>
+<meta name="description" content="backtrader 和 vnpy 是国内量化最常被提到的两个开源框架。本文对比它们的定位、上手难度、回测与实盘能力，帮你按需求选择。">
+<meta name="keywords" content="backtrader vnpy 对比, 量化回测框架, vnpy backtrader 区别, 量化框架推荐">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/articles/backtrader-vs-vnpy.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "backtrader 与 vnpy：两个框架，其实不在一个赛道", "description": "backtrader 和 vnpy 是国内量化最常被提到的两个开源框架。本文对比它们的定位、上手难度、回测与实盘能力，帮你按需求选择。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "backtrader vnpy 对比, 量化回测框架, vnpy backtrader 区别, 量化框架推荐", "author": {"@type": "Organization", "name": "实用工具箱"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/articles/backtrader-vs-vnpy.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://nerkeler.github.io/utility-hub/"}, {"@type": "ListItem", "position": 2, "name": "投资指南", "item": "https://nerkeler.github.io/utility-hub/articles.html"}, {"@type": "ListItem", "position": 3, "name": "backtrader 和 vnpy 怎么选", "item": "https://nerkeler.github.io/utility-hub/articles/backtrader-vs-vnpy.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "backtrader 还在维护吗？", "acceptedAnswer": {"@type": "Answer", "text": "主仓库长期未更新，但代码仍可用、教程丰富。新项目要先确认它与你使用的 Python 版本和依赖兼容，必要时用社区维护的分支。"}}, {"@type": "Question", "name": "vnpy 适合新手吗？", "acceptedAnswer": {"@type": "Answer", "text": "功能全面但环境配置较复杂，新手可以先从回测框架入手，等要接实盘时再上 vnpy。Windows 下上手相对容易。"}}, {"@type": "Question", "name": "回测和实盘能用同一套代码吗？", "acceptedAnswer": {"@type": "Answer", "text": "传统做法要重写一遍。NautilusTrader 这类框架的卖点就是回测与实盘共用代码路径，但学习曲线更陡。"}}, {"@type": "Question", "name": "一定要用框架吗？", "acceptedAnswer": {"@type": "Answer", "text": "策略简单时可以直接用 pandas 手写回测，灵活且透明。框架的价值在数据管理、撮合规则、绩效统计和实盘对接。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>backtrader 和 vnpy 怎么选</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>backtrader 与 vnpy：两个框架，其实不在一个赛道</h1><p class="lead">很多人问「backtrader 和 vnpy 哪个好」，其实它们解决的问题不同——选错方向，学半天也不对路。</p><p class="article-meta">更新于 2026-12-13 · 约 3 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div><a href="#s1">核心定位不同</a><a href="#s2">上手难度与维护状态</a><a href="#s3">怎么选：按你的阶段来</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    <section class="content-block" id="s1"><h2>核心定位不同</h2><p><strong>backtrader 是回测框架</strong>：专注把策略在历史数据上跑起来，事件驱动机制清晰，佣金滑点都能自定义，教程极多，是很多人的回测启蒙。它的目标是「验证策略想法」。</p>
+<p><strong>vnpy（VeighNa）是交易框架</strong>：目标是接真实账户做实盘，CTP 等国内交易接口齐全，覆盖期货和证券，还带多因子机器学习模块。它的目标是「把策略跑在真实市场」。</p>
+<p>所以问题的正确问法不是「谁更好」，而是「你现在要做什么」：先验证想法用 backtrader，要接实盘用 vnpy。</p></section><section class="content-block" id="s2"><h2>上手难度与维护状态</h2><p>backtrader 上手最快，几十行代码就能跑一个均线策略，但要注意它的主仓库长期未更新，新项目要先评估与当前 Python 环境的兼容性。vnpy 功能强大但环境配置更折腾，Windows 下更容易上手，社区活跃、迭代也更勤。</p>
+<a class="embed-tool" href="../tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>试试「最大回撤计算」</strong><span>粘贴净值序列，算出最大回撤、发生区间与是否收复新高。</span></span><span class="embed-tool-go">打开工具 →</span></a><div class="embed-res"><strong>相关资源 · 回测与框架</strong><div class="embed-res-links"><a class="embed-res-chip" href="../resources.html#framework">vnpy / VeighNa ↗</a><a class="embed-res-chip" href="../resources.html#framework">Qlib ↗</a><a class="embed-res-chip" href="../resources.html#framework">backtrader ↗</a><a class="embed-res-chip" href="../resources.html#framework">vectorbt ↗</a><a class="embed-res-chip" href="../resources.html#framework">RQAlpha ↗</a><a class="embed-res-chip" href="../resources.html#framework">NautilusTrader ↗</a></div><a class="embed-res-more" href="../resources.html#framework">查看完整资源库 →</a></div></section><section class="content-block" id="s3"><h2>怎么选：按你的阶段来</h2><ul class="article-list">
+<li><strong>刚学回测</strong>：从 backtrader 或果仁网起步，先搞懂策略逻辑和事件驱动机制。</li>
+<li><strong>做参数寻优</strong>：vectorbt 的向量化回测更适合批量扫描参数。</li>
+<li><strong>做 AI 选股</strong>：Qlib 提供了从数据到模型训练的完整流程。</li>
+<li><strong>要接实盘</strong>：vnpy 或券商提供的 QMT/PTrade，看你更看重本地自由度还是云端省心。</li>
+</ul>
+<p>很多人的路径是：先用 backtrader 验证策略，成熟后把逻辑迁到 vnpy 接实盘。两套都学不算重复，因为它们本来就分工不同。</p></section>
+    <section class="content-block"><h2>常见问题</h2><div class="faq"><details class='faq-item'><summary>backtrader 还在维护吗？</summary><p>主仓库长期未更新，但代码仍可用、教程丰富。新项目要先确认它与你使用的 Python 版本和依赖兼容，必要时用社区维护的分支。</p></details><details class='faq-item'><summary>vnpy 适合新手吗？</summary><p>功能全面但环境配置较复杂，新手可以先从回测框架入手，等要接实盘时再上 vnpy。Windows 下上手相对容易。</p></details><details class='faq-item'><summary>回测和实盘能用同一套代码吗？</summary><p>传统做法要重写一遍。NautilusTrader 这类框架的卖点就是回测与实盘共用代码路径，但学习曲线更陡。</p></details><details class='faq-item'><summary>一定要用框架吗？</summary><p>策略简单时可以直接用 pandas 手写回测，灵活且透明。框架的价值在数据管理、撮合规则、绩效统计和实盘对接。</p></details></div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related"><a class="rel-link" href="quant-backtest-frameworks.html">量化回测框架怎么选 →</a><a class="rel-link" href="a-stock-data-sources.html">A股数据源怎么选 →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>

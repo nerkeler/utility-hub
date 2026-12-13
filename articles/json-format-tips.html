@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON 格式化与校验：常见语法错误与在线工具用法</title>
+<meta name="description" content="JSON 格式化怎么做？本文列出最常见的 JSON 语法错误（多余逗号、中文引号、注释等），并介绍如何快速美化、压缩和校验 JSON。">
+<meta name="keywords" content="json格式化, json校验, json在线, json压缩, json语法错误">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/articles/json-format-tips.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "JSON 格式化、压缩与校验入门", "description": "JSON 格式化怎么做？本文列出最常见的 JSON 语法错误（多余逗号、中文引号、注释等），并介绍如何快速美化、压缩和校验 JSON。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "json格式化, json校验, json在线, json压缩, json语法错误", "author": {"@type": "Organization", "name": "实用工具箱"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/articles/json-format-tips.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://nerkeler.github.io/utility-hub/"}, {"@type": "ListItem", "position": 2, "name": "投资指南", "item": "https://nerkeler.github.io/utility-hub/articles.html"}, {"@type": "ListItem", "position": 3, "name": "JSON 格式化与校验", "item": "https://nerkeler.github.io/utility-hub/articles/json-format-tips.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "格式化会改变数据内容吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。格式化只调整空白和缩进，不改变任何键和值。按键名排序会改变键的顺序，但数据本身完全一致。"}}, {"@type": "Question", "name": "为什么提示格式错误？", "acceptedAnswer": {"@type": "Answer", "text": "常见原因是逗号、引号、注释、控制字符这几类。工具会给出大致位置，按提示逐项排查即可。"}}, {"@type": "Question", "name": "支持大文件吗？", "acceptedAnswer": {"@type": "Answer", "text": "本地工具不受服务端上传限制，但数十 MB 的超大文件可能让浏览器短暂无响应，建议分段处理。"}}, {"@type": "Question", "name": "JSON 和 JSONL 有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "JSON 是一个完整对象或数组；JSONL 是每行一个独立 JSON 对象，常用于日志和数据导出。本工具处理标准 JSON。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>JSON 格式化与校验</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>JSON 格式化、压缩与校验入门</h1><p class="lead">调接口时最烦的就是一行压缩的 JSON 看不清，或者报个「格式错误」却找不到错在哪。这篇帮你快速定位。</p><p class="article-meta">更新于 2026-12-13 · 约 3 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div><a href="#s1">为什么要格式化 JSON</a><a href="#s2">最常见的五种语法错误</a><a href="#s3">处理大文件与敏感数据</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    <section class="content-block" id="s1"><h2>为什么要格式化 JSON</h2><p>JSON 是一种轻量级数据交换格式，接口返回和配置文件常用它。服务端为了省流量常把 JSON 压缩成一行，人类阅读很困难。格式化就是把缩进和换行加回去，让结构一目了然；压缩则相反，去掉所有空白变成一行。</p>
+<p>格式化还有一个附带好处：<strong>校验语法</strong>。括号不匹配、引号错误、多余逗号，格式化工具会立刻报错并指出位置。</p>
+<a class="embed-tool" href="../tools/json.html"><span class="embed-tool-icon" style="background:#3370ff">{ }</span><span class="embed-tool-body"><strong>试试「JSON 格式化」</strong><span>粘贴 JSON 即可美化、压缩、校验。全部在浏览器本地完成，不上传数据。</span></span><span class="embed-tool-go">打开工具 →</span></a></section><section class="content-block" id="s2"><h2>最常见的五种语法错误</h2><ul class="article-list">
+<li><strong>多了或少了逗号</strong>：对象最后一项后面不能有逗号，项之间要有逗号。</li>
+<li><strong>用了中文引号</strong>：JSON 必须用英文半角双引号，中文引号会直接报错。</li>
+<li><strong>写了注释</strong>：标准 JSON 不支持注释，// 和 /* */ 都是非法的。</li>
+<li><strong>单引号</strong>：键和字符串值都必须用双引号，单引号不合法。</li>
+<li><strong>控制字符未转义</strong>：字符串里的换行、制表符要写成 \n、\t。</li>
+</ul></section><section class="content-block" id="s3"><h2>处理大文件与敏感数据</h2><p>在线 JSON 工具分两类：一类把数据上传到服务器处理，一类在浏览器本地处理。如果数据含敏感信息（接口密钥、个人信息），务必用本地处理的工具。本站的 JSON 格式化工具全程在浏览器内完成，打开 DevTools 的 Network 面板可以看到零上传请求。</p></section>
+    <section class="content-block"><h2>常见问题</h2><div class="faq"><details class='faq-item'><summary>格式化会改变数据内容吗？</summary><p>不会。格式化只调整空白和缩进，不改变任何键和值。按键名排序会改变键的顺序，但数据本身完全一致。</p></details><details class='faq-item'><summary>为什么提示格式错误？</summary><p>常见原因是逗号、引号、注释、控制字符这几类。工具会给出大致位置，按提示逐项排查即可。</p></details><details class='faq-item'><summary>支持大文件吗？</summary><p>本地工具不受服务端上传限制，但数十 MB 的超大文件可能让浏览器短暂无响应，建议分段处理。</p></details><details class='faq-item'><summary>JSON 和 JSONL 有什么区别？</summary><p>JSON 是一个完整对象或数组；JSONL 是每行一个独立 JSON 对象，常用于日志和数据导出。本工具处理标准 JSON。</p></details></div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related"><a class="rel-link" href="base64-chinese-garbled.html">Base64 中文乱码 →</a><a class="rel-link" href="a-stock-data-sources.html">A股数据源怎么选 →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>

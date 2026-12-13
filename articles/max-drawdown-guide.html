@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>什么是最大回撤？含义、公式与 Python 计算方法</title>
+<meta name="description" content="最大回撤是量化回测最核心的风险指标。本文用通俗语言讲清最大回撤的含义、计算公式、Python 实现方法，以及它和波动率的区别。">
+<meta name="keywords" content="最大回撤, 最大回撤计算, max drawdown, 回撤率, 最大回撤 Python">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/articles/max-drawdown-guide.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "最大回撤是什么，为什么它比波动率更真实", "description": "最大回撤是量化回测最核心的风险指标。本文用通俗语言讲清最大回撤的含义、计算公式、Python 实现方法，以及它和波动率的区别。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "最大回撤, 最大回撤计算, max drawdown, 回撤率, 最大回撤 Python", "author": {"@type": "Organization", "name": "实用工具箱"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/articles/max-drawdown-guide.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://nerkeler.github.io/utility-hub/"}, {"@type": "ListItem", "position": 2, "name": "投资指南", "item": "https://nerkeler.github.io/utility-hub/articles.html"}, {"@type": "ListItem", "position": 3, "name": "最大回撤怎么算", "item": "https://nerkeler.github.io/utility-hub/articles/max-drawdown-guide.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "最大回撤越小越好吗？", "acceptedAnswer": {"@type": "Answer", "text": "不一定。压低回撤通常要牺牲收益，关键是看「收益/回撤比」，比如 Calmar 比率（年化收益 ÷ 最大回撤）。一个年化 5%、回撤 2% 的策略未必比年化 20%、回撤 10% 的差。"}}, {"@type": "Question", "name": "回撤和波动率有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "波动率描述收益的离散程度，上涨下跌都算；回撤只描述从高点到低点的实际亏损幅度。相同波动率下，回撤可以差别很大。"}}, {"@type": "Question", "name": "最大回撤能预测未来亏损吗？", "acceptedAnswer": {"@type": "Answer", "text": "不能。它是历史统计量，代表过去发生过的最坏情况。未来可能出现更深的回撤，所以仓位管理不能只按历史最大回撤设计。"}}, {"@type": "Question", "name": "净值序列顺序有要求吗？", "acceptedAnswer": {"@type": "Answer", "text": "有，必须按时间从早到晚排列。顺序错了，历史峰值的关系就乱了，结果没有意义。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>最大回撤怎么算</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>最大回撤是什么，为什么它比波动率更真实</h1><p class="lead">同样年化 20%，有人一路平稳，有人先亏 40% 再涨回来——最大回撤就是用来区分这两种体验的指标。</p><p class="article-meta">更新于 2026-12-13 · 约 3 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div><a href="#s1">最大回撤是什么</a><a href="#s2">为什么它比波动率贴近真实体验</a><a href="#s3">Python 怎么算最大回撤</a><a href="#s4">怎么看懂回撤结果</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    <section class="content-block" id="s1"><h2>最大回撤是什么</h2><p>最大回撤（Max Drawdown，简称 MDD）指净值曲线从历史最高点回落到最低点的最大跌幅。它回答一个非常实际的问题：<strong>如果我在这段时间一直持有，最坏会亏多少？</strong></p>
+<p>它的计算公式是：在任意时点 t，回撤 = 净值(t) / 此前最高净值 − 1；最大回撤就是整个序列里这个值为负得最狠的那一次。注意「此前最高净值」是动态的——净值创新高后，回撤的基准也随之抬高。</p></section><section class="content-block" id="s2"><h2>为什么它比波动率贴近真实体验</h2><p>波动率衡量的是收益的离散程度，它把上涨和下跌同等看待。但投资者真正难受的只有下跌。两只基金可能有相同的年化波动率，一只最大回撤 8%，另一只 35%——后者在下跌途中几乎没人拿得住。</p>
+<p>所以看策略时，最大回撤往往比波动率更能预测「你能不能坚持执行」。一个回撤 40% 的策略，即使长期年化漂亮，绝大多数人在实盘中会在底部附近割掉。</p>
+<a class="embed-tool" href="../tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>试试「最大回撤计算」</strong><span>粘贴净值序列，算出最大回撤、发生区间与是否收复新高。</span></span><span class="embed-tool-go">打开工具 →</span></a></section><section class="content-block" id="s3"><h2>Python 怎么算最大回撤</h2><p>核心思路是遍历净值序列，持续记录历史峰值，并计算每个点相对峰值的回撤，取其中的最小值：</p>
+<pre><code>def max_drawdown(nav):
+    peak = nav[0]
+    mdd = 0.0
+    for x in nav:
+        if x &gt; peak:
+            peak = x
+        dd = x / peak - 1
+        if dd &lt; mdd:
+            mdd = dd
+    return mdd  # 负值，例如 -0.35 表示最大回撤 35%</code></pre>
+<p>如果要给出回撤发生区间，只需额外记录触发最大回撤时的峰值位置和谷值位置。本站的最大回撤工具就是这么算的，还额外给出「是否已经收复前高」——这能帮你判断这次回撤是否真的结束了。</p></section><section class="content-block" id="s4"><h2>怎么看懂回撤结果</h2><p>单看最大回撤的数字意义有限，要结合三点看：<strong>持续时间</strong>（回撤了多久，越长越考验心态）、<strong>是否收复</strong>（没收复说明策略可能失效）、<strong>发生阶段</strong>（是系统性熊市还是策略自身的缺陷）。一个策略的最大回撤如果发生在市场普跌期且很快收复，通常可以接受；如果发生在震荡市且长期不收复，就要警惕。</p>
+<div class="embed-res"><strong>相关资源 · 回测与框架</strong><div class="embed-res-links"><a class="embed-res-chip" href="../resources.html#framework">vnpy / VeighNa ↗</a><a class="embed-res-chip" href="../resources.html#framework">Qlib ↗</a><a class="embed-res-chip" href="../resources.html#framework">backtrader ↗</a><a class="embed-res-chip" href="../resources.html#framework">vectorbt ↗</a><a class="embed-res-chip" href="../resources.html#framework">RQAlpha ↗</a><a class="embed-res-chip" href="../resources.html#framework">NautilusTrader ↗</a></div><a class="embed-res-more" href="../resources.html#framework">查看完整资源库 →</a></div></section>
+    <section class="content-block"><h2>常见问题</h2><div class="faq"><details class='faq-item'><summary>最大回撤越小越好吗？</summary><p>不一定。压低回撤通常要牺牲收益，关键是看「收益/回撤比」，比如 Calmar 比率（年化收益 ÷ 最大回撤）。一个年化 5%、回撤 2% 的策略未必比年化 20%、回撤 10% 的差。</p></details><details class='faq-item'><summary>回撤和波动率有什么区别？</summary><p>波动率描述收益的离散程度，上涨下跌都算；回撤只描述从高点到低点的实际亏损幅度。相同波动率下，回撤可以差别很大。</p></details><details class='faq-item'><summary>最大回撤能预测未来亏损吗？</summary><p>不能。它是历史统计量，代表过去发生过的最坏情况。未来可能出现更深的回撤，所以仓位管理不能只按历史最大回撤设计。</p></details><details class='faq-item'><summary>净值序列顺序有要求吗？</summary><p>有，必须按时间从早到晚排列。顺序错了，历史峰值的关系就乱了，结果没有意义。</p></details></div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related"><a class="rel-link" href="cagr-explained.html">年化收益率怎么算 →</a><a class="rel-link" href="a-stock-data-sources.html">A股数据源怎么选 →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>

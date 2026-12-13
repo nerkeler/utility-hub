@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 主流量化回测框架对比：backtrader、vectorbt、Qlib、RQAlpha</title>
+<meta name="description" content="backtrader、vectorbt、Qlib、RQAlpha、NautilusTrader、LEAN 六大开源量化回测框架横向对比：定位、许可、维护状态与适用场景。">
+<meta name="keywords" content="量化回测框架, backtrader, vectorbt, Qlib, RQAlpha, 回测框架对比">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/articles/quant-backtest-frameworks.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "主流量化回测框架横向对比", "description": "backtrader、vectorbt、Qlib、RQAlpha、NautilusTrader、LEAN 六大开源量化回测框架横向对比：定位、许可、维护状态与适用场景。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "量化回测框架, backtrader, vectorbt, Qlib, RQAlpha, 回测框架对比", "author": {"@type": "Organization", "name": "实用工具箱"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/articles/quant-backtest-frameworks.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://nerkeler.github.io/utility-hub/"}, {"@type": "ListItem", "position": 2, "name": "投资指南", "item": "https://nerkeler.github.io/utility-hub/articles.html"}, {"@type": "ListItem", "position": 3, "name": "量化回测框架怎么选", "item": "https://nerkeler.github.io/utility-hub/articles/quant-backtest-frameworks.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "量化新手该从哪个框架开始？", "acceptedAnswer": {"@type": "Answer", "text": "backtrader 或果仁网。前者能学懂事件驱动回测机制，后者零代码先建立策略思维。等有了具体需求再换更专的框架。"}}, {"@type": "Question", "name": "向量化回测为什么快？", "acceptedAnswer": {"@type": "Answer", "text": "它把整个序列变成数组一次性运算，避免了逐根 K 线的 Python 循环，所以能一次跑上千组参数。代价是难以精确模拟订单细节。"}}, {"@type": "Question", "name": "RQAlpha 能商用吗？", "acceptedAnswer": {"@type": "Answer", "text": "其开源许可证仅限非商业使用。商业用途需要向米筐另行申请授权，使用时务必确认。"}}, {"@type": "Question", "name": "回测结果可信吗？", "acceptedAnswer": {"@type": "Answer", "text": "取决于数据和回测设置。要计入交易成本、滑点，避免未来函数和幸存者偏差。跑完后用最大回撤、年化等指标交叉检查。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>量化回测框架怎么选</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>主流量化回测框架横向对比</h1><p class="lead">事件驱动还是向量化？本地研究还是实盘一体？六个框架，按你的真实需求对号入座。</p><p class="article-meta">更新于 2026-12-13 · 约 3 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div><a href="#s1">先分清两种回测范式</a><a href="#s2">六个框架横向对比</a><a href="#s3">我的建议路径</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    <section class="content-block" id="s1"><h2>先分清两种回测范式</h2><p><strong>事件驱动</strong>按时间逐根 K 线推进，逐笔撮合，贴近真实交易流程，容易处理滑点、委托、资金管理，但速度较慢。backtrader、vnpy、RQAlpha 属于这类。</p>
+<p><strong>向量化回测</strong>用数组运算一次性算完整个序列，速度极快，适合参数扫描和敏感性分析，但难以精确模拟订单簿细节。vectorbt 是代表。</p>
+<p>做策略逻辑验证，事件驱动更真实；做参数寻优，向量化更高效。很多人两者都用。</p></section><section class="content-block" id="s2"><h2>六个框架横向对比</h2><table class="article-table"><thead><tr><th>框架</th><th>范式</th><th>许可</th><th>适合场景</th></tr></thead><tbody>
+<tr><td>backtrader</td><td>事件驱动</td><td>GPL</td><td>入门学回测，教程最多</td></tr>
+<tr><td>vectorbt</td><td>向量化</td><td>开源/PRO</td><td>批量参数寻优，速度快</td></tr>
+<tr><td>Qlib</td><td>研究平台</td><td>MIT</td><td>机器学习选股、因子挖掘</td></tr>
+<tr><td>RQAlpha</td><td>事件驱动</td><td>非商用</td><td>A 股规则还原度高</td></tr>
+<tr><td>NautilusTrader</td><td>事件驱动</td><td>LGPL</td><td>回测实盘共用代码，高性能</td></tr>
+<tr><td>LEAN</td><td>事件驱动</td><td>开源</td><td>多资产、云回测，海外为主</td></tr>
+</tbody></table>
+<p>要特别留意<strong>许可条款</strong>：RQAlpha 仅限非商业使用，商用需另行授权；vectorbt 部分高级功能在 PRO 版。选型前先看清楚，别踩坑。</p>
+<div class="embed-res"><strong>相关资源 · 回测与框架</strong><div class="embed-res-links"><a class="embed-res-chip" href="../resources.html#framework">vnpy / VeighNa ↗</a><a class="embed-res-chip" href="../resources.html#framework">Qlib ↗</a><a class="embed-res-chip" href="../resources.html#framework">backtrader ↗</a><a class="embed-res-chip" href="../resources.html#framework">vectorbt ↗</a><a class="embed-res-chip" href="../resources.html#framework">RQAlpha ↗</a><a class="embed-res-chip" href="../resources.html#framework">NautilusTrader ↗</a></div><a class="embed-res-more" href="../resources.html#framework">查看完整资源库 →</a></div></section><section class="content-block" id="s3"><h2>我的建议路径</h2><p>从 backtrader 起步理解回测机制，需要批量调参时加一个 vectorbt，做 A 股精细化规则时试 RQAlpha，做机器学习选股上 Qlib，最终要实盘再考虑 vnpy 或 NautilusTrader。别一上来就挑最复杂的框架，先让策略逻辑跑通更重要。</p>
+<a class="embed-tool" href="../tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>试试「最大回撤计算」</strong><span>粘贴净值序列，算出最大回撤、发生区间与是否收复新高。</span></span><span class="embed-tool-go">打开工具 →</span></a></section>
+    <section class="content-block"><h2>常见问题</h2><div class="faq"><details class='faq-item'><summary>量化新手该从哪个框架开始？</summary><p>backtrader 或果仁网。前者能学懂事件驱动回测机制，后者零代码先建立策略思维。等有了具体需求再换更专的框架。</p></details><details class='faq-item'><summary>向量化回测为什么快？</summary><p>它把整个序列变成数组一次性运算，避免了逐根 K 线的 Python 循环，所以能一次跑上千组参数。代价是难以精确模拟订单细节。</p></details><details class='faq-item'><summary>RQAlpha 能商用吗？</summary><p>其开源许可证仅限非商业使用。商业用途需要向米筐另行申请授权，使用时务必确认。</p></details><details class='faq-item'><summary>回测结果可信吗？</summary><p>取决于数据和回测设置。要计入交易成本、滑点，避免未来函数和幸存者偏差。跑完后用最大回撤、年化等指标交叉检查。</p></details></div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related"><a class="rel-link" href="backtrader-vs-vnpy.html">backtrader 和 vnpy 怎么选 →</a><a class="rel-link" href="a-stock-data-sources.html">A股数据源怎么选 →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>

@@ -21,7 +21,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <header class="site-header">
   <div class="container header-inner">
     <a href="{index_rel}" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-    <span class="header-links"><a href="{index_rel}" class="back-link">工具列表</a><a href="{res_rel}" class="back-link">投资资源库</a></span>
+    <span class="header-links"><a href="{index_rel}" class="back-link">工具列表</a><a href="{res_rel}" class="back-link">投资资源库</a><a href="{art_rel}" class="back-link">投资指南</a></span>
   </div>
 </header>
 <main class="container">
@@ -955,7 +955,8 @@ def render_resources():
             '<header class="site-header"><div class="container header-inner">'
             '<a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>'
             '<span class="header-links"><a href="index.html" class="back-link">工具列表</a>'
-            '<a href="resources.html" class="back-link current">投资资源库</a></span>'
+            '<a href="resources.html" class="back-link current">投资资源库</a>'
+            '<a href="articles.html" class="back-link">投资指南</a></span>'
             '</div></header>\n<main class="container">\n'
             '<section class="hero">'
             '<h1>投资资源库</h1>'
@@ -989,6 +990,478 @@ inp.addEventListener("input",()=>{const kw=inp.value.trim().toLowerCase();let to
 </html>
 '''
     return head + js
+
+
+# ===================== 投资指南文章（SEO 长尾内容层） =====================
+ARTICLES = []
+
+def A(**kw):
+    ARTICLES.append(kw)
+
+A(
+  id="a-stock-data-sources", name="A股数据源怎么选",
+  title="A股数据源怎么选（2026）：AKShare、Tushare、BaoStock、Wind 对比",
+  description="做 A 股量化，数据从哪来？对比 AKShare、Tushare、BaoStock、Wind、Choice 等主流数据源的免费额度、数据质量与适用场景，并给出个人量化投资者的组合建议。",
+  h1="A股数据源怎么选：主流渠道对比与组合建议",
+  lead="数据是量化的地基。这篇文章把常见的 A 股数据源按免费/付费、规范度、适用场景讲清楚，帮你少走弯路。",
+  keywords="A股数据源, 股票数据接口, AKShare, Tushare, BaoStock, 量化数据",
+  date="2026-12-13",
+  sections=[
+    ("为什么数据源是量化的第一道关",
+     r'''<p>回测结果可信与否，先取决于数据对不对。价格有没有复权、停牌股有没有被错误算进可交易池、财务数据的公布日期有没有用未来函数——这些问题是策略层面几乎无法补救的。换句话说，<strong>垃圾数据上的精致回测，只是更精致的垃圾</strong>。</p>
+<p>新手最常见的错误，是拿一个数据源跑出的结论当真理，却没意识到这个源在除权日、ST 股、退市股处理上有自己的规则。可靠的做法，是用两个独立数据源交叉验证关键结论，尤其是涉及长期收益和个股历史的判断。</p>'''),
+    ("四类数据源，各自的定位",
+     r'''<p>把常见渠道按获取成本和使用门槛分成四类，选择就清晰多了：</p>
+<table class="article-table"><thead><tr><th>类型</th><th>代表</th><th>适合谁</th><th>主要代价</th></tr></thead><tbody>
+<tr><td>免费开源库</td><td>AKShare、BaoStock</td><td>个人量化、零成本起步</td><td>免费源偶有波动，需自己校验</td></tr>
+<tr><td>规范接口</td><td>Tushare Pro</td><td>要结构化、稳定数据</td><td>高级接口需积分或付费</td></tr>
+<tr><td>专业终端</td><td>Wind、Choice</td><td>机构投研、权威数据</td><td>价格高，个人不划算</td></tr>
+<tr><td>在线平台</td><td>聚宽、米筐、BigQuant</td><td>不想配环境、快速验证</td><td>深度定制受限、依赖平台</td></tr>
+</tbody></table>
+<p>对个人投资者，我的建议是<strong>「一个免费源 + 一个校验源」起步</strong>：用 AKShare 拿数据的广度，用 BaoStock 交叉验证日线和复权，等确实需要更细的字段再考虑 Tushare 的付费档。专业终端只有在你明确需要权威口径、且能承担费用时才值得。</p>'''),
+    ("三个容易踩的坑",
+     r'''<ul class="article-list">
+<li><strong>复权方式不统一</strong>：前复权、后复权、不复权算出的收益率完全不同。回测一律用后复权或复权因子还原真实收益，别混用。</li>
+<li><strong>未来函数</strong>：财务数据要用「公告日」而不是「报告期」对齐，否则你会用还没公布的信息做交易，回测结果虚高得离谱。</li>
+<li><strong>幸存者偏差</strong>：只取当前还上市的股票做回测，等于自动剔除了退市和长期停牌的输家，收益会被系统性高估。</li>
+</ul>
+[[TOOL:drawdown]][[TOOL:annual-return]]'''),
+    ("拿到数据之后，怎么验证策略质量",
+     r'''<p>数据备齐后，别只看累计收益。至少同时看三个指标：<strong>年化收益</strong>衡量赚钱效率，<strong>最大回撤</strong>衡量最坏体验，<strong>夏普比率</strong>衡量单位风险的回报。三者一起看，才不会把「靠一次重仓押中」误当成好策略。</p>'''),
+  ],
+  faq=[
+    ("免费的 AKShare 数据够用吗？", "学习和个人研究完全够用，品类是免费库里最广的。但它依赖上游公开接口，偶尔会波动。涉及重要结论时，建议用 BaoStock 等第二个源交叉验证后再用。"),
+    ("Tushare 为什么要积分？", "Tushare Pro 用积分控制高级接口的调用权限，基础数据免费。积分可通过注册、贡献、邀请等获得，高级字段则需要付费或达到积分门槛。接入前先确认你需要的字段属于哪一档。"),
+    ("Wind 值得个人买吗？", "除非你有明确的专业需求且有预算，否则不值得。个人量化用免费源加校验源的组合，性价比高得多。"),
+    ("回测用什么复权方式？", "回测建议用后复权或复权因子还原真实收益，保证收益率计算连续。做技术分析画图时常用前复权。关键是全程口径一致，不要混用。"),
+  ],
+  tool_ids=["drawdown", "annual-return"],
+  res_cats=["data"],
+  related=["max-drawdown-guide", "backtrader-vs-vnpy"],
+)
+
+A(
+  id="max-drawdown-guide", name="最大回撤怎么算",
+  title="什么是最大回撤？含义、公式与 Python 计算方法",
+  description="最大回撤是量化回测最核心的风险指标。本文用通俗语言讲清最大回撤的含义、计算公式、Python 实现方法，以及它和波动率的区别。",
+  h1="最大回撤是什么，为什么它比波动率更真实",
+  lead="同样年化 20%，有人一路平稳，有人先亏 40% 再涨回来——最大回撤就是用来区分这两种体验的指标。",
+  keywords="最大回撤, 最大回撤计算, max drawdown, 回撤率, 最大回撤 Python",
+  date="2026-12-13",
+  sections=[
+    ("最大回撤是什么",
+     r'''<p>最大回撤（Max Drawdown，简称 MDD）指净值曲线从历史最高点回落到最低点的最大跌幅。它回答一个非常实际的问题：<strong>如果我在这段时间一直持有，最坏会亏多少？</strong></p>
+<p>它的计算公式是：在任意时点 t，回撤 = 净值(t) / 此前最高净值 − 1；最大回撤就是整个序列里这个值为负得最狠的那一次。注意「此前最高净值」是动态的——净值创新高后，回撤的基准也随之抬高。</p>'''),
+    ("为什么它比波动率贴近真实体验",
+     r'''<p>波动率衡量的是收益的离散程度，它把上涨和下跌同等看待。但投资者真正难受的只有下跌。两只基金可能有相同的年化波动率，一只最大回撤 8%，另一只 35%——后者在下跌途中几乎没人拿得住。</p>
+<p>所以看策略时，最大回撤往往比波动率更能预测「你能不能坚持执行」。一个回撤 40% 的策略，即使长期年化漂亮，绝大多数人在实盘中会在底部附近割掉。</p>
+[[TOOL:drawdown]]'''),
+    ("Python 怎么算最大回撤",
+     r'''<p>核心思路是遍历净值序列，持续记录历史峰值，并计算每个点相对峰值的回撤，取其中的最小值：</p>
+<pre><code>def max_drawdown(nav):
+    peak = nav[0]
+    mdd = 0.0
+    for x in nav:
+        if x &gt; peak:
+            peak = x
+        dd = x / peak - 1
+        if dd &lt; mdd:
+            mdd = dd
+    return mdd  # 负值，例如 -0.35 表示最大回撤 35%</code></pre>
+<p>如果要给出回撤发生区间，只需额外记录触发最大回撤时的峰值位置和谷值位置。本站的最大回撤工具就是这么算的，还额外给出「是否已经收复前高」——这能帮你判断这次回撤是否真的结束了。</p>'''),
+    ("怎么看懂回撤结果",
+     r'''<p>单看最大回撤的数字意义有限，要结合三点看：<strong>持续时间</strong>（回撤了多久，越长越考验心态）、<strong>是否收复</strong>（没收复说明策略可能失效）、<strong>发生阶段</strong>（是系统性熊市还是策略自身的缺陷）。一个策略的最大回撤如果发生在市场普跌期且很快收复，通常可以接受；如果发生在震荡市且长期不收复，就要警惕。</p>
+[[RES:framework]]'''),
+  ],
+  faq=[
+    ("最大回撤越小越好吗？", "不一定。压低回撤通常要牺牲收益，关键是看「收益/回撤比」，比如 Calmar 比率（年化收益 ÷ 最大回撤）。一个年化 5%、回撤 2% 的策略未必比年化 20%、回撤 10% 的差。"),
+    ("回撤和波动率有什么区别？", "波动率描述收益的离散程度，上涨下跌都算；回撤只描述从高点到低点的实际亏损幅度。相同波动率下，回撤可以差别很大。"),
+    ("最大回撤能预测未来亏损吗？", "不能。它是历史统计量，代表过去发生过的最坏情况。未来可能出现更深的回撤，所以仓位管理不能只按历史最大回撤设计。"),
+    ("净值序列顺序有要求吗？", "有，必须按时间从早到晚排列。顺序错了，历史峰值的关系就乱了，结果没有意义。"),
+  ],
+  tool_ids=["drawdown"],
+  res_cats=["framework"],
+  related=["cagr-explained", "a-stock-data-sources"],
+)
+
+A(
+  id="a-stock-trading-fees", name="A股交易费用怎么算",
+  title="A股交易费用怎么算：佣金、印花税、过户费与保本价一次讲清",
+  description="A股买卖一次到底要交多少手续费？本文拆解佣金（含最低5元门槛）、印花税（单向卖出）、过户费的计算方式，并教你算出保本价。",
+  h1="A股交易费用怎么算：三项费用与保本价",
+  lead="费率看着只有万分之几，但高频交易或小额买单下，成本会悄悄吃掉你的收益。这篇把它算明白。",
+  keywords="A股交易费用, 股票手续费怎么算, 印花税, 佣金最低5元, 过户费, 保本价",
+  date="2026-12-13",
+  sections=[
+    ("A股交易的三项费用",
+     r'''<p>多数人只知道「佣金」，实际一次完整买卖涉及三项费用：</p>
+<ul class="article-list">
+<li><strong>佣金</strong>：买卖双向都收，按成交额乘以佣金率。多数券商规定单笔不足 5 元按 5 元收——这就是小额交易的隐形杀手。</li>
+<li><strong>印花税</strong>：只在卖出时收，当前费率是成交额的万分之 5。买入不收，这是它与佣金最大的区别。</li>
+<li><strong>过户费</strong>：买卖双向都收，费率约为万分之 0.1，金额通常很小但也要计入。</li>
+</ul>
+<p>券商佣金率各家不同，常见在万 2.5 上下，可联系客户经理调整。费率虽小，来回一次的成本大约是成交额的万分之 6 到万分之 7，对高频策略是显著侵蚀。</p>'''),
+    ("为什么小额交易的实际费率更高",
+     r'''<p>假设佣金率万 2.5，买入 2000 元的股票，按比例算佣金只有 0.5 元，但因为有「最低 5 元」门槛，实际按 5 元收——等于按万 25 收，是标称费率的十倍。这就是小额频繁交易最容易被忽视的成本。</p>
+<p>量化回测如果不计这笔费用，小资金、高换手策略的回测收益会明显虚高。真实核算时一定要把最低佣金门槛写进去。</p>
+[[TOOL:trade-fee]]'''),
+    ("保本价怎么算",
+     r'''<p>保本价是让卖出净额恰好等于买入总成本的卖出价，它把买入和卖出的全部费用都算了进去。粗略估算：如果买入总成本是 C（含买入佣金和过户费），股数是 Q，往返的综合费率约为 r，那么保本价约为 C ÷ [Q × (1 − r)]。精确计算要综合考虑最低佣金门槛和印花税，本站的 A 股交易费用工具已经帮你算好了。</p>'''),
+    ("对量化回测的启示",
+     r'''<p>回测里设置交易成本时，别只填一个佣金率就完事。至少要：双向佣金加最低门槛、卖出印花税、双向过户费，以及买卖价差和滑点。否则高换手策略的回测结果几乎没有参考价值。做完回测后，用最大回撤工具看看扣费后的真实体验。</p>
+[[TOOL:drawdown]]'''),
+  ],
+  faq=[
+    ("印花税买卖都收吗？", "不是。A 股印花税只在卖出时按成交额的万分之 5 收取，买入不收。2023 年 8 月起税率已减半，具体以最新政策为准。"),
+    ("为什么有最低 5 元佣金？", "多数券商规定单笔佣金不足 5 元按 5 元收，这是行业惯例。小额交易因此实际费率远高于标称费率。"),
+    ("保本价是什么意思？", "保本价是让卖出净额恰好等于买入总成本的卖出价，已把买入和卖出的全部费用算进去。卖价高于它才真正盈利。"),
+    ("费率会变吗？", "佣金率可与券商协商调整，印花税由政策决定会变动。本工具把费率做成可填参数，就是为了方便你按实际情况修改。"),
+  ],
+  tool_ids=["trade-fee", "drawdown"],
+  res_cats=[],
+  related=["max-drawdown-guide", "cagr-explained"],
+)
+
+A(
+  id="cagr-explained", name="年化收益率怎么算",
+  title="年化收益率 CAGR 怎么算？和累计收益率有什么区别",
+  description="年化收益率（CAGR）是怎么算出来的？本文讲清 CAGR 公式、自然日与交易日口径的选择，以及它和累计收益率、最大回撤的关系。",
+  h1="年化收益率 CAGR：公式、口径与误区",
+  lead="同样赚 20%，用一年和用三年完全不同。年化收益就是把不同期限的收益拉到同一把尺子上。",
+  keywords="年化收益率, CAGR, 复合年增长率, 年化收益率计算公式, 累计收益率",
+  date="2026-12-13",
+  sections=[
+    ("CAGR 是什么",
+     r'''<p>CAGR（Compound Annual Growth Rate，复合年增长率）表示一项投资在考虑复利的情况下，平均每年的增长率。它的公式是：</p>
+<pre><code>CAGR = (期末净值 / 期初净值) ^ (年数分母 / 实际天数) − 1</code></pre>
+<p>如果按自然日算，年数分母取 365；按交易日算则取 252。比如净值从 1 涨到 1.35，用了 365 天，年化就是 35%。用它可以直接比较一个三个月的策略和一个三年的策略谁更有效率。</p>'''),
+    ("累计收益率和年化收益率的区别",
+     r'''<p>累计收益率告诉你「一共赚了多少」，年化收益率告诉你「平均每年赚多少」。一个三年赚 60% 的策略，累计收益 60%，年化只有约 17%；另一个半年赚 30% 的策略，累计只有 30%，年化却高达约 69%。只看累计会误判策略效率。</p>
+[[TOOL:annual-return]]'''),
+    ("自然日还是交易日",
+     r'''<p>两种口径都对，关键是<strong>全程一致</strong>。用自然日（365）计算简单直观，适合给出日历意义上的年化；用交易日（252）计算更贴合实际交易机会，做日内或高频策略时更常用。和别人比较业绩时，先确认对方用的是哪种口径，否则数字对不上。</p>'''),
+    ("CAGR 的局限：它不反映风险",
+     r'''<p>CAGR 只看起点和终点，完全不体现中间过程。净值可以先腰斩再涨回来，年化依然漂亮，但持有体验极差。所以看策略一定要把年化和最大回撤放在一起：年化高、回撤小才是真的好；年化高但回撤巨大，可能是靠承担极端风险换来的。</p>
+[[TOOL:drawdown]][[RES:framework]]'''),
+  ],
+  faq=[
+    ("用自然日还是交易日？", "默认用自然日（365 天/年），直观易比较。按交易日口径时把分母改为 252 并把天数填实际交易日数，关键是口径一致。"),
+    ("净值可以是负数吗？", "不行。复合年增长要求净值大于 0，否则幂运算没有数学意义。量化净值一般从 1 开始。"),
+    ("CAGR 能反映风险吗？", "不能。它只看起点和终点，必须结合最大回撤、波动率一起看，才能判断收益的含金量。"),
+    ("年化收益率越高越好吗？", "在不考虑风险的前提下是的，但高年化往往伴随高回撤。关键看风险调整后收益，比如夏普比率和 Calmar 比率。"),
+  ],
+  tool_ids=["annual-return", "drawdown"],
+  res_cats=["framework"],
+  related=["max-drawdown-guide", "a-stock-data-sources"],
+)
+
+A(
+  id="backtrader-vs-vnpy", name="backtrader 和 vnpy 怎么选",
+  title="backtrader 和 vnpy 有什么区别？量化框架怎么选",
+  description="backtrader 和 vnpy 是国内量化最常被提到的两个开源框架。本文对比它们的定位、上手难度、回测与实盘能力，帮你按需求选择。",
+  h1="backtrader 与 vnpy：两个框架，其实不在一个赛道",
+  lead="很多人问「backtrader 和 vnpy 哪个好」，其实它们解决的问题不同——选错方向，学半天也不对路。",
+  keywords="backtrader vnpy 对比, 量化回测框架, vnpy backtrader 区别, 量化框架推荐",
+  date="2026-12-13",
+  sections=[
+    ("核心定位不同",
+     r'''<p><strong>backtrader 是回测框架</strong>：专注把策略在历史数据上跑起来，事件驱动机制清晰，佣金滑点都能自定义，教程极多，是很多人的回测启蒙。它的目标是「验证策略想法」。</p>
+<p><strong>vnpy（VeighNa）是交易框架</strong>：目标是接真实账户做实盘，CTP 等国内交易接口齐全，覆盖期货和证券，还带多因子机器学习模块。它的目标是「把策略跑在真实市场」。</p>
+<p>所以问题的正确问法不是「谁更好」，而是「你现在要做什么」：先验证想法用 backtrader，要接实盘用 vnpy。</p>'''),
+    ("上手难度与维护状态",
+     r'''<p>backtrader 上手最快，几十行代码就能跑一个均线策略，但要注意它的主仓库长期未更新，新项目要先评估与当前 Python 环境的兼容性。vnpy 功能强大但环境配置更折腾，Windows 下更容易上手，社区活跃、迭代也更勤。</p>
+[[TOOL:drawdown]][[RES:framework]]'''),
+    ("怎么选：按你的阶段来",
+     r'''<ul class="article-list">
+<li><strong>刚学回测</strong>：从 backtrader 或果仁网起步，先搞懂策略逻辑和事件驱动机制。</li>
+<li><strong>做参数寻优</strong>：vectorbt 的向量化回测更适合批量扫描参数。</li>
+<li><strong>做 AI 选股</strong>：Qlib 提供了从数据到模型训练的完整流程。</li>
+<li><strong>要接实盘</strong>：vnpy 或券商提供的 QMT/PTrade，看你更看重本地自由度还是云端省心。</li>
+</ul>
+<p>很多人的路径是：先用 backtrader 验证策略，成熟后把逻辑迁到 vnpy 接实盘。两套都学不算重复，因为它们本来就分工不同。</p>'''),
+  ],
+  faq=[
+    ("backtrader 还在维护吗？", "主仓库长期未更新，但代码仍可用、教程丰富。新项目要先确认它与你使用的 Python 版本和依赖兼容，必要时用社区维护的分支。"),
+    ("vnpy 适合新手吗？", "功能全面但环境配置较复杂，新手可以先从回测框架入手，等要接实盘时再上 vnpy。Windows 下上手相对容易。"),
+    ("回测和实盘能用同一套代码吗？", "传统做法要重写一遍。NautilusTrader 这类框架的卖点就是回测与实盘共用代码路径，但学习曲线更陡。"),
+    ("一定要用框架吗？", "策略简单时可以直接用 pandas 手写回测，灵活且透明。框架的价值在数据管理、撮合规则、绩效统计和实盘对接。"),
+  ],
+  tool_ids=["drawdown"],
+  res_cats=["framework", "trading"],
+  related=["quant-backtest-frameworks", "a-stock-data-sources"],
+)
+
+A(
+  id="quant-backtest-frameworks", name="量化回测框架怎么选",
+  title="2026 主流量化回测框架对比：backtrader、vectorbt、Qlib、RQAlpha",
+  description="backtrader、vectorbt、Qlib、RQAlpha、NautilusTrader、LEAN 六大开源量化回测框架横向对比：定位、许可、维护状态与适用场景。",
+  h1="主流量化回测框架横向对比",
+  lead="事件驱动还是向量化？本地研究还是实盘一体？六个框架，按你的真实需求对号入座。",
+  keywords="量化回测框架, backtrader, vectorbt, Qlib, RQAlpha, 回测框架对比",
+  date="2026-12-13",
+  sections=[
+    ("先分清两种回测范式",
+     r'''<p><strong>事件驱动</strong>按时间逐根 K 线推进，逐笔撮合，贴近真实交易流程，容易处理滑点、委托、资金管理，但速度较慢。backtrader、vnpy、RQAlpha 属于这类。</p>
+<p><strong>向量化回测</strong>用数组运算一次性算完整个序列，速度极快，适合参数扫描和敏感性分析，但难以精确模拟订单簿细节。vectorbt 是代表。</p>
+<p>做策略逻辑验证，事件驱动更真实；做参数寻优，向量化更高效。很多人两者都用。</p>'''),
+    ("六个框架横向对比",
+     r'''<table class="article-table"><thead><tr><th>框架</th><th>范式</th><th>许可</th><th>适合场景</th></tr></thead><tbody>
+<tr><td>backtrader</td><td>事件驱动</td><td>GPL</td><td>入门学回测，教程最多</td></tr>
+<tr><td>vectorbt</td><td>向量化</td><td>开源/PRO</td><td>批量参数寻优，速度快</td></tr>
+<tr><td>Qlib</td><td>研究平台</td><td>MIT</td><td>机器学习选股、因子挖掘</td></tr>
+<tr><td>RQAlpha</td><td>事件驱动</td><td>非商用</td><td>A 股规则还原度高</td></tr>
+<tr><td>NautilusTrader</td><td>事件驱动</td><td>LGPL</td><td>回测实盘共用代码，高性能</td></tr>
+<tr><td>LEAN</td><td>事件驱动</td><td>开源</td><td>多资产、云回测，海外为主</td></tr>
+</tbody></table>
+<p>要特别留意<strong>许可条款</strong>：RQAlpha 仅限非商业使用，商用需另行授权；vectorbt 部分高级功能在 PRO 版。选型前先看清楚，别踩坑。</p>
+[[RES:framework]]'''),
+    ("我的建议路径",
+     r'''<p>从 backtrader 起步理解回测机制，需要批量调参时加一个 vectorbt，做 A 股精细化规则时试 RQAlpha，做机器学习选股上 Qlib，最终要实盘再考虑 vnpy 或 NautilusTrader。别一上来就挑最复杂的框架，先让策略逻辑跑通更重要。</p>
+[[TOOL:drawdown]]'''),
+  ],
+  faq=[
+    ("量化新手该从哪个框架开始？", "backtrader 或果仁网。前者能学懂事件驱动回测机制，后者零代码先建立策略思维。等有了具体需求再换更专的框架。"),
+    ("向量化回测为什么快？", "它把整个序列变成数组一次性运算，避免了逐根 K 线的 Python 循环，所以能一次跑上千组参数。代价是难以精确模拟订单细节。"),
+    ("RQAlpha 能商用吗？", "其开源许可证仅限非商业使用。商业用途需要向米筐另行申请授权，使用时务必确认。"),
+    ("回测结果可信吗？", "取决于数据和回测设置。要计入交易成本、滑点，避免未来函数和幸存者偏差。跑完后用最大回撤、年化等指标交叉检查。"),
+  ],
+  tool_ids=["drawdown"],
+  res_cats=["framework"],
+  related=["backtrader-vs-vnpy", "a-stock-data-sources"],
+)
+
+A(
+  id="base64-chinese-garbled", name="Base64 中文乱码",
+  title="Base64 中文乱码怎么解决？UTF-8 编码原理与正确做法",
+  description="中文转 Base64 后解码乱码？原因是编码不一致。本文讲清 Base64 与 UTF-8 的关系，给出 JavaScript、Python 的正确处理方式。",
+  h1="Base64 中文乱码的原因与解决",
+  lead="「你好」编码成 Base64 再解出来变成乱码——九成是编码环节出了问题，这篇帮你彻底搞懂。",
+  keywords="base64 中文乱码, base64 utf8, 中文转base64, base64编码解码",
+  date="2026-12-13",
+  sections=[
+    ("Base64 只认字节，不认字符",
+     r'''<p>Base64 的作用是把二进制字节转成 ASCII 字符串，它本身不区分「中文还是英文」。所谓中文乱码，几乎都是因为编码和解码用了不同的字符集：编码时按 UTF-8 转成字节，解码时却按 GBK 或其他方式还原，自然就乱了。</p>
+<p>正确做法只有一个原则：<strong>编码和解码必须用同一种字符集，现在的事实标准是 UTF-8</strong>。一个中文字符在 UTF-8 下占 3 个字节，所以编码后长度大约是原来的三倍，这是正常的。</p>'''),
+    ("正确的实现方式",
+     r'''<p>JavaScript 里要先用 TextEncoder 把字符串转成 UTF-8 字节，再转 Base64；解码时反过来：</p>
+<pre><code>// 编码
+const bytes = new TextEncoder().encode("你好");
+const b64 = btoa(String.fromCharCode(...bytes));
+// 解码
+const bin = atob(b64);
+const text = new TextDecoder().decode(Uint8Array.from(bin, c =&gt; c.charCodeAt(0)));</code></pre>
+<p>Python 里则显式指定 encoding：</p>
+<pre><code>import base64
+b64 = base64.b64encode("你好".encode("utf-8")).decode("ascii")
+text = base64.b64decode(b64).decode("utf-8")</code></pre>
+[[TOOL:base64]]'''),
+    ("几个常见误区",
+     r'''<ul class="article-list">
+<li><strong>Base64 不是加密</strong>：任何人都能解码，别用它保护密码或敏感信息。</li>
+<li><strong>URL 里要用 URL-safe 变体</strong>：标准 Base64 的 + 和 / 在 URL 中有特殊含义，传输时要换成 - 和 _，或先做 URL 编码。</li>
+<li><strong>解码失败多是字符串被截断或含空格</strong>：复制时确认完整，去掉多余空白。</li>
+</ul>'''),
+  ],
+  faq=[
+    ("为什么中文编码后是一串看不懂的字符？", "这是正常的。中文经 UTF-8 编码成多个字节，再转成 Base64 就变成 ASCII 字符串，解码时会按同样的字符集还原。"),
+    ("Base64 能用来加密吗？", "不能。Base64 只是编码，任何人都能解码。真正保护数据请用 AES 等加密算法。"),
+    ("解码失败是什么原因？", "常见原因是字符串不完整、含非法字符或被截断。确认复制完整、去掉多余空白后再试。"),
+    ("URL 参数里的 Base64 要注意什么？", "标准 Base64 含 + 和 /，在 URL 中有特殊含义。应使用 URL-safe 变体（把 + / 换成 - _），或先做一次 URL 编码。"),
+  ],
+  tool_ids=["base64", "url"],
+  res_cats=[],
+  related=["json-format-tips", "a-stock-data-sources"],
+)
+
+A(
+  id="json-format-tips", name="JSON 格式化与校验",
+  title="JSON 格式化与校验：常见语法错误与在线工具用法",
+  description="JSON 格式化怎么做？本文列出最常见的 JSON 语法错误（多余逗号、中文引号、注释等），并介绍如何快速美化、压缩和校验 JSON。",
+  h1="JSON 格式化、压缩与校验入门",
+  lead="调接口时最烦的就是一行压缩的 JSON 看不清，或者报个「格式错误」却找不到错在哪。这篇帮你快速定位。",
+  keywords="json格式化, json校验, json在线, json压缩, json语法错误",
+  date="2026-12-13",
+  sections=[
+    ("为什么要格式化 JSON",
+     r'''<p>JSON 是一种轻量级数据交换格式，接口返回和配置文件常用它。服务端为了省流量常把 JSON 压缩成一行，人类阅读很困难。格式化就是把缩进和换行加回去，让结构一目了然；压缩则相反，去掉所有空白变成一行。</p>
+<p>格式化还有一个附带好处：<strong>校验语法</strong>。括号不匹配、引号错误、多余逗号，格式化工具会立刻报错并指出位置。</p>
+[[TOOL:json]]'''),
+    ("最常见的五种语法错误",
+     r'''<ul class="article-list">
+<li><strong>多了或少了逗号</strong>：对象最后一项后面不能有逗号，项之间要有逗号。</li>
+<li><strong>用了中文引号</strong>：JSON 必须用英文半角双引号，中文引号会直接报错。</li>
+<li><strong>写了注释</strong>：标准 JSON 不支持注释，// 和 /* */ 都是非法的。</li>
+<li><strong>单引号</strong>：键和字符串值都必须用双引号，单引号不合法。</li>
+<li><strong>控制字符未转义</strong>：字符串里的换行、制表符要写成 \n、\t。</li>
+</ul>'''),
+    ("处理大文件与敏感数据",
+     r'''<p>在线 JSON 工具分两类：一类把数据上传到服务器处理，一类在浏览器本地处理。如果数据含敏感信息（接口密钥、个人信息），务必用本地处理的工具。本站的 JSON 格式化工具全程在浏览器内完成，打开 DevTools 的 Network 面板可以看到零上传请求。</p>'''),
+  ],
+  faq=[
+    ("格式化会改变数据内容吗？", "不会。格式化只调整空白和缩进，不改变任何键和值。按键名排序会改变键的顺序，但数据本身完全一致。"),
+    ("为什么提示格式错误？", "常见原因是逗号、引号、注释、控制字符这几类。工具会给出大致位置，按提示逐项排查即可。"),
+    ("支持大文件吗？", "本地工具不受服务端上传限制，但数十 MB 的超大文件可能让浏览器短暂无响应，建议分段处理。"),
+    ("JSON 和 JSONL 有什么区别？", "JSON 是一个完整对象或数组；JSONL 是每行一个独立 JSON 对象，常用于日志和数据导出。本工具处理标准 JSON。"),
+  ],
+  tool_ids=["json"],
+  res_cats=[],
+  related=["base64-chinese-garbled", "a-stock-data-sources"],
+)
+
+
+def _inline_refs(body):
+    """把正文里的 [[TOOL:id]] / [[RES:cat]] / [[AD]] 标记替换成可点击的内链与广告位。"""
+    def tool_block(tid):
+        t = next((x for x in TOOLS if x["id"] == tid), None)
+        if not t:
+            return ""
+        return ('<a class="embed-tool" href="../tools/%s.html">'
+                '<span class="embed-tool-icon" style="background:%s">%s</span>'
+                '<span class="embed-tool-body"><strong>试试「%s」</strong><span>%s</span></span>'
+                '<span class="embed-tool-go">打开工具 →</span></a>'
+                % (tid, t["color"], htmllib.escape(t["icon"]), htmllib.escape(t["name"]), htmllib.escape(t["lead"])))
+
+    def res_block(cat):
+        items = [r for r in RESOURCES if r["cat"] == cat]
+        if not items:
+            return ""
+        title = next((c[1] for c in RESOURCE_CATS if c[0] == cat), "相关资源")
+        chips = "".join('<a class="embed-res-chip" href="../resources.html#%s">%s ↗</a>' % (cat, htmllib.escape(r["name"])) for r in items[:6])
+        return ('<div class="embed-res"><strong>相关资源 · %s</strong><div class="embed-res-links">%s</div>'
+                '<a class="embed-res-more" href="../resources.html#%s">查看完整资源库 →</a></div>'
+                % (htmllib.escape(title), chips, cat))
+
+    ad = '<div class="ad-slot" data-ad-slot="article-inline"><span class="ad-slot-label">广告位</span></div>'
+    out = body
+    import re as _re
+    out = _re.sub(r"\[\[TOOL:([a-z0-9\-]+)\]\]", lambda m: tool_block(m.group(1)), out)
+    out = _re.sub(r"\[\[RES:([a-z]+)\]\]", lambda m: res_block(m.group(1)), out)
+    out = out.replace("[[AD]]", ad)
+    return out
+
+
+def render_article(a):
+    import re as _re
+    # 目录：给每个 h2 加锚点
+    toc_items, sec_html = [], []
+    for i, (heading, body) in enumerate(a["sections"]):
+        anchor = "s%d" % (i + 1)
+        toc_items.append('<a href="#%s">%s</a>' % (anchor, htmllib.escape(heading)))
+        sec_html.append('<section class="content-block" id="%s"><h2>%s</h2>%s</section>'
+                        % (anchor, htmllib.escape(heading), _inline_refs(body)))
+    faq_html = "".join(
+        "<details class='faq-item'><summary>%s</summary><p>%s</p></details>" % (htmllib.escape(q), htmllib.escape(ans))
+        for q, ans in a["faq"]
+    )
+    related = "".join(
+        '<a class="rel-link" href="%s.html">%s →</a>'
+        % (rid, htmllib.escape(next((x["name"] for x in ARTICLES if x["id"] == rid), rid)))
+        for rid in a["related"]
+    )
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "Article", "headline": a["headline"] if "headline" in a else a["h1"],
+             "description": a["description"], "datePublished": a["date"], "dateModified": a["date"],
+             "keywords": a["keywords"],
+             "author": {"@type": "Organization", "name": "实用工具箱"},
+             "mainEntityOfPage": SITE + "/articles/" + a["id"] + ".html"},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "投资指南", "item": SITE + "/articles.html"},
+                {"@type": "ListItem", "position": 3, "name": a["name"], "item": SITE + "/articles/" + a["id"] + ".html"},
+            ]},
+            {"@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                for q, ans in a["faq"]
+            ]},
+        ],
+    }
+    return '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="keywords" content="{keywords}">
+<link rel="canonical" href="{canonical}">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{jsonld}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>{name}</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>{h1}</h1><p class="lead">{lead}</p><p class="article-meta">更新于 {date} · 约 {mins} 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div>{toc}</div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    {sections}
+    <section class="content-block"><h2>常见问题</h2><div class="faq">{faq}</div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related">{related}</div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>
+'''.format(title=a["title"], description=a["description"], keywords=a["keywords"],
+           canonical=SITE + "/articles/" + a["id"] + ".html", jsonld=json.dumps(jsonld, ensure_ascii=False),
+           name=a["name"], h1=a["h1"], lead=a["lead"], date=a["date"],
+           mins=max(3, sum(len(b) for _, b in a["sections"]) // 400),
+           toc="".join(toc_items), sections="".join(sec_html), faq=faq_html, related=related)
+
+
+def render_articles_index():
+    cards = []
+    for a in ARTICLES:
+        cards.append(
+            '<a class="post-card" href="articles/%s.html" data-name="%s">'
+            '<span class="post-tag">投资指南</span><h2>%s</h2><p>%s</p>'
+            '<span class="post-meta">%s · %s</span></a>'
+            % (a["id"], htmllib.escape(a["name"] + " " + a["keywords"]), htmllib.escape(a["name"]),
+               htmllib.escape(a["lead"]), a["date"], htmllib.escape(a["name"]))
+        )
+    jsonld = {"@context": "https://schema.org", "@type": "CollectionPage",
+              "name": "投资指南", "description": "A 股量化与投资工具的实用长文：数据源选型、回撤分析、交易费用、年化收益、回测框架对比。",
+              "url": SITE + "/articles.html"}
+    return '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投资指南 - A股量化与投资工具实用教程</title>
+<meta name="description" content="A股量化与投资工具实用长文：数据源怎么选、最大回撤怎么算、交易费用与保本价、年化收益率 CAGR、回测框架对比、Base64 与 JSON 常见问题。">
+<link rel="canonical" href="{site}/articles.html">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{jsonld}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="index.html" class="back-link">工具列表</a><a href="resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <section class="hero"><h1>投资指南</h1><p>{n} 篇实用长文，讲清数据源、回撤、费用、年化、框架选型这些真实问题。工具和资源已嵌入文中，边读边用。</p>
+    <input type="text" id="postSearch" class="search-box" placeholder="搜索文章，例如 回撤、数据源、框架…"></section>
+  <div id="postCatalog" class="post-grid">{cards}</div>
+  <div id="postEmpty" class="empty-hint" style="display:none">没有匹配的文章，换个关键词试试。</div>
+</main>
+<footer class="site-footer">实用工具箱 · 本文内容仅供学习研究，不构成投资建议</footer>
+<script>
+const inp=document.getElementById("postSearch"),catalog=document.getElementById("postCatalog"),empty=document.getElementById("postEmpty");
+inp.addEventListener("input",()=>{{const kw=inp.value.trim().toLowerCase();let total=0;
+  catalog.querySelectorAll(".post-card").forEach(c=>{{const hit=c.dataset.name.toLowerCase().includes(kw);
+    c.style.display=hit?"":"none";if(hit)total++;}});
+  empty.style.display=total?"none":"block";}});
+</script>
+</body>
+</html>
+'''.format(site=SITE, jsonld=json.dumps(jsonld, ensure_ascii=False), n=len(ARTICLES), cards="".join(cards))
 
 
 def related_links(tool):
@@ -1035,7 +1508,7 @@ def render_tool(t):
     )
     return TEMPLATE.format(
         title=t["title"], description=t["description"], canonical=SITE + "/tools/" + t["id"] + ".html",
-        css_rel="../styles.css", index_rel="../index.html", res_rel="../resources.html", jsonld=json.dumps(jsonld, ensure_ascii=False),
+        css_rel="../styles.css", index_rel="../index.html", res_rel="../resources.html", art_rel="../articles.html", jsonld=json.dumps(jsonld, ensure_ascii=False),
         name=t["name"], h1=t["h1"], lead=t["lead"], intro=t["intro"], app_html=t["app_html"],
         steps=steps, faq=faq, related=related_links(t), app_js=t["app_js"],
     )
@@ -1075,7 +1548,7 @@ def render_index():
 <body>
 <header class="site-header"><div class="container header-inner">
   <a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-  <span class="hint">免费 · 免注册 · 本地处理</span>
+  <span class="header-links"><a href="index.html" class="back-link current">工具列表</a><a href="resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link">投资指南</a></span>
 </div></header>
 <main class="container">
   <section class="hero">
@@ -1087,6 +1560,7 @@ def render_index():
     <strong>零上传，可亲自验证</strong>
     <span>所有工具都在你的浏览器里计算，没有任何一步把数据发到服务器。按 F12 打开开发者工具的 Network 面板再运行一次，你会看到零个上传请求——这不是一句承诺，是架构决定。</span>
   </section>
+  <div class="promo-row">
   <a class="res-banner" href="resources.html">
     <div class="res-banner-icon">目</div>
     <div class="res-banner-body">
@@ -1095,6 +1569,15 @@ def render_index():
     </div>
     <span class="res-banner-go">查看 →</span>
   </a>
+  <a class="res-banner post-banner" href="articles.html">
+    <div class="res-banner-icon">文</div>
+    <div class="res-banner-body">
+      <strong>投资指南 · %d 篇实用长文</strong>
+      <span>数据源怎么选、最大回撤怎么算、交易费用与保本价、回测框架对比——边读边用。</span>
+    </div>
+    <span class="res-banner-go">阅读 →</span>
+  </a>
+  </div>
   <div id="catalog">%s</div>
   <div id="noResult" class="empty-hint" style="display:none">没有找到匹配的工具，换个关键词试试。</div>
 </main>
@@ -1118,29 +1601,38 @@ q.addEventListener("input",()=>{const kw=q.value.trim().toLowerCase();let total=
         "url": SITE + "/", "description": "为投资者与开发者打造的本地工具箱，含最大回撤、A股交易费用、年化收益、编码流水线等特色工具",
         "potentialAction": {"@type": "SearchAction", "target": SITE + "/?q={search_term_string}",
                             "query-input": "required name=search_term_string"}}, ensure_ascii=False),
-       len(TOOLS), len(RESOURCES), "".join(cards))
+       len(TOOLS), len(RESOURCES), len(ARTICLES), "".join(cards))
 
 
 def render_sitemap():
-    urls = [SITE + "/", SITE + "/resources.html"] + [SITE + "/tools/" + t["id"] + ".html" for t in TOOLS]
+    urls = [SITE + "/", SITE + "/resources.html", SITE + "/articles.html"]
+    urls += [SITE + "/tools/" + t["id"] + ".html" for t in TOOLS]
+    urls += [SITE + "/articles/" + a["id"] + ".html" for a in ARTICLES]
     body = "".join("  <url><loc>%s</loc><changefreq>monthly</changefreq></url>\n" % u for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
 
 
 def main():
     os.makedirs(os.path.join(BASE, "tools"), exist_ok=True)
+    os.makedirs(os.path.join(BASE, "articles"), exist_ok=True)
     with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_index())
     with open(os.path.join(BASE, "resources.html"), "w", encoding="utf-8") as f:
         f.write(render_resources())
+    with open(os.path.join(BASE, "articles.html"), "w", encoding="utf-8") as f:
+        f.write(render_articles_index())
     for t in TOOLS:
         with open(os.path.join(BASE, "tools", t["id"] + ".html"), "w", encoding="utf-8") as f:
             f.write(render_tool(t))
+    for a in ARTICLES:
+        with open(os.path.join(BASE, "articles", a["id"] + ".html"), "w", encoding="utf-8") as f:
+            f.write(render_article(a))
     with open(os.path.join(BASE, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(render_sitemap())
     with open(os.path.join(BASE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE)
-    print("generated %d tools + %d resources + index + sitemap + robots" % (len(TOOLS), len(RESOURCES)))
+    print("generated %d tools + %d resources + %d articles + index + sitemap + robots"
+          % (len(TOOLS), len(RESOURCES), len(ARTICLES)))
 
 
 if __name__ == "__main__":

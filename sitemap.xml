@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nerkeler.github.io/utility-hub/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/resources.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/json.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/timestamp.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/image.html</loc><changefreq>monthly</changefreq></url>
@@ -18,4 +19,12 @@
   <url><loc>https://nerkeler.github.io/utility-hub/tools/trade-fee.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/annual-return.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/pipeline.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/a-stock-data-sources.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/max-drawdown-guide.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/a-stock-trading-fees.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/cagr-explained.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/backtrader-vs-vnpy.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/quant-backtest-frameworks.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/base64-chinese-garbled.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/articles/json-format-tips.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

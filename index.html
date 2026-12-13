@@ -12,7 +12,7 @@
 <body>
 <header class="site-header"><div class="container header-inner">
   <a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-  <span class="hint">免费 · 免注册 · 本地处理</span>
+  <span class="header-links"><a href="index.html" class="back-link current">工具列表</a><a href="resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link">投资指南</a></span>
 </div></header>
 <main class="container">
   <section class="hero">
@@ -24,6 +24,7 @@
     <strong>零上传，可亲自验证</strong>
     <span>所有工具都在你的浏览器里计算，没有任何一步把数据发到服务器。按 F12 打开开发者工具的 Network 面板再运行一次，你会看到零个上传请求——这不是一句承诺，是架构决定。</span>
   </section>
+  <div class="promo-row">
   <a class="res-banner" href="resources.html">
     <div class="res-banner-icon">目</div>
     <div class="res-banner-body">
@@ -32,6 +33,15 @@
     </div>
     <span class="res-banner-go">查看 →</span>
   </a>
+  <a class="res-banner post-banner" href="articles.html">
+    <div class="res-banner-icon">文</div>
+    <div class="res-banner-body">
+      <strong>投资指南 · 8 篇实用长文</strong>
+      <span>数据源怎么选、最大回撤怎么算、交易费用与保本价、回测框架对比——边读边用。</span>
+    </div>
+    <span class="res-banner-go">阅读 →</span>
+  </a>
+  </div>
   <div id="catalog"><h2 class="cat-title">投资量化 · 特色工具</h2><div class="tool-grid"><a class="tool-card" href="tools/drawdown.html" data-name="最大回撤计算在线计算净值序列的最大回撤、回撤起止区间与恢复情况，量化回撤分析本地完成，数据不上传。"><div class="tool-icon" style="background:#f53f3f">↘</div><h2>最大回撤计算</h2><p>在线计算净值序列的最大回撤、回撤起止区间与恢复情况，量化回撤分析本地完成，数据不上传</p></a><a class="tool-card" href="tools/trade-fee.html" data-name="A股交易费用在线计算A股买卖佣金、印花税、过户费，算出交易成本与盈亏平衡价，帮助量化交易者精确核算成本。"><div class="tool-icon" style="background:#f7a900">¥</div><h2>A股交易费用</h2><p>在线计算A股买卖佣金、印花税、过户费，算出交易成本与盈亏平衡价，帮助量化交易者精确核算成本</p></a><a class="tool-card" href="tools/annual-return.html" data-name="年化收益率在线计算累计收益率与年化收益率（CAGR），输入起止净值和天数即可得到年化复合增长，量化收益分析本地完成。"><div class="tool-icon" style="background:#00b42a">↗</div><h2>年化收益率</h2><p>在线计算累计收益率与年化收益率（CAGR），输入起止净值和天数即可得到年化复合增长，量化收益分析本地完成</p></a><a class="tool-card" href="tools/pipeline.html" data-name="编码流水线把 Base64、URL 编码、哈希、大小写、反转等操作串成流水线一次执行，逐步查看中间结果，本地运行不上传。"><div class="tool-icon" style="background:#2b5cff">⇉</div><h2>编码流水线</h2><p>把 Base64、URL 编码、哈希、大小写、反转等操作串成流水线一次执行，逐步查看中间结果，本地运行不上传</p></a></div><h2 class="cat-title">开发与编码</h2><div class="tool-grid"><a class="tool-card" href="tools/json.html" data-name="JSON 格式化免费在线 JSON 格式化工具，一键美化、压缩、校验 JSON，支持按键名排序。纯浏览器本地处理，数据不上传。"><div class="tool-icon" style="background:#3370ff">{ }</div><h2>JSON 格式化</h2><p>免费在线 JSON 格式化工具，一键美化、压缩、校验 JSON，支持按键名排序</p></a><a class="tool-card" href="tools/base64.html" data-name="Base64 编码免费在线 Base64 编码解码工具，文本与 Base64 相互转换，完美支持中文和 UTF-8，本地处理不上传。"><div class="tool-icon" style="background:#722ed1">64</div><h2>Base64 编码</h2><p>免费在线 Base64 编码解码工具，文本与 Base64 相互转换，完美支持中文和 UTF-8，本地处理不上传</p></a><a class="tool-card" href="tools/url.html" data-name="URL 编码免费在线 URL 编码解码工具，对网址参数进行 Percent Encoding 编码与解码，支持中文，本地处理。"><div class="tool-icon" style="background:#eb5757">%</div><h2>URL 编码</h2><p>免费在线 URL 编码解码工具，对网址参数进行 Percent Encoding 编码与解码，支持中文，本地处理</p></a><a class="tool-card" href="tools/hash.html" data-name="哈希计算免费在线哈希计算工具，使用浏览器 Web Crypto 生成 SHA-256、SHA-384、SHA-512、SHA-1 摘要，本地处理不上传。"><div class="tool-icon" style="background:#2d9cdb">#</div><h2>哈希计算</h2><p>免费在线哈希计算工具，使用浏览器 Web Crypto 生成 SHA-256、SHA-384、SHA-512、SHA-1 摘要，本地处理不上传</p></a><a class="tool-card" href="tools/regex.html" data-name="正则测试免费在线正则表达式测试工具，实时匹配文本、高亮结果、显示捕获组，支持常用修饰符，本地运行。"><div class="tool-icon" style="background:#eb5757">.*</div><h2>正则测试</h2><p>免费在线正则表达式测试工具，实时匹配文本、高亮结果、显示捕获组，支持常用修饰符，本地运行</p></a></div><h2 class="cat-title">文本与数据</h2><div class="tool-grid"><a class="tool-card" href="tools/timestamp.html" data-name="时间戳转换免费在线 Unix 时间戳转换工具，时间戳转日期、日期转时间戳，支持秒级和毫秒级，可选 UTC 或北京时间。"><div class="tool-icon" style="background:#00b42a">⏱</div><h2>时间戳转换</h2><p>免费在线 Unix 时间戳转换工具，时间戳转日期、日期转时间戳，支持秒级和毫秒级，可选 UTC 或北京时间</p></a><a class="tool-card" href="tools/uuid.html" data-name="UUID 生成免费在线 UUID 生成器，使用浏览器加密随机数批量生成 RFC4122 v4 UUID / GUID，本地生成不联网。"><div class="tool-icon" style="background:#00b8d9">ID</div><h2>UUID 生成</h2><p>免费在线 UUID 生成器，使用浏览器加密随机数批量生成 RFC4122 v4 UUID / GUID，本地生成不联网</p></a><a class="tool-card" href="tools/wordcount.html" data-name="字数统计免费在线字数统计工具，实时统计字符数、中文汉字数、单词数、行数、段落数和字数，本地处理。"><div class="tool-icon" style="background:#00b8d9">AB</div><h2>字数统计</h2><p>免费在线字数统计工具，实时统计字符数、中文汉字数、单词数、行数、段落数和字数，本地处理</p></a><a class="tool-card" href="tools/text.html" data-name="文本处理免费在线文本行处理工具，批量去重、排序、去空行、加行号、去首尾空格，本地处理不上传。"><div class="tool-icon" style="background:#607d8b">≡</div><h2>文本处理</h2><p>免费在线文本行处理工具，批量去重、排序、去空行、加行号、去首尾空格，本地处理不上传</p></a></div><h2 class="cat-title">生活与创作</h2><div class="tool-grid"><a class="tool-card" href="tools/image.html" data-name="图片压缩免费在线图片压缩工具，本地调整质量压缩 JPG、PNG、WEBP 图片，减小文件体积，图片不上传服务器。"><div class="tool-icon" style="background:#ff7d00">▣</div><h2>图片压缩</h2><p>免费在线图片压缩工具，本地调整质量压缩 JPG、PNG、WEBP 图片，减小文件体积，图片不上传服务器</p></a><a class="tool-card" href="tools/password.html" data-name="密码生成器免费在线随机密码生成器，用加密级随机数生成高强度密码，可自定义长度和字符类型，本地生成不上传。"><div class="tool-icon" style="background:#f7b500">✦</div><h2>密码生成器</h2><p>免费在线随机密码生成器，用加密级随机数生成高强度密码，可自定义长度和字符类型，本地生成不上传</p></a><a class="tool-card" href="tools/color.html" data-name="颜色转换免费在线颜色转换工具，HEX、RGB、HSL 三种格式实时互转，带取色器和色块预览，本地处理。"><div class="tool-icon" style="background:#9b51e0">◐</div><h2>颜色转换</h2><p>免费在线颜色转换工具，HEX、RGB、HSL 三种格式实时互转，带取色器和色块预览，本地处理</p></a></div></div>
   <div id="noResult" class="empty-hint" style="display:none">没有找到匹配的工具，换个关键词试试。</div>
 </main>

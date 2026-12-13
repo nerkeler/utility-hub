@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股交易费用怎么算：佣金、印花税、过户费与保本价一次讲清</title>
+<meta name="description" content="A股买卖一次到底要交多少手续费？本文拆解佣金（含最低5元门槛）、印花税（单向卖出）、过户费的计算方式，并教你算出保本价。">
+<meta name="keywords" content="A股交易费用, 股票手续费怎么算, 印花税, 佣金最低5元, 过户费, 保本价">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/articles/a-stock-trading-fees.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "A股交易费用怎么算：三项费用与保本价", "description": "A股买卖一次到底要交多少手续费？本文拆解佣金（含最低5元门槛）、印花税（单向卖出）、过户费的计算方式，并教你算出保本价。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "A股交易费用, 股票手续费怎么算, 印花税, 佣金最低5元, 过户费, 保本价", "author": {"@type": "Organization", "name": "实用工具箱"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/articles/a-stock-trading-fees.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://nerkeler.github.io/utility-hub/"}, {"@type": "ListItem", "position": 2, "name": "投资指南", "item": "https://nerkeler.github.io/utility-hub/articles.html"}, {"@type": "ListItem", "position": 3, "name": "A股交易费用怎么算", "item": "https://nerkeler.github.io/utility-hub/articles/a-stock-trading-fees.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "印花税买卖都收吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。A 股印花税只在卖出时按成交额的万分之 5 收取，买入不收。2023 年 8 月起税率已减半，具体以最新政策为准。"}}, {"@type": "Question", "name": "为什么有最低 5 元佣金？", "acceptedAnswer": {"@type": "Answer", "text": "多数券商规定单笔佣金不足 5 元按 5 元收，这是行业惯例。小额交易因此实际费率远高于标称费率。"}}, {"@type": "Question", "name": "保本价是什么意思？", "acceptedAnswer": {"@type": "Answer", "text": "保本价是让卖出净额恰好等于买入总成本的卖出价，已把买入和卖出的全部费用算进去。卖价高于它才真正盈利。"}}, {"@type": "Question", "name": "费率会变吗？", "acceptedAnswer": {"@type": "Answer", "text": "佣金率可与券商协商调整，印花税由政策决定会变动。本工具把费率做成可填参数，就是为了方便你按实际情况修改。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>A股交易费用怎么算</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>A股交易费用怎么算：三项费用与保本价</h1><p class="lead">费率看着只有万分之几，但高频交易或小额买单下，成本会悄悄吃掉你的收益。这篇把它算明白。</p><p class="article-meta">更新于 2026-12-13 · 约 3 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div><a href="#s1">A股交易的三项费用</a><a href="#s2">为什么小额交易的实际费率更高</a><a href="#s3">保本价怎么算</a><a href="#s4">对量化回测的启示</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    <section class="content-block" id="s1"><h2>A股交易的三项费用</h2><p>多数人只知道「佣金」，实际一次完整买卖涉及三项费用：</p>
+<ul class="article-list">
+<li><strong>佣金</strong>：买卖双向都收，按成交额乘以佣金率。多数券商规定单笔不足 5 元按 5 元收——这就是小额交易的隐形杀手。</li>
+<li><strong>印花税</strong>：只在卖出时收，当前费率是成交额的万分之 5。买入不收，这是它与佣金最大的区别。</li>
+<li><strong>过户费</strong>：买卖双向都收，费率约为万分之 0.1，金额通常很小但也要计入。</li>
+</ul>
+<p>券商佣金率各家不同，常见在万 2.5 上下，可联系客户经理调整。费率虽小，来回一次的成本大约是成交额的万分之 6 到万分之 7，对高频策略是显著侵蚀。</p></section><section class="content-block" id="s2"><h2>为什么小额交易的实际费率更高</h2><p>假设佣金率万 2.5，买入 2000 元的股票，按比例算佣金只有 0.5 元，但因为有「最低 5 元」门槛，实际按 5 元收——等于按万 25 收，是标称费率的十倍。这就是小额频繁交易最容易被忽视的成本。</p>
+<p>量化回测如果不计这笔费用，小资金、高换手策略的回测收益会明显虚高。真实核算时一定要把最低佣金门槛写进去。</p>
+<a class="embed-tool" href="../tools/trade-fee.html"><span class="embed-tool-icon" style="background:#f7a900">¥</span><span class="embed-tool-body"><strong>试试「A股交易费用」</strong><span>算清佣金、印花税、过户费，得到真实盈亏与保本价。</span></span><span class="embed-tool-go">打开工具 →</span></a></section><section class="content-block" id="s3"><h2>保本价怎么算</h2><p>保本价是让卖出净额恰好等于买入总成本的卖出价，它把买入和卖出的全部费用都算了进去。粗略估算：如果买入总成本是 C（含买入佣金和过户费），股数是 Q，往返的综合费率约为 r，那么保本价约为 C ÷ [Q × (1 − r)]。精确计算要综合考虑最低佣金门槛和印花税，本站的 A 股交易费用工具已经帮你算好了。</p></section><section class="content-block" id="s4"><h2>对量化回测的启示</h2><p>回测里设置交易成本时，别只填一个佣金率就完事。至少要：双向佣金加最低门槛、卖出印花税、双向过户费，以及买卖价差和滑点。否则高换手策略的回测结果几乎没有参考价值。做完回测后，用最大回撤工具看看扣费后的真实体验。</p>
+<a class="embed-tool" href="../tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>试试「最大回撤计算」</strong><span>粘贴净值序列，算出最大回撤、发生区间与是否收复新高。</span></span><span class="embed-tool-go">打开工具 →</span></a></section>
+    <section class="content-block"><h2>常见问题</h2><div class="faq"><details class='faq-item'><summary>印花税买卖都收吗？</summary><p>不是。A 股印花税只在卖出时按成交额的万分之 5 收取，买入不收。2023 年 8 月起税率已减半，具体以最新政策为准。</p></details><details class='faq-item'><summary>为什么有最低 5 元佣金？</summary><p>多数券商规定单笔佣金不足 5 元按 5 元收，这是行业惯例。小额交易因此实际费率远高于标称费率。</p></details><details class='faq-item'><summary>保本价是什么意思？</summary><p>保本价是让卖出净额恰好等于买入总成本的卖出价，已把买入和卖出的全部费用算进去。卖价高于它才真正盈利。</p></details><details class='faq-item'><summary>费率会变吗？</summary><p>佣金率可与券商协商调整，印花税由政策决定会变动。本工具把费率做成可填参数，就是为了方便你按实际情况修改。</p></details></div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related"><a class="rel-link" href="max-drawdown-guide.html">最大回撤怎么算 →</a><a class="rel-link" href="cagr-explained.html">年化收益率怎么算 →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>

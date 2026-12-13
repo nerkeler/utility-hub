@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股数据源怎么选（2026）：AKShare、Tushare、BaoStock、Wind 对比</title>
+<meta name="description" content="做 A 股量化，数据从哪来？对比 AKShare、Tushare、BaoStock、Wind、Choice 等主流数据源的免费额度、数据质量与适用场景，并给出个人量化投资者的组合建议。">
+<meta name="keywords" content="A股数据源, 股票数据接口, AKShare, Tushare, BaoStock, 量化数据">
+<link rel="canonical" href="https://nerkeler.github.io/utility-hub/articles/a-stock-data-sources.html">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "A股数据源怎么选：主流渠道对比与组合建议", "description": "做 A 股量化，数据从哪来？对比 AKShare、Tushare、BaoStock、Wind、Choice 等主流数据源的免费额度、数据质量与适用场景，并给出个人量化投资者的组合建议。", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "keywords": "A股数据源, 股票数据接口, AKShare, Tushare, BaoStock, 量化数据", "author": {"@type": "Organization", "name": "实用工具箱"}, "mainEntityOfPage": "https://nerkeler.github.io/utility-hub/articles/a-stock-data-sources.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://nerkeler.github.io/utility-hub/"}, {"@type": "ListItem", "position": 2, "name": "投资指南", "item": "https://nerkeler.github.io/utility-hub/articles.html"}, {"@type": "ListItem", "position": 3, "name": "A股数据源怎么选", "item": "https://nerkeler.github.io/utility-hub/articles/a-stock-data-sources.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "免费的 AKShare 数据够用吗？", "acceptedAnswer": {"@type": "Answer", "text": "学习和个人研究完全够用，品类是免费库里最广的。但它依赖上游公开接口，偶尔会波动。涉及重要结论时，建议用 BaoStock 等第二个源交叉验证后再用。"}}, {"@type": "Question", "name": "Tushare 为什么要积分？", "acceptedAnswer": {"@type": "Answer", "text": "Tushare Pro 用积分控制高级接口的调用权限，基础数据免费。积分可通过注册、贡献、邀请等获得，高级字段则需要付费或达到积分门槛。接入前先确认你需要的字段属于哪一档。"}}, {"@type": "Question", "name": "Wind 值得个人买吗？", "acceptedAnswer": {"@type": "Answer", "text": "除非你有明确的专业需求且有预算，否则不值得。个人量化用免费源加校验源的组合，性价比高得多。"}}, {"@type": "Question", "name": "回测用什么复权方式？", "acceptedAnswer": {"@type": "Answer", "text": "回测建议用后复权或复权因子还原真实收益，保证收益率计算连续。做技术分析画图时常用前复权。关键是全程口径一致，不要混用。"}}]}]}</script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner">
+  <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+  <span class="header-links"><a href="../index.html" class="back-link">工具列表</a><a href="../resources.html" class="back-link">投资资源库</a><a href="articles.html" class="back-link current">投资指南</a></span>
+</div></header>
+<main class="container">
+  <nav class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="articles.html">投资指南</a><span>/</span><span>A股数据源怎么选</span></nav>
+  <article class="article-page">
+    <div class="article-head"><h1>A股数据源怎么选：主流渠道对比与组合建议</h1><p class="lead">数据是量化的地基。这篇文章把常见的 A 股数据源按免费/付费、规范度、适用场景讲清楚，帮你少走弯路。</p><p class="article-meta">更新于 2026-12-13 · 约 3 分钟阅读</p></div>
+    <nav class="article-toc"><strong>本文目录</strong><div><a href="#s1">为什么数据源是量化的第一道关</a><a href="#s2">四类数据源，各自的定位</a><a href="#s3">三个容易踩的坑</a><a href="#s4">拿到数据之后，怎么验证策略质量</a></div></nav>
+    <div class="ad-slot ad-top" data-ad-slot="article-top"><span class="ad-slot-label">广告位</span></div>
+    <section class="content-block" id="s1"><h2>为什么数据源是量化的第一道关</h2><p>回测结果可信与否，先取决于数据对不对。价格有没有复权、停牌股有没有被错误算进可交易池、财务数据的公布日期有没有用未来函数——这些问题是策略层面几乎无法补救的。换句话说，<strong>垃圾数据上的精致回测，只是更精致的垃圾</strong>。</p>
+<p>新手最常见的错误，是拿一个数据源跑出的结论当真理，却没意识到这个源在除权日、ST 股、退市股处理上有自己的规则。可靠的做法，是用两个独立数据源交叉验证关键结论，尤其是涉及长期收益和个股历史的判断。</p></section><section class="content-block" id="s2"><h2>四类数据源，各自的定位</h2><p>把常见渠道按获取成本和使用门槛分成四类，选择就清晰多了：</p>
+<table class="article-table"><thead><tr><th>类型</th><th>代表</th><th>适合谁</th><th>主要代价</th></tr></thead><tbody>
+<tr><td>免费开源库</td><td>AKShare、BaoStock</td><td>个人量化、零成本起步</td><td>免费源偶有波动，需自己校验</td></tr>
+<tr><td>规范接口</td><td>Tushare Pro</td><td>要结构化、稳定数据</td><td>高级接口需积分或付费</td></tr>
+<tr><td>专业终端</td><td>Wind、Choice</td><td>机构投研、权威数据</td><td>价格高，个人不划算</td></tr>
+<tr><td>在线平台</td><td>聚宽、米筐、BigQuant</td><td>不想配环境、快速验证</td><td>深度定制受限、依赖平台</td></tr>
+</tbody></table>
+<p>对个人投资者，我的建议是<strong>「一个免费源 + 一个校验源」起步</strong>：用 AKShare 拿数据的广度，用 BaoStock 交叉验证日线和复权，等确实需要更细的字段再考虑 Tushare 的付费档。专业终端只有在你明确需要权威口径、且能承担费用时才值得。</p></section><section class="content-block" id="s3"><h2>三个容易踩的坑</h2><ul class="article-list">
+<li><strong>复权方式不统一</strong>：前复权、后复权、不复权算出的收益率完全不同。回测一律用后复权或复权因子还原真实收益，别混用。</li>
+<li><strong>未来函数</strong>：财务数据要用「公告日」而不是「报告期」对齐，否则你会用还没公布的信息做交易，回测结果虚高得离谱。</li>
+<li><strong>幸存者偏差</strong>：只取当前还上市的股票做回测，等于自动剔除了退市和长期停牌的输家，收益会被系统性高估。</li>
+</ul>
+<a class="embed-tool" href="../tools/drawdown.html"><span class="embed-tool-icon" style="background:#f53f3f">↘</span><span class="embed-tool-body"><strong>试试「最大回撤计算」</strong><span>粘贴净值序列，算出最大回撤、发生区间与是否收复新高。</span></span><span class="embed-tool-go">打开工具 →</span></a><a class="embed-tool" href="../tools/annual-return.html"><span class="embed-tool-icon" style="background:#00b42a">↗</span><span class="embed-tool-body"><strong>试试「年化收益率」</strong><span>由起止净值和持有天数，算累计收益与复合年化 CAGR。</span></span><span class="embed-tool-go">打开工具 →</span></a></section><section class="content-block" id="s4"><h2>拿到数据之后，怎么验证策略质量</h2><p>数据备齐后，别只看累计收益。至少同时看三个指标：<strong>年化收益</strong>衡量赚钱效率，<strong>最大回撤</strong>衡量最坏体验，<strong>夏普比率</strong>衡量单位风险的回报。三者一起看，才不会把「靠一次重仓押中」误当成好策略。</p></section>
+    <section class="content-block"><h2>常见问题</h2><div class="faq"><details class='faq-item'><summary>免费的 AKShare 数据够用吗？</summary><p>学习和个人研究完全够用，品类是免费库里最广的。但它依赖上游公开接口，偶尔会波动。涉及重要结论时，建议用 BaoStock 等第二个源交叉验证后再用。</p></details><details class='faq-item'><summary>Tushare 为什么要积分？</summary><p>Tushare Pro 用积分控制高级接口的调用权限，基础数据免费。积分可通过注册、贡献、邀请等获得，高级字段则需要付费或达到积分门槛。接入前先确认你需要的字段属于哪一档。</p></details><details class='faq-item'><summary>Wind 值得个人买吗？</summary><p>除非你有明确的专业需求且有预算，否则不值得。个人量化用免费源加校验源的组合，性价比高得多。</p></details><details class='faq-item'><summary>回测用什么复权方式？</summary><p>回测建议用后复权或复权因子还原真实收益，保证收益率计算连续。做技术分析画图时常用前复权。关键是全程口径一致，不要混用。</p></details></div></section>
+    <section class="content-block"><h2>相关文章</h2><div class="related"><a class="rel-link" href="max-drawdown-guide.html">最大回撤怎么算 →</a><a class="rel-link" href="backtrader-vs-vnpy.html">backtrader 和 vnpy 怎么选 →</a></div></section>
+    <div class="ad-slot ad-bottom" data-ad-slot="article-bottom"><span class="ad-slot-label">广告位</span></div>
+  </article>
+</main>
+<footer class="site-footer">实用工具箱 · 工具本地运行，数据不上传服务器 · 本文仅供学习研究，不构成投资建议</footer>
+</body>
+</html>
