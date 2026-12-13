@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON 格式化工具 - 在线美化压缩校验</title>
+  <meta name="description" content="免费在线 JSON 格式化工具，一键美化、压缩、校验 JSON 数据，本地处理不上传，支持中文。">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+      <a href="../index.html" class="back-link">← 返回首页</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-panel">
+      <h1 class="panel-title">JSON 格式化</h1>
+      <p class="panel-desc">粘贴 JSON，美化或压缩。所有处理在浏览器本地完成。</p>
+
+      <label class="field-label" for="input">输入 JSON</label>
+      <textarea id="input" placeholder='例如：{"name":"张三","age":18,"skills":["Python","Go"]}' spellcheck="false"></textarea>
+
+      <div class="row">
+        <button class="btn" onclick="formatJson()">格式化</button>
+        <button class="btn btn-secondary" onclick="minifyJson()">压缩</button>
+        <label class="hint"><input type="checkbox" id="sortKeys"> 按键名排序</label>
+      </div>
+
+      <div id="msg" class="msg"></div>
+
+      <div class="row-between" style="margin-top:16px;">
+        <label class="field-label" for="output" style="margin:0;">输出结果</label>
+        <button class="btn btn-secondary" onclick="copyOutput()">复制结果</button>
+      </div>
+      <textarea id="output" readonly placeholder="结果将显示在这里" spellcheck="false"></textarea>
+      <div id="stat" class="stat"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">实用工具箱 · 本地处理，保护你的数据隐私</footer>
+
+  <script>
+    const input = document.getElementById('input');
+    const output = document.getElementById('output');
+    const msg = document.getElementById('msg');
+    const stat = document.getElementById('stat');
+
+    function setMsg(text, type) {
+      msg.textContent = text;
+      msg.className = 'msg' + (type ? ' ' + type : '');
+    }
+
+    function sortDeep(obj) {
+      if (Array.isArray(obj)) return obj.map(sortDeep);
+      if (obj && typeof obj === 'object') {
+        const sorted = {};
+        Object.keys(obj).sort().forEach(k => { sorted[k] = sortDeep(obj[k]); });
+        return sorted;
+      }
+      return obj;
+    }
+
+    function parse() {
+      const raw = input.value.trim();
+      if (!raw) { setMsg('请先输入 JSON', 'error'); return null; }
+      try {
+        let data = JSON.parse(raw);
+        if (document.getElementById('sortKeys').checked) data = sortDeep(data);
+        return data;
+      } catch (e) {
+        setMsg('JSON 格式错误：' + e.message, 'error');
+        return null;
+      }
+    }
+
+    function formatJson() {
+      const data = parse();
+      if (data === null) return;
+      output.value = JSON.stringify(data, null, 2);
+      setMsg('格式化成功', 'success');
+      updateStat();
+    }
+
+    function minifyJson() {
+      const data = parse();
+      if (data === null) return;
+      output.value = JSON.stringify(data);
+      setMsg('压缩成功', 'success');
+      updateStat();
+    }
+
+    function updateStat() {
+      stat.textContent = `输入 ${input.value.length} 字符 · 输出 ${output.value.length} 字符`;
+    }
+
+    function copyOutput() {
+      if (!output.value) { setMsg('没有可复制的内容', 'error'); return; }
+      navigator.clipboard.writeText(output.value).then(
+        () => setMsg('已复制到剪贴板', 'success'),
+        () => { output.select(); document.execCommand('copy'); setMsg('已复制到剪贴板', 'success'); }
+      );
+    }
+  </script>
+</body>
+</html>

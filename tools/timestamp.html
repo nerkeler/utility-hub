@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>时间戳转换工具 - Unix 时间戳与日期互转</title>
+  <meta name="description" content="免费在线 Unix 时间戳转换工具，时间戳转日期、日期转时间戳，支持秒级和毫秒级，本地处理。">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+      <a href="../index.html" class="back-link">← 返回首页</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-panel">
+      <h1 class="panel-title">时间戳转换</h1>
+      <p class="panel-desc">当前时间戳（秒）：<strong id="nowSec"></strong>　毫秒：<strong id="nowMs"></strong></p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;" id="convGrid">
+        <div>
+          <label class="field-label" for="tsInput">时间戳 → 日期</label>
+          <input type="text" id="tsInput" placeholder="例如 1700000000 或 1700000000000">
+          <div class="row">
+            <button class="btn" onclick="tsToDate()">转换</button>
+            <button class="btn btn-secondary" onclick="fillNow()">填入当前</button>
+          </div>
+          <div id="tsMsg" class="msg"></div>
+        </div>
+        <div>
+          <label class="field-label" for="dateInput">日期 → 时间戳</label>
+          <input type="text" id="dateInput" placeholder="2024-01-01 00:00:00">
+          <div class="row">
+            <button class="btn" onclick="dateToTs()">转换</button>
+            <button class="btn btn-secondary" onclick="fillDateNow()">填入当前</button>
+          </div>
+          <div id="dateMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label class="hint"><input type="checkbox" id="utcMode"> 使用 UTC 时区（默认北京时间 UTC+8）</label>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">实用工具箱 · 本地处理，保护你的数据隐私</footer>
+
+  <script>
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function fmt(ms, offsetHours) {
+      const d = new Date(ms + offsetHours * 3600000);
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+    }
+    function tick() {
+      const now = Date.now();
+      document.getElementById('nowSec').textContent = Math.floor(now / 1000);
+      document.getElementById('nowMs').textContent = now;
+    }
+    tick(); setInterval(tick, 1000);
+
+    function fillNow() {
+      document.getElementById('tsInput').value = Date.now();
+      tsToDate();
+    }
+    function fillDateNow() {
+      document.getElementById('dateInput').value = fmt(Date.now(), 8);
+      dateToTs();
+    }
+
+    function tsToDate() {
+      const raw = document.getElementById('tsInput').value.trim();
+      const m = document.getElementById('tsMsg');
+      if (!/^-?\d+$/.test(raw)) { m.textContent = '请输入纯数字时间戳'; m.className = 'msg error'; return; }
+      let n = Number(raw);
+      if (Math.abs(n) < 1e11) n *= 1000;
+      if (isNaN(new Date(n).getTime())) { m.textContent = '时间戳无效'; m.className = 'msg error'; return; }
+      const utc = document.getElementById('utcMode').checked;
+      m.textContent = `→ ${fmt(n, utc ? 0 : 8)}（${utc ? 'UTC' : 'UTC+8'}）`;
+      m.className = 'msg success';
+    }
+
+    function dateToTs() {
+      const raw = document.getElementById('dateInput').value.trim();
+      const m = document.getElementById('dateMsg');
+      const mt = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+      if (!mt) { m.textContent = '日期格式无法识别，试试 2024-01-01 00:00:00'; m.className = 'msg error'; return; }
+      const y = +mt[1], mo = +mt[2], d = +mt[3], h = +(mt[4]||0), mi = +(mt[5]||0), s = +(mt[6]||0);
+      // 把输入视为 UTC 墙上时间计算基准毫秒
+      let ms = Date.UTC(y, mo - 1, d, h, mi, s);
+      // 北京时间模式 = UTC+8，即比 UTC 早 8 小时
+      if (!document.getElementById('utcMode').checked) ms -= 8 * 3600000;
+      m.textContent = `秒：${Math.floor(ms/1000)}　毫秒：${ms}`;
+      m.className = 'msg success';
+    }
+
+    function responsive() {
+      if (window.innerWidth < 600) {
+        document.getElementById('convGrid').style.gridTemplateColumns = '1fr';
+      }
+    }
+    responsive();
+    window.addEventListener('resize', responsive);
+  </script>
+</body>
+</html>

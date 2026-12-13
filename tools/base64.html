@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64 编码解码工具 - 文本与中文互转</title>
+  <meta name="description" content="免费在线 Base64 编码解码工具，文本与 Base64 相互转换，完美支持中文和 UTF-8，本地处理不上传。">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
+      <a href="../index.html" class="back-link">← 返回首页</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tool-panel">
+      <h1 class="panel-title">Base64 编码解码</h1>
+      <p class="panel-desc">文本与 Base64 相互转换，支持中文（UTF-8）。本地处理，数据不上传。</p>
+
+      <div class="row">
+        <button class="btn" onclick="encode()">编码 → Base64</button>
+        <button class="btn btn-secondary" onclick="decode()">解码 ← Base64</button>
+        <button class="btn btn-secondary" onclick="swap()">⇄ 交换</button>
+        <button class="btn btn-secondary" onclick="clearAll()">清空</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="ioGrid">
+        <div>
+          <label class="field-label" for="textInput">文本</label>
+          <textarea id="textInput" placeholder="输入要编码的文本，或在此查看解码结果" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <div class="row-between">
+            <label class="field-label" for="b64Input">Base64</label>
+            <button class="btn btn-secondary" onclick="copyB64()" style="padding:4px 10px;font-size:12px;">复制</button>
+          </div>
+          <textarea id="b64Input" placeholder="输入 Base64，或在此查看编码结果" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div id="msg" class="msg"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">实用工具箱 · 本地处理，保护你的数据隐私</footer>
+
+  <script>
+    const textInput = document.getElementById('textInput');
+    const b64Input = document.getElementById('b64Input');
+    const msg = document.getElementById('msg');
+
+    function setMsg(t, type) { msg.textContent = t; msg.className = 'msg' + (type ? ' ' + type : ''); }
+
+    function encode() {
+      const raw = textInput.value;
+      try {
+        const bytes = new TextEncoder().encode(raw);
+        let bin = '';
+        bytes.forEach(b => bin += String.fromCharCode(b));
+        b64Input.value = btoa(bin);
+        setMsg('编码成功', 'success');
+      } catch (e) { setMsg('编码失败：' + e.message, 'error'); }
+    }
+
+    function decode() {
+      const raw = b64Input.value.trim();
+      if (!raw) { setMsg('请输入 Base64 内容', 'error'); return; }
+      try {
+        const bin = atob(raw);
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        textInput.value = new TextDecoder().decode(bytes);
+        setMsg('解码成功', 'success');
+      } catch (e) { setMsg('解码失败：Base64 格式无效', 'error'); }
+    }
+
+    function swap() {
+      const t = textInput.value;
+      textInput.value = b64Input.value;
+      b64Input.value = t;
+      setMsg('已交换', 'success');
+    }
+
+    function clearAll() { textInput.value = ''; b64Input.value = ''; setMsg(''); }
+
+    function copyB64() {
+      if (!b64Input.value) { setMsg('没有可复制的内容', 'error'); return; }
+      navigator.clipboard.writeText(b64Input.value).then(
+        () => setMsg('已复制到剪贴板', 'success'),
+        () => { b64Input.select(); document.execCommand('copy'); setMsg('已复制到剪贴板', 'success'); }
+      );
+    }
+
+    if (window.innerWidth < 600) document.getElementById('ioGrid').style.gridTemplateColumns = '1fr';
+  </script>
+</body>
+</html>
