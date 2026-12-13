@@ -21,7 +21,7 @@ TEMPLATE = r'''<!DOCTYPE html>
 <header class="site-header">
   <div class="container header-inner">
     <a href="{index_rel}" class="logo"><span class="logo-mark">工</span>实用工具箱</a>
-    <a href="{index_rel}" class="back-link">← 返回工具列表</a>
+    <span class="header-links"><a href="{index_rel}" class="back-link">工具列表</a><a href="{res_rel}" class="back-link">投资资源库</a></span>
   </div>
 </header>
 <main class="container">
@@ -765,6 +765,232 @@ renderSteps();'''
 )
 
 
+# ===================== 投资资源库 =====================
+RESOURCE_CATS = [
+    ("data", "数据与接口", "行情、财务、宏观数据的获取渠道"),
+    ("framework", "回测与框架", "本地跑策略、做研究的代码框架"),
+    ("platform", "在线研究平台", "开箱即用的网页端投研环境"),
+    ("trading", "实盘交易终端", "把策略接到真实账户的通道"),
+    ("learn", "书籍与学习", "建立体系认知的读物与导航"),
+]
+
+def R(cat, name, meta, url, tags, audience, review, level, repo=""):
+    return dict(cat=cat, name=name, meta=meta, url=url, repo=repo, tags=tags,
+                audience=audience, review=review, level=level)
+
+RESOURCES = [
+    R("data", "AKShare", "免费开源的中文财经数据接口库，股票基金期货宏观全覆盖",
+      "https://akshare.akfamily.xyz/", ["免费", "开源", "A股"], "个人量化、轻量研究、想零成本拿数据",
+      "接口品类是免费库里最广的，更新勤、文档全。代价是免费数据源偶有波动，重要结论建议用第二个源交叉验证后再用。",
+      "入门", "https://github.com/akfamily/akshare"),
+    R("data", "Tushare Pro", "规范度高的中文金融数据接口，个人量化最常用之一",
+      "https://tushare.pro/", ["部分付费", "规范"], "要结构化、稳定数据，愿意为高级接口付出成本",
+      "数据规范度和历史沉淀好，社区活跃。基础档够学习用；高级接口需积分或付费，接入前先看清你的调用量。",
+      "入门"),
+    R("data", "BaoStock", "免费免注册的证券历史数据接口",
+      "http://baostock.com/", ["免费", "免注册"], "做复权数据交叉验证、要稳定的日线与财务",
+      "免费、无需 token、历史日线稳定，适合和 AKShare 互校验。品类和更新速度不及 AKShare，不适合盘中实时场景。",
+      "入门"),
+    R("data", "Wind 万得", "机构级金融数据终端，覆盖行情财务宏观全维度",
+      "https://www.wind.com.cn/", ["付费", "专业"], "专业投研、机构用户、需要权威数据",
+      "数据最全最权威，是机构标配。对个人用户价格偏高，除非有明确的专业需求，否则免费方案更划算。",
+      "专业"),
+    R("data", "东方财富 Choice", "性价比较高的专业金融数据终端",
+      "https://choice.eastmoney.com/", ["付费", "专业"], "要专业数据但预算低于机构终端的个人或小团队",
+      "数据质量和覆盖面都不错，价格比 Wind 友好。仍是付费产品，建议先用试用版确认你需要的字段都在。",
+      "进阶"),
+    R("data", "OpenBB", "开源投资研究终端，聚合多数据源、可自托管",
+      "https://openbb.co/", ["开源", "多资产"], "想搭自己的研究工作台、做跨资产分析",
+      "GitHub 六万多星，插件化接入多数据商，支持自托管。以海外市场为主，A 股数据要自己接，适合愿意折腾的人。",
+      "进阶", "https://github.com/OpenBB-finance/OpenBB"),
+
+    R("framework", "vnpy / VeighNa", "国内影响力最大的开源量化交易框架",
+      "https://www.vnpy.com/", ["开源", "MIT", "可实盘"], "做国内期货或证券、需要对接真实账户",
+      "星标数国内开源量化第一，CTP 等交易接口齐全，4.x 起带多因子机器学习模块。安装环境略折腾，Windows 下更容易上手。",
+      "进阶", "https://github.com/vnpy/vnpy"),
+    R("framework", "Qlib", "微软开源的 AI 量化投资平台",
+      "https://github.com/microsoft/qlib", ["开源", "MIT", "AI"], "做机器学习选股、因子挖掘的研究者",
+      "五万多星，数据处理到模型训练全流程，论文级实现。偏研究平台，从模型到实盘还得自己补工程。",
+      "专业", "https://github.com/microsoft/qlib"),
+    R("framework", "backtrader", "最经典的事件驱动回测框架",
+      "https://www.backtrader.com/", ["开源", "GPL", "经典"], "第一次学回测、想搞懂事件驱动机制",
+      "教程最多、上手最快，佣金滑点都能自定义，是很多人的回测启蒙。注意主仓库长期未更新，新项目先评估依赖兼容性。",
+      "入门", "https://github.com/mementum/backtrader"),
+    R("framework", "vectorbt", "向量化回测，一次跑上千组参数",
+      "https://vectorbt.dev/", ["开源", "参数寻优"], "做参数扫描、敏感性分析、批量回测",
+      "用数组运算把大量参数组合一起算，速度极快，是参数寻优利器。部分高级功能在 PRO 版，内存占用要留意。",
+      "进阶", "https://github.com/polakowo/vectorbt"),
+    R("framework", "RQAlpha", "米筐开源的 A 股回测与模拟交易框架",
+      "https://github.com/ricequant/rqalpha", ["开源", "非商用"], "要 A 股规则还原度高、用 Mod 机制扩展",
+      "A 股交易规则还原细致，Mod 机制方便扩展数据源和撮合。许可证仅限非商业使用，商用需另行授权。",
+      "进阶", "https://github.com/ricequant/rqalpha"),
+    R("framework", "NautilusTrader", "Rust 内核的高性能交易引擎",
+      "https://nautilustrader.io/", ["开源", "LGPL", "低延迟"], "想回测与实盘共用同一套代码、追求性能",
+      "三万多星，Rust 内核、Python 写策略，回测和实盘共用代码路径。性能和架构都强，学习曲线也陡。",
+      "专业", "https://github.com/nautechsystems/nautilus_trader"),
+    R("framework", "LEAN", "QuantConnect 的开源多资产交易引擎",
+      "https://www.quantconnect.com/", ["开源", "多资产"], "做跨市场策略、想用云回测",
+      "模块化设计，Python 与 C# 都能写策略，股票期权期货加密货币都支持。强项在海外市场，A 股不是其重点。",
+      "专业", "https://github.com/QuantConnect/Lean"),
+    R("framework", "QuantStats", "策略绩效分析与可视化工具",
+      "https://github.com/quantstats/quantstats", ["开源", "MIT", "绩效"], "回测做完后要出规范的绩效报告",
+      "几行代码生成夏普、回撤、月度收益等完整报告图，和各种回测框架配合用。让你的回撤分析不再靠手写表格。",
+      "入门", "https://github.com/quantstats/quantstats"),
+
+    R("platform", "聚宽 JoinQuant", "网页端 A 股研究与回测平台",
+      "https://www.joinquant.com/", ["在线", "免费额度"], "入门快速验证想法、不想配环境",
+      "开箱即用，社区策略多，A 股数据齐全。近期服务状态有变动传闻，使用前先看官网公告，别把生产流程压在单一平台上。",
+      "入门"),
+    R("platform", "米筐 RiceQuant", "网页端 Python 投研与回测平台",
+      "https://www.ricequant.com/", ["在线", "部分付费"], "做多因子、系统性投研",
+      "回测引擎严谨、数据质量好、多资产支持。API 变动较频繁，老策略升级时要留出改代码的时间。",
+      "进阶"),
+    R("platform", "BigQuant", "AI 量化投研平台，主打机器学习选股",
+      "https://bigquant.com/", ["在线", "AI"], "想用 AutoML 挖因子、不搭训练环境",
+      "可视化加 Python，自带 AutoML 与 NLP 因子挖掘，社区版免费。高级功能和实盘部署服务器要付费。",
+      "进阶"),
+    R("platform", "优矿 Uqer", "通联数据旗下的量化投研平台",
+      "https://uqer.datayes.com/", ["在线", "基本面"], "做基本面量化、需要扎实财务数据",
+      "券商系数据扎实，基本面因子和回测框架成熟。偏机构取向，个人用户的免费额度有限。",
+      "进阶"),
+    R("platform", "果仁网", "零代码可视化选股与回测",
+      "https://www.guorn.com/", ["在线", "零代码"], "完全不写代码、想先建立量化思维",
+      "网页拖拽就能选股回测，上手最快，适合纯新手体验策略逻辑。深度定制能力有限，进阶后要转向代码框架。",
+      "入门"),
+
+    R("trading", "迅投 QMT / miniQMT", "券商提供的本地量化交易终端",
+      "https://www.thinktrader.net/", ["券商", "需门槛"], "要本地跑策略并自动下单、重视策略私密性",
+      "策略和行情留在本地、自由度极高，支持 Python 和 VBA。需要保持电脑开机，通常有资产门槛（常见约十万，以开户券商为准）。",
+      "进阶"),
+    R("trading", "PTrade", "券商提供的云端量化交易终端",
+      "", ["券商", "云端"], "不想本地常开机、要策略 7×24 自动执行",
+      "策略上传云端自动运行，不用自己维护机器，是上班族友好方案。代码存在券商机房，私密性弱于本地 QMT，同样有资产门槛。",
+      "入门"),
+    R("trading", "CTP 接口", "国内期货程序化交易的事实标准接口",
+      "http://www.shfe.com.cn/", ["期货", "接口"], "做期货策略、想对接期货公司柜台",
+      "期货程序化的事实标准，vnpy 等主流框架都原生支持。只面向期货，需向期货公司申请开通，普通股票账户用不上。",
+      "专业"),
+
+    R("learn", "《主动投资组合管理》", "Grinold 与 Kahn 的组合构建经典",
+      "https://search.douban.com/book/subject_search?search_text=主动投资组合管理", ["书", "组合构建"],
+      "想系统理解 alpha 模型、风险模型、信息比",
+      "把主动收益的来源和组合构建方法讲成一套严密框架，是进阶必读。数学门槛高，没有统计基础读起来会很吃力。",
+      "专业"),
+    R("learn", "《金融机器学习进展》", "López de Prado 讲量化研究里的统计陷阱",
+      "https://search.douban.com/book/subject_search?search_text=金融机器学习进展", ["书", "机器学习"],
+      "已经会写策略、但担心过拟合和回测失真",
+      "重点讲金融数据的交叉验证、标签法和过拟合，直击量化研究最常见的坑。需要工程和统计双重基础。",
+      "专业"),
+    R("learn", "《打开量化投资的黑箱》", "Rishi Narang 用通俗语言讲清量化策略",
+      "https://search.douban.com/book/subject_search?search_text=打开量化投资的黑箱", ["书", "入门"],
+      "想建立对量化策略的整体认知",
+      "不堆公式，把量化策略怎么运作、怎么评估讲得很清楚，适合入门时先建立全局视角。",
+      "入门"),
+    R("learn", "《量化投资：策略与技术》", "丁鹏的国内量化系统性著作",
+      "https://search.douban.com/book/subject_search?search_text=量化投资策略与技术", ["书", "A股"],
+      "想读一本贴合国内市场的中文系统教材",
+      "国内较早系统梳理量化策略与实现技术的中文书，覆盖面广。案例基于早期 A 股市场，重点看思路而非照搬代码。",
+      "入门"),
+    R("learn", "AI 量化导航", "专门做量化工具对比与选型的导航站",
+      "https://www.aiquantnav.com/", ["导航", "工具对比"], "想在众多平台和框架之间做选择",
+      "把量化平台、回测框架按收费、许可、维护状态做了横向对比，star 数与提交状态每日更新。和本站互补：它帮你选型，本站帮你算指标。",
+      "入门"),
+]
+
+LEVEL_CLASS = {"入门": "lv-begin", "进阶": "lv-mid", "专业": "lv-pro"}
+
+def render_resources():
+    ld_items = []
+    for i, r in enumerate(RESOURCES, 1):
+        ld_items.append({
+            "@type": "ListItem", "position": i,
+            "item": {"@type": "Thing", "name": r["name"], "url": r["url"] or SITE + "/resources.html"},
+        })
+    jsonld = {
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": "投资资源库", "description": "A股量化数据源、回测框架、研究平台、实盘终端与学习资源的精选索引，每条附原创点评。",
+        "url": SITE + "/resources.html",
+        "mainEntity": {"@type": "ItemList", "itemListElement": ld_items},
+    }
+    nav = "".join(
+        '<a class="res-chip" href="#%s">%s <span>%d</span></a>'
+        % (key, htmllib.escape(title), len([r for r in RESOURCES if r["cat"] == key]))
+        for key, title, _ in RESOURCE_CATS
+    )
+    sections = []
+    for key, title, desc in RESOURCE_CATS:
+        items = [r for r in RESOURCES if r["cat"] == key]
+        sections.append('<section class="res-section" id="%s">' % key)
+        sections.append('<h2 class="cat-title">%s <span class="res-count">%d 个</span></h2>' % (htmllib.escape(title), len(items)))
+        sections.append('<p class="res-cat-desc">%s</p>' % htmllib.escape(desc))
+        sections.append('<div class="res-grid">')
+        for r in items:
+            tags = "".join('<span class="res-tag">%s</span>' % htmllib.escape(t) for t in r["tags"])
+            links = '<a class="res-link primary" href="%s" target="_blank" rel="noopener">访问官网 ↗</a>' % r["url"]
+            if r["repo"]:
+                links += '<a class="res-link" href="%s" target="_blank" rel="noopener">GitHub ↗</a>' % r["repo"]
+            haystack = htmllib.escape(r["name"] + " " + r["meta"] + " " + " ".join(r["tags"]) + " " + r["audience"])
+            sections.append(
+                '<article class="res-card" data-name="%s">'
+                '<div class="res-head"><h3>%s</h3><span class="res-level %s">%s</span></div>'
+                '<p class="res-meta">%s</p>'
+                '<div class="res-tags">%s</div>'
+                '<div class="res-detail"><div><span class="res-label">适合谁</span><p>%s</p></div>'
+                '<div><span class="res-label">本站点评</span><p>%s</p></div></div>'
+                '<div class="res-links">%s</div>'
+                '</article>'
+                % (haystack, htmllib.escape(r["name"]), LEVEL_CLASS[r["level"]], htmllib.escape(r["level"]),
+                   htmllib.escape(r["meta"]), tags, htmllib.escape(r["audience"]),
+                   htmllib.escape(r["review"]), links)
+            )
+        sections.append('</div></section>')
+    head = ('<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+            '<title>投资资源库 - A股数据源、回测框架与量化学习资源精选</title>\n'
+            '<meta name="description" content="精选 %d 个 A 股量化资源：AKShare、Tushare、vnpy、Qlib、backtrader 等数据源与回测框架，聚宽、米筐等研究平台，QMT、PTrade 实盘终端，以及量化书单。每条附适合人群与原创点评。">\n'
+            '<link rel="canonical" href="%s/resources.html">\n'
+            '<link rel="stylesheet" href="styles.css">\n'
+            '<script type="application/ld+json">%s</script>\n'
+            '</head>\n<body>\n'
+            '<header class="site-header"><div class="container header-inner">'
+            '<a href="index.html" class="logo"><span class="logo-mark">工</span>实用工具箱</a>'
+            '<span class="header-links"><a href="index.html" class="back-link">工具列表</a>'
+            '<a href="resources.html" class="back-link current">投资资源库</a></span>'
+            '</div></header>\n<main class="container">\n'
+            '<section class="hero">'
+            '<h1>投资资源库</h1>'
+            '<p>%d 个精选资源，按数据源、回测框架、研究平台、实盘终端与学习资料分类。每条都写清适合谁、亮点和坑，不是简单的链接堆砌。</p>'
+            '<input type="text" id="resSearch" class="search-box" placeholder="搜索资源，例如 AKShare、回测、免费、实盘…">'
+            '</section>\n'
+            '<section class="trust-note">'
+            '<strong>收录说明</strong>'
+            '<span>本站与所列项目无合作关系，不构成投资建议。收费、许可与维护状态以各项目官方页面为准；文中星标数为 2026 年底调研快照，可能随时间变化，选型前请自行复核。</span>'
+            '</section>\n'
+            '<nav class="res-nav">%s</nav>\n'
+            '<div id="resCatalog">%s</div>\n'
+            '<div id="resEmpty" class="empty-hint" style="display:none">没有匹配的资源，换个关键词试试。</div>\n'
+            '</main>\n'
+            '<footer class="site-footer">实用工具箱 · 工具本地运行，资源库只做导航，不收集你的任何数据</footer>\n'
+            % (len(RESOURCES), SITE, json.dumps(jsonld, ensure_ascii=False), len(RESOURCES), nav, "".join(sections))
+    )
+    js = r'''
+<script>
+const inp=document.getElementById("resSearch"),catalog=document.getElementById("resCatalog"),empty=document.getElementById("resEmpty");
+inp.addEventListener("input",()=>{const kw=inp.value.trim().toLowerCase();let total=0;
+  catalog.querySelectorAll(".res-card").forEach(c=>{const hit=c.dataset.name.toLowerCase().includes(kw);
+    c.style.display=hit?"":"none";if(hit)total++;});
+  catalog.querySelectorAll(".res-section").forEach(sec=>{const any=[...sec.querySelectorAll(".res-card")].some(c=>c.style.display!=="none");
+    sec.style.display=any?"":"none";});
+  document.querySelectorAll(".res-nav .res-chip").forEach(chip=>{const sec=document.getElementById(chip.getAttribute("href").slice(1));
+    chip.style.display=sec&&sec.style.display!=="none"?"":"none";});
+  empty.style.display=total?"none":"block";});
+</script>
+</body>
+</html>
+'''
+    return head + js
+
+
 def related_links(tool):
     others = [t for t in TOOLS if t["id"] != tool["id"]]
     # pick tools sharing color group first, then fill
@@ -809,7 +1035,7 @@ def render_tool(t):
     )
     return TEMPLATE.format(
         title=t["title"], description=t["description"], canonical=SITE + "/tools/" + t["id"] + ".html",
-        css_rel="../styles.css", index_rel="../index.html", jsonld=json.dumps(jsonld, ensure_ascii=False),
+        css_rel="../styles.css", index_rel="../index.html", res_rel="../resources.html", jsonld=json.dumps(jsonld, ensure_ascii=False),
         name=t["name"], h1=t["h1"], lead=t["lead"], intro=t["intro"], app_html=t["app_html"],
         steps=steps, faq=faq, related=related_links(t), app_js=t["app_js"],
     )
@@ -861,6 +1087,14 @@ def render_index():
     <strong>零上传，可亲自验证</strong>
     <span>所有工具都在你的浏览器里计算，没有任何一步把数据发到服务器。按 F12 打开开发者工具的 Network 面板再运行一次，你会看到零个上传请求——这不是一句承诺，是架构决定。</span>
   </section>
+  <a class="res-banner" href="resources.html">
+    <div class="res-banner-icon">目</div>
+    <div class="res-banner-body">
+      <strong>投资资源库 · %d 个精选资源</strong>
+      <span>数据源、回测框架、研究平台、实盘终端、量化书单——每条都写清适合谁、亮点和坑。</span>
+    </div>
+    <span class="res-banner-go">查看 →</span>
+  </a>
   <div id="catalog">%s</div>
   <div id="noResult" class="empty-hint" style="display:none">没有找到匹配的工具，换个关键词试试。</div>
 </main>
@@ -884,11 +1118,11 @@ q.addEventListener("input",()=>{const kw=q.value.trim().toLowerCase();let total=
         "url": SITE + "/", "description": "为投资者与开发者打造的本地工具箱，含最大回撤、A股交易费用、年化收益、编码流水线等特色工具",
         "potentialAction": {"@type": "SearchAction", "target": SITE + "/?q={search_term_string}",
                             "query-input": "required name=search_term_string"}}, ensure_ascii=False),
-       len(TOOLS), "".join(cards))
+       len(TOOLS), len(RESOURCES), "".join(cards))
 
 
 def render_sitemap():
-    urls = [SITE + "/"] + [SITE + "/tools/" + t["id"] + ".html" for t in TOOLS]
+    urls = [SITE + "/", SITE + "/resources.html"] + [SITE + "/tools/" + t["id"] + ".html" for t in TOOLS]
     body = "".join("  <url><loc>%s</loc><changefreq>monthly</changefreq></url>\n" % u for u in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % body
 
@@ -897,6 +1131,8 @@ def main():
     os.makedirs(os.path.join(BASE, "tools"), exist_ok=True)
     with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_index())
+    with open(os.path.join(BASE, "resources.html"), "w", encoding="utf-8") as f:
+        f.write(render_resources())
     for t in TOOLS:
         with open(os.path.join(BASE, "tools", t["id"] + ".html"), "w", encoding="utf-8") as f:
             f.write(render_tool(t))
@@ -904,7 +1140,7 @@ def main():
         f.write(render_sitemap())
     with open(os.path.join(BASE, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % SITE)
-    print("generated %d tools + index + sitemap + robots" % len(TOOLS))
+    print("generated %d tools + %d resources + index + sitemap + robots" % (len(TOOLS), len(RESOURCES)))
 
 
 if __name__ == "__main__":

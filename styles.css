@@ -255,7 +255,49 @@ textarea { resize: vertical; min-height: 180px; font-family: var(--font-mono, ui
 .trust-note { display: flex; flex-direction: column; gap: 6px; background: var(--code-bg); border-left: 3px solid var(--brand); border-radius: 8px; padding: 14px 18px; margin: 8px 0 24px; font-size: 13px; line-height: 1.7; color: var(--text-sub); }
 .trust-note strong { font-size: 14px; color: var(--brand); font-weight: 600; }
 
+.header-links { display: inline-flex; gap: 18px; }
+.back-link.current { color: var(--brand); font-weight: 600; }
+
+.res-banner { display: flex; align-items: center; gap: 14px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--brand); border-radius: var(--radius); padding: 16px 18px; margin: 8px 0 24px; text-decoration: none; color: inherit; box-shadow: var(--shadow); transition: border-color 0.2s, transform 0.2s; }
+.res-banner:hover { border-color: var(--brand); transform: translateY(-1px); }
+.res-banner-icon { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 9px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; }
+.res-banner-body { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.res-banner-body strong { font-size: 15px; }
+.res-banner-body span { font-size: 13px; color: var(--text-sub); }
+.res-banner-go { flex: 0 0 auto; font-size: 14px; color: var(--brand); font-weight: 500; }
+
+.res-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 28px; }
+.res-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; font-size: 13px; color: var(--text); text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.res-chip:hover { border-color: var(--brand); color: var(--brand); }
+.res-chip span { background: var(--code-bg); color: var(--text-sub); border-radius: 10px; padding: 0 7px; font-size: 11px; }
+
+.res-section { margin-bottom: 12px; scroll-margin-top: 20px; }
+.res-cat-desc { font-size: 13px; color: var(--text-sub); margin: -6px 0 14px; }
+.res-count { font-size: 12px; font-weight: 400; color: var(--text-sub); margin-left: 6px; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.res-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.res-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.res-head h3 { font-size: 16px; margin: 0; font-weight: 600; }
+.res-level { flex: 0 0 auto; font-size: 11px; padding: 2px 9px; border-radius: 10px; }
+.lv-begin { background: #e8ffea; color: #00a03a; }
+.lv-mid { background: #fff3e0; color: #d46b08; }
+.lv-pro { background: #f2e5ff; color: #7b1fa2; }
+.res-meta { font-size: 13px; color: var(--text-sub); margin: 8px 0 10px; line-height: 1.6; }
+.res-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.res-tag { font-size: 11px; padding: 2px 8px; background: var(--code-bg); border-radius: 4px; color: var(--text-sub); }
+.res-detail { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+.res-label { font-size: 11px; font-weight: 600; color: var(--brand); }
+.res-detail p { font-size: 12.5px; color: #4e5969; margin: 3px 0 0; line-height: 1.7; }
+.res-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.res-link { font-size: 12px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.res-link:hover { border-color: var(--brand); color: var(--brand); }
+.res-link.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.res-link.primary:hover { background: var(--brand-hover); color: #fff; }
+
 @media (max-width: 600px) {
   .two-col { grid-template-columns: 1fr; }
   .article-head h1 { font-size: 22px; }
+  .res-grid { grid-template-columns: 1fr; }
+  .header-links { gap: 12px; }
+  .res-banner-go { display: none; }
 }

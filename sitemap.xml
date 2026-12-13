@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://nerkeler.github.io/utility-hub/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://nerkeler.github.io/utility-hub/resources.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/json.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/timestamp.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://nerkeler.github.io/utility-hub/tools/image.html</loc><changefreq>monthly</changefreq></url>
